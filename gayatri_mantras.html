@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10111b">
+  <meta name="description" content="Read the Vedic Gayatri and eight deity Gayatri mantras in Sanskrit with IAST transliteration, English meanings, and sources.">
+  <title>Gayatri Mantras · Sangraha</title>
+  <link rel="stylesheet" href="assets/kena_audio/fonts/fonts.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #10111b;
+      --panel: #191a28;
+      --line: #37384b;
+      --ink: #faefe1;
+      --muted: #c5baca;
+      --gold: #f8c480;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 1rem/1.65 'Nunito', system-ui, sans-serif; }
+    a { color: var(--gold); text-underline-offset: .22em; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    h1, h2, h3, p, ol, blockquote { margin: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.14; }
+    .shell { width: min(69rem, calc(100% - 2rem)); margin-inline: auto; }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      min-height: 3.75rem;
+      font-size: .9rem;
+    }
+    .masthead span { font-family: var(--serif); font-size: 1.15rem; }
+    .masthead a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid #66503f;
+      border-radius: 1.35rem;
+      padding: clamp(1.35rem, 5vw, 4rem);
+      background: linear-gradient(105deg, #211b2b 8%, #2c2031 56%, #5b3534 100%);
+    }
+    .hero h1 { font-size: clamp(2.65rem, 7.6vw, 5.25rem); max-width: 12ch; }
+    .hero p { margin-top: .9rem; color: #ead7cd; max-width: 31ch; }
+    .hero .hero-script {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.55rem);
+      color: var(--gold);
+    }
+    .sun {
+      position: absolute;
+      z-index: -1;
+      width: clamp(13rem, 34vw, 26rem);
+      aspect-ratio: 1;
+      right: clamp(-8rem, calc(25vw - 12rem), 1.5rem);
+      top: 50%;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background:
+        radial-gradient(circle, #ffdea3 0, #f0a45f 19%, #9a503e 24%, transparent 25%),
+        repeating-radial-gradient(circle, transparent 0 13px, #e9aa672b 14px 15px, transparent 16px 22px),
+        radial-gradient(circle, #e0854852, transparent 72%);
+    }
+
+    .layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.6fr); align-items: start; gap: clamp(1.25rem, 4vw, 3.5rem); padding-block: 2rem 3.5rem; }
+    .index { position: sticky; top: 1rem; }
+    .index h2 { font-size: 1.45rem; margin-bottom: .65rem; }
+    .index ol { padding: 0; list-style: none; }
+    .index a {
+      display: block;
+      min-height: 44px;
+      padding: .55rem .75rem;
+      border: 1px solid transparent;
+      border-radius: .6rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .index a:hover, .index [aria-current] { color: var(--gold); background: #262337; border-color: var(--line); }
+    .index .deity-list { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
+
+    .mantra {
+      scroll-margin-top: 1rem;
+      border-radius: 1.2rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: clamp(1.1rem, 4vw, 2.5rem);
+    }
+    .mantra + .mantra { margin-top: 1rem; }
+    .mantra h2 { font-size: clamp(1.85rem, 4.6vw, 2.95rem); overflow-wrap: anywhere; }
+    .category { color: var(--gold); font: 500 .75rem/1.5 'DM Mono', monospace; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .6rem; }
+    .verse {
+      border-inline-start: 2px solid #bd8958;
+      padding: .8rem clamp(.7rem, 2.5vw, 1.25rem);
+      margin-block: 1.5rem;
+      border-radius: 0 .7rem .7rem 0;
+      background: #211f30;
+    }
+    .verse p { overflow-wrap: anywhere; }
+    .sanskrit { color: #ffda9f; font: 400 clamp(1.23rem, 3vw, 1.78rem)/1.8 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif; }
+    .iast { margin-top: .85rem; font-size: 1rem; color: var(--muted); }
+    .invocation { display: inline-block; margin-bottom: .35rem; }
+    .meaning h3 { font-size: 1.25rem; margin-bottom: .4rem; }
+    .notes { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .85rem; font-size: .9rem; color: var(--muted); }
+    .notes p + p { margin-top: .5rem; }
+    .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; margin-top: 1rem; }
+    .pager a { min-height: 44px; display: inline-flex; align-items: center; }
+    .pager a[rel="next"] { margin-inline-start: auto; }
+
+    @media screen {
+      @supports selector(:has(*)) {
+        .reader:not(:has(.mantra:target)) .mantra:not(:first-child),
+        .reader:has(.mantra:target) .mantra:not(:target) { display: none; }
+        .mantra + .mantra { margin-top: 0; }
+      }
+    }
+
+    @media (max-width: 43rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.35rem; }
+      .index { position: static; }
+      .deity-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem; }
+      .index a { overflow-wrap: anywhere; }
+      .sun { opacity: .54; }
+    }
+
+    @media print {
+      :root { color-scheme: light; --ink: #222; --gold: #4e3019; --muted: #333; --line: #bbb; --panel: #fff; }
+      body, .hero, .verse { background: #fff; }
+      .hero p, .sanskrit { color: var(--ink); }
+      .hero { padding: 1rem; }
+      .layout { display: block; }
+      .index, .masthead, .sun, .pager { display: none; }
+      .mantra { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell masthead">
+    <span>Sangraha</span>
+    <a href="kena_upanishad.html">Kena Upanishad</a>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <h1>Gayatri Mantras</h1>
+      <p class="hero-script" lang="sa-Deva">गायत्रीमन्त्राः</p>
+      <p>The Vedic Gayatri and eight deity mantras, with Sanskrit, transliteration, and meaning.</p>
+    </header>
+
+    <div class="layout">
+      <nav class="index" id="index" aria-labelledby="index-title" tabindex="-1">
+        <h2 id="index-title">Mantra index</h2>
+        <ol>
+          <li><a href="#savitri">Vedic Gayatri (Savitri)</a></li>
+        </ol>
+        <ol class="deity-list" aria-label="Deity Gayatri mantras">
+          <li><a href="#murugan">Murugan</a></li>
+          <li><a href="#durga">Durga</a></li>
+          <li><a href="#yoga-narasimha">Yoga Narasimha</a></li>
+          <li><a href="#angala-parameshwari">Angala Parameshwari</a></li>
+          <li><a href="#shiva">Shiva</a></li>
+          <li><a href="#dakshinamurti">Dakshinamurti</a></li>
+          <li><a href="#lakshmi">Lakshmi</a></li>
+          <li><a href="#ganesha">Ganesha</a></li>
+        </ol>
+      </nav>
+
+      <div class="reader">
+        <article class="mantra" id="savitri" aria-labelledby="savitri-title" tabindex="-1">
+          <p class="category">Vedic Gayatri · Ṛgveda 3.62.10</p>
+          <h2 id="savitri-title">Vedic Gayatri (Savitri)</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva"><span class="invocation">ॐ भूर्भुवः स्वः</span><br>
+              तत्सवितुर्वरेण्यं<br>भर्गो देवस्य धीमहि ।<br>धियो यो नः प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn"><span class="invocation">oṃ bhūr bhuvaḥ svaḥ</span><br>
+              tat savitur vareṇyaṃ<br>bhargo devasya dhīmahi<br>dhiyo yo naḥ pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>We meditate on the worthy radiance of the god Savitṛ. May he inspire our understanding.</p></div>
+          <div class="notes">
+            <p>The customary recitation opens with <i lang="sa-Latn">oṃ bhūr bhuvaḥ svaḥ</i>. The Ṛgvedic verse begins with <i lang="sa-Latn">tat savitur</i> and is shown here without Vedic accent marks.</p>
+            <p><a href="https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-03-sukta-062/">Ṛgveda · Vedic Heritage Portal</a></p>
+          </div>
+          <nav class="pager" aria-label="Savitri reading navigation"><a href="#index">Mantra index</a><a href="#murugan" rel="next">Murugan →</a></nav>
+        </article>
+
+        <article class="mantra" id="murugan" aria-labelledby="murugan-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="murugan-title">Murugan</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ तत्पुरुषाय विद्महे<br>महासेनाय धीमहि ।<br>तन्नः षण्मुखः प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ tatpuruṣāya vidmahe<br>mahāsenāya dhīmahi<br>tannaḥ ṣaṇmukhaḥ pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know that Person. We meditate on Mahāsena, the lord of the great army. May the six-faced one inspire us.</p></div>
+          <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Ṣaṇmukha Gayatri · Sanskrit Documents</a></p></div>
+          <nav class="pager" aria-label="Murugan reading navigation"><a href="#savitri" rel="prev">← Savitri</a><a href="#index">Index</a><a href="#durga" rel="next">Durga →</a></nav>
+        </article>
+
+        <article class="mantra" id="durga" aria-labelledby="durga-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="durga-title">Durga</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ कात्यायन्यै विद्महे<br>कन्याकुमार्यै धीमहि ।<br>तन्नो दुर्गा प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ kātyāyanyai vidmahe<br>kanyākumāryai dhīmahi<br>tanno durgā pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know Kātyāyanī. We meditate on Kanyākumārī, the maiden goddess. May Durgā inspire us.</p></div>
+          <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Durgā Gayatri · Sanskrit Documents</a></p></div>
+          <nav class="pager" aria-label="Durga reading navigation"><a href="#murugan" rel="prev">← Murugan</a><a href="#index">Index</a><a href="#yoga-narasimha" rel="next">Yoga Narasimha →</a></nav>
+        </article>
+
+        <article class="mantra" id="yoga-narasimha" aria-labelledby="yoga-narasimha-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="yoga-narasimha-title">Yoga Narasimha</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ वज्रनखाय विद्महे<br>तीक्ष्णदंष्ट्राय धीमहि ।<br>तन्नो नृसिंहः प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ vajranakhāya vidmahe<br>tīkṣṇadaṃṣṭrāya dhīmahi<br>tanno nṛsiṃhaḥ pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know the one with thunderbolt claws. We meditate on the one with sharp fangs. May Narasimha inspire us.</p></div>
+          <div class="notes">
+            <p>This card uses the Narasimha Gayatri for Yoga Narasimha practice. The verse names Nṛsiṃha.</p>
+            <p><a href="https://www.drikpanchang.com/vedic-mantra/gods/lord-narasimha/mantra/narasimha-gayatri-mantra.html?lang=en">Narasimha Gayatri · Drik Panchang</a></p>
+          </div>
+          <nav class="pager" aria-label="Yoga Narasimha reading navigation"><a href="#durga" rel="prev">← Durga</a><a href="#index">Index</a><a href="#angala-parameshwari" rel="next">Angala Parameshwari →</a></nav>
+        </article>
+
+        <article class="mantra" id="angala-parameshwari" aria-labelledby="angala-parameshwari-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="angala-parameshwari-title">Angala Parameshwari</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ अङ्गाल परमेश्वर्यै विद्महे<br>श्मशानवासिन्यै धीमहि ।<br>तन्नो देवी प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ aṅgāla parameśvaryai vidmahe<br>śmaśānavāsinyai dhīmahi<br>tanno devī pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know Angala Parameshwari. We meditate on her who dwells in the cremation ground. May the Goddess inspire us.</p></div>
+          <div class="notes">
+            <p>This is a published devotional version for Angalamman. The Devanagari and IAST render the source’s Roman spelling. Family recitations may differ.</p>
+            <p><a href="https://www.devotionalsculpture.com/post/angalamman-the-fierce-mother-goddess-of-melmalayanur">Angalamman Gayatri · Devotional Sculpture</a></p>
+          </div>
+          <nav class="pager" aria-label="Angala Parameshwari reading navigation"><a href="#yoga-narasimha" rel="prev">← Yoga Narasimha</a><a href="#index">Index</a><a href="#shiva" rel="next">Shiva →</a></nav>
+        </article>
+
+        <article class="mantra" id="shiva" aria-labelledby="shiva-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="shiva-title">Shiva</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ महादेवाय विद्महे<br>रुद्रमूर्तये धीमहि ।<br>तन्नः शिवः प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ mahādevāya vidmahe<br>rudramūrtaye dhīmahi<br>tannaḥ śivaḥ pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know Mahādeva, the great god. We meditate on him in the form of Rudra. May Shiva inspire us.</p></div>
+          <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Śiva Gayatri · Sanskrit Documents</a></p></div>
+          <nav class="pager" aria-label="Shiva reading navigation"><a href="#angala-parameshwari" rel="prev">← Angala Parameshwari</a><a href="#index">Index</a><a href="#dakshinamurti" rel="next">Dakshinamurti →</a></nav>
+        </article>
+
+        <article class="mantra" id="dakshinamurti" aria-labelledby="dakshinamurti-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="dakshinamurti-title">Dakshinamurti</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ दक्षिणामूर्तये विद्महे<br>ध्यानस्थाय धीमहि ।<br>तन्नो धीशः प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ dakṣiṇāmūrtaye vidmahe<br>dhyānasthāya dhīmahi<br>tanno dhīśaḥ pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know Dakshinamurti. We meditate on him who is established in meditation. May the lord of understanding inspire us.</p></div>
+          <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Dakṣiṇāmūrti Gayatri · Sanskrit Documents</a></p></div>
+          <nav class="pager" aria-label="Dakshinamurti reading navigation"><a href="#shiva" rel="prev">← Shiva</a><a href="#index">Index</a><a href="#lakshmi" rel="next">Lakshmi →</a></nav>
+        </article>
+
+        <article class="mantra" id="lakshmi" aria-labelledby="lakshmi-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="lakshmi-title">Lakshmi</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ महादेव्यै च विद्महे<br>विष्णुपत्न्यै च धीमहि ।<br>तन्नो लक्ष्मीः प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ mahādevyai ca vidmahe<br>viṣṇupatnyai ca dhīmahi<br>tanno lakṣmīḥ pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know the great goddess. We meditate on the consort of Vishnu. May Lakshmi inspire us.</p></div>
+          <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Lakṣmī Gayatri · Sanskrit Documents</a></p></div>
+          <nav class="pager" aria-label="Lakshmi reading navigation"><a href="#dakshinamurti" rel="prev">← Dakshinamurti</a><a href="#index">Index</a><a href="#ganesha" rel="next">Ganesha →</a></nav>
+        </article>
+
+        <article class="mantra" id="ganesha" aria-labelledby="ganesha-title" tabindex="-1">
+          <p class="category">Deity Gayatri</p>
+          <h2 id="ganesha-title">Ganesha</h2>
+          <blockquote class="verse">
+            <p class="sanskrit" lang="sa-Deva">ॐ एकदन्ताय विद्महे<br>वक्रतुण्डाय धीमहि ।<br>तन्नो दन्ती प्रचोदयात् ॥</p>
+            <p class="iast" lang="sa-Latn">oṃ ekadantāya vidmahe<br>vakratuṇḍāya dhīmahi<br>tanno dantī pracodayāt</p>
+          </blockquote>
+          <div class="meaning"><h3>Meaning</h3><p>May we know the single-tusked one. We meditate on him with the curved trunk. May the tusked one inspire us.</p></div>
+          <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Gaṇeśa Gayatri · Sanskrit Documents</a></p></div>
+          <nav class="pager" aria-label="Ganesha reading navigation"><a href="#lakshmi" rel="prev">← Lakshmi</a><a href="#index">Mantra index</a></nav>
+        </article>
+      </div>
+    </div>
+  </main>
+  <script>
+    const mantraIndex = document.getElementById('index');
+    const indexLinks = Array.from(mantraIndex.querySelectorAll('a'));
+
+    function markCurrentMantra() {
+      const currentLink = indexLinks.find(link => link.hash === location.hash) || indexLinks[0];
+      indexLinks.forEach(link => link.removeAttribute('aria-current'));
+      currentLink.setAttribute('aria-current', 'location');
+    }
+
+    markCurrentMantra();
+    window.addEventListener('hashchange', markCurrentMantra);
+
+    document.querySelectorAll('.pager a[href="#index"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        mantraIndex.focus({ preventScroll: true });
+        mantraIndex.scrollIntoView({ block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>

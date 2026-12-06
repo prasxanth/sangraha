@@ -16,6 +16,7 @@ A collection of personal single-file web apps — project management, metabolic 
   - [Astrology Engine](#astrology-engine)
   - [Jyotish Sādhana](#jyotish-sādhana)
   - [Kena Upaniṣad](#kena-upaniṣad)
+  - [Gayatri Mantras](#gayatri-mantras)
   - [Kena Game](#kena-game)
   - [Yoga Sudhakara](#yoga-sudhakara)
   - [Marginalia](#marginalia)
@@ -217,6 +218,12 @@ A verse-by-verse study companion for the Kena Upaniṣad (केनोपनि�
 - **Mantra Index:** All mantras browsable by khaṇḍa, each expandable for full Sanskrit, transliteration, word-by-word table, translation, and commentary.
 
 **How to use:** Open `kena_upanishad.html` in any browser. On iPhone: Safari → Share → Add to Home Screen → launches as **Kena Upaniṣad** with a deep violet gradient icon displaying केन.
+
+---
+
+### Gayatri Mantras
+
+Open [gayatri_mantras.html](gayatri_mantras.html) in a browser. The page includes the Vedic Gayatri (Savitri) and eight deity Gayatri mantras, each with Sanskrit, IAST transliteration, an English meaning, and a source. The mantra index and previous/next links let you read one card at a time, and each card has its own shareable link.
 
 ---
 
