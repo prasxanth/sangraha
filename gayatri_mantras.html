@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#10111b">
   <meta name="description" content="Read the Vedic Gayatri and eight deity Gayatri mantras in Sanskrit with IAST transliteration, English meanings, and sources.">
   <title>Gayatri Mantras · Sangraha</title>
@@ -20,7 +20,16 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--background); color: var(--ink); font: 1rem/1.65 'Nunito', system-ui, sans-serif; }
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      background: var(--background);
+      color: var(--ink);
+      font: 1rem/1.65 'Nunito', system-ui, sans-serif;
+    }
     a { color: var(--gold); text-underline-offset: .22em; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     h1, h2, h3, p, ol, blockquote { margin: 0; }
@@ -70,7 +79,8 @@
     }
 
     .layout { display: grid; grid-template-columns: minmax(13rem, 1fr) minmax(0, 2.6fr); align-items: start; gap: clamp(1.25rem, 4vw, 3.5rem); padding-block: 2rem 3.5rem; }
-    .index { position: sticky; top: 1rem; }
+    .index { position: sticky; top: calc(1rem + env(safe-area-inset-top, 0px)); }
+    .index[open] > summary { display: none; }
     .index h2 { font-size: 1.45rem; margin-bottom: .65rem; }
     .index ol { padding: 0; list-style: none; }
     .index a {
@@ -86,7 +96,7 @@
     .index .deity-list { border-top: 1px solid var(--line); margin-top: .4rem; padding-top: .4rem; }
 
     .mantra {
-      scroll-margin-top: 1rem;
+      scroll-margin-top: calc(1rem + env(safe-area-inset-top, 0px));
       border-radius: 1.2rem;
       border: 1px solid var(--line);
       background: var(--panel);
@@ -107,36 +117,61 @@
     .iast { margin-top: .85rem; font-size: 1rem; color: var(--muted); }
     .invocation { display: inline-block; margin-bottom: .35rem; }
     .meaning h3 { font-size: 1.25rem; margin-bottom: .4rem; }
-    .word-meanings {
-      margin-top: 1rem;
-      border: 1px solid var(--line);
-      border-radius: .65rem;
-    }
-    .word-meanings summary {
+    .index > summary {
       min-height: 44px;
       padding: .58rem .8rem;
       border-radius: inherit;
       color: var(--gold);
       cursor: pointer;
     }
-    .word-meanings summary:hover { background: #262337; }
-    .word-meanings > p { padding: .6rem .8rem 0; font-size: .9rem; color: var(--muted); }
-    .word-meanings dl { margin: 0; padding: .45rem .8rem .7rem; }
-    .word-meanings dl > div {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      gap: .2rem .85rem;
-      padding-block: .55rem;
+    .index > summary:hover { background: #262337; }
+    .word-help { margin-bottom: .3rem; font-size: .9rem; color: var(--muted); }
+    .word-button {
+      min-height: 44px;
+      min-width: 24px;
+      max-width: 100%;
+      padding: 0 .18em;
+      border: 0;
+      border-radius: .3rem;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: inherit;
+      text-decoration: underline dotted;
+      text-underline-offset: .27em;
+      text-decoration-color: #f8c480a0;
+      overflow-wrap: anywhere;
+      cursor: pointer;
+    }
+    .word-button:hover, .word-button[aria-expanded="true"] { background: #383047; text-decoration-style: solid; }
+    html:has(.word-dialog[open]) { overflow: hidden; }
+    .word-dialog {
+      width: min(29rem, calc(100% - 2rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+      max-height: 70vh;
+      max-height: 70dvh;
+      overscroll-behavior: contain;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--panel);
+      color: var(--ink);
       overflow-wrap: anywhere;
     }
-    .word-meanings dl > div + div { border-top: 1px solid var(--line); }
-    .word-meanings dt [lang="sa-Deva"] {
-      display: block;
+    .word-dialog::backdrop { background: #090811bd; }
+    .word-dialog h2 { font: 400 clamp(1.45rem, 5vw, 2rem)/1.45 'Tiro Devanagari Sanskrit', serif; color: var(--gold); }
+    .word-dialog .iast { margin-top: .2rem; }
+    .word-dialog #word-definition { margin-top: 1rem; }
+    .word-dialog button {
+      min-height: 44px;
+      padding: .35rem 1rem;
+      margin-top: 1rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: #262337;
       color: var(--gold);
-      font: 400 1.2rem/1.55 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif;
+      font: inherit;
+      cursor: pointer;
     }
-    .word-meanings dt [lang="sa-Latn"] { color: var(--muted); font-size: .9rem; }
-    .word-meanings dd { margin: 0; }
     .notes { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .85rem; font-size: .9rem; color: var(--muted); }
     .notes p + p { margin-top: .5rem; }
     .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; margin-top: 1rem; }
@@ -151,16 +186,44 @@
       }
     }
 
-    @media (max-width: 43rem) {
-      .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.35rem; }
-      .index { position: static; }
+    @media screen and (max-width: 43rem), screen and (hover: none) and (max-height: 30rem) {
+      .masthead { min-height: 44px; }
+      .hero { padding: 1rem 1.25rem; }
+      .hero h1 { font-size: clamp(1.9rem, 9vw, 2.65rem); }
+      .hero p { margin-top: .45rem; }
+      .layout { grid-template-columns: minmax(0, 1fr); gap: .85rem; padding-top: 1rem; }
+      .index {
+        position: static;
+        scroll-margin-top: calc(1rem + env(safe-area-inset-top, 0px));
+        border: 1px solid var(--line);
+        border-radius: .65rem;
+        background: var(--panel);
+      }
+      .index[open] > summary { display: list-item; }
+      .index nav { border-top: 1px solid var(--line); padding: .35rem; }
+      .index h2 { display: none; }
       .deity-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem; }
       .index a { overflow-wrap: anywhere; }
+      .mantra h2 { font-size: clamp(1.65rem, 6vw, 2.3rem); }
+      .verse { margin-block: 1.15rem; }
+      .pager { gap: .45rem; }
+      .pager a {
+        min-width: 44px;
+        padding: .38rem .6rem;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        text-decoration: none;
+      }
+      .pager a:active { background: #262337; }
       .sun { opacity: .54; }
     }
 
-    @media (max-width: 24rem) {
-      .word-meanings dl > div { grid-template-columns: minmax(0, 1fr); }
+    @media screen and (hover: none) and (max-height: 30rem) {
+      .hero { padding: .6rem 1.25rem; }
+      .hero h1 { font-size: 2.1rem; max-width: none; }
+      .hero p { margin-top: .35rem; max-width: none; }
+      .mantra h2 { font-size: 1.85rem; }
+      .mantra { padding: 1.1rem; }
     }
 
     @media print {
@@ -169,7 +232,8 @@
       .hero p, .sanskrit { color: var(--ink); }
       .hero { padding: 1rem; }
       .layout { display: block; }
-      .index, .masthead, .sun, .pager { display: none; }
+      .index, .masthead, .sun, .pager, .word-help, .word-dialog { display: none; }
+      .word-button { padding: 0; min-width: 0; min-height: 0; text-decoration: none; }
       .mantra { break-inside: avoid; }
     }
   </style>
@@ -188,22 +252,25 @@
     </header>
 
     <div class="layout">
-      <nav class="index" id="index" aria-labelledby="index-title" tabindex="-1">
-        <h2 id="index-title">Mantra index</h2>
-        <ol>
-          <li><a href="#savitri">Vedic Gayatri (Savitri)</a></li>
-        </ol>
-        <ol class="deity-list" aria-label="Deity Gayatri mantras">
-          <li><a href="#murugan">Murugan</a></li>
-          <li><a href="#durga">Durga</a></li>
-          <li><a href="#yoga-narasimha">Yoga Narasimha</a></li>
-          <li><a href="#angala-parameshwari">Angala Parameshwari</a></li>
-          <li><a href="#shiva">Shiva</a></li>
-          <li><a href="#dakshinamurti">Dakshinamurti</a></li>
-          <li><a href="#lakshmi">Lakshmi</a></li>
-          <li><a href="#ganesha">Ganesha</a></li>
-        </ol>
-      </nav>
+      <details class="index" open>
+        <summary>Mantra index</summary>
+        <nav id="index" aria-labelledby="index-title" tabindex="-1">
+          <h2 id="index-title">Mantra index</h2>
+          <ol>
+            <li><a href="#savitri">Vedic Gayatri (Savitri)</a></li>
+          </ol>
+          <ol class="deity-list" aria-label="Deity Gayatri mantras">
+            <li><a href="#murugan">Murugan</a></li>
+            <li><a href="#durga">Durga</a></li>
+            <li><a href="#yoga-narasimha">Yoga Narasimha</a></li>
+            <li><a href="#angala-parameshwari">Angala Parameshwari</a></li>
+            <li><a href="#shiva">Shiva</a></li>
+            <li><a href="#dakshinamurti">Dakshinamurti</a></li>
+            <li><a href="#lakshmi">Lakshmi</a></li>
+            <li><a href="#ganesha">Ganesha</a></li>
+          </ol>
+        </nav>
+      </details>
 
       <div class="reader">
         <article class="mantra" id="savitri" aria-labelledby="savitri-title" tabindex="-1">
@@ -216,71 +283,9 @@
               tat savitur vareṇyaṃ<br>bhargo devasya dhīmahi<br>dhiyo yo naḥ pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>We meditate on the worthy radiance of the god Savitṛ. May he inspire our understanding.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <p>The first four entries are the customary invocation. The words of the verse are shown separately, as in the <a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html">Ṛgveda word-by-word text</a>.</p>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">भूर्</span> <span lang="sa-Latn">bhūr</span></dt>
-                <dd>Earth, the first of the three worlds invoked.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">भुवः</span> <span lang="sa-Latn">bhuvaḥ</span></dt>
-                <dd>The space between earth and heaven.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">स्वः</span> <span lang="sa-Latn">svaḥ</span></dt>
-                <dd>Heaven, the celestial world.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तत्</span> <span lang="sa-Latn">tat</span></dt>
-                <dd>That, referring to the radiance.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">सवितुः</span> <span lang="sa-Latn">savituḥ</span></dt>
-                <dd>Of Savitṛ, the divine impeller.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">वरेण्यम्</span> <span lang="sa-Latn">vareṇyam</span></dt>
-                <dd>Worthy of choosing or esteeming.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">भर्गः</span> <span lang="sa-Latn">bhargaḥ</span></dt>
-                <dd>Radiance or splendor.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">देवस्य</span> <span lang="sa-Latn">devasya</span></dt>
-                <dd>Of the god.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धियः</span> <span lang="sa-Latn">dhiyaḥ</span></dt>
-                <dd>Thoughts or powers of understanding.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">यः</span> <span lang="sa-Latn">yaḥ</span></dt>
-                <dd>Who, referring here to Savitṛ.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">नः</span> <span lang="sa-Latn">naḥ</span></dt>
-                <dd>Our, as in “our understanding.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes">
             <p>The customary recitation opens with <i lang="sa-Latn">oṃ bhūr bhuvaḥ svaḥ</i>. The Ṛgvedic verse begins with <i lang="sa-Latn">tat savitur</i> and is shown here without Vedic accent marks.</p>
-            <p><a href="https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-03-sukta-062/">Ṛgveda · Vedic Heritage Portal</a></p>
+            <p><a href="https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-03-sukta-062/">Ṛgveda · Vedic Heritage Portal</a> · <a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html">Ṛgveda word divisions</a></p>
           </div>
           <nav class="pager" aria-label="Savitri reading navigation"><a href="#index">Mantra index</a><a href="#murugan" rel="next">Murugan →</a></nav>
         </article>
@@ -293,43 +298,6 @@
             <p class="iast" lang="sa-Latn">oṃ tatpuruṣāya vidmahe<br>mahāsenāya dhīmahi<br>tannaḥ ṣaṇmukhaḥ pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know that Person. We meditate on Mahāsena, the lord of the great army. May the six-faced one inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तत्पुरुषाय</span> <span lang="sa-Latn">tatpuruṣāya</span></dt>
-                <dd>To that Person (tat, “that,” and puruṣa, “person”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">महासेनाय</span> <span lang="sa-Latn">mahāsenāya</span></dt>
-                <dd>To Mahāsena, the one with the great army (mahā, “great,” and senā, “army”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नः</span> <span lang="sa-Latn">tannaḥ</span></dt>
-                <dd>Tat + naḥ, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">षण्मुखः</span> <span lang="sa-Latn">ṣaṇmukhaḥ</span></dt>
-                <dd>The six-faced one (ṣaṣ, “six,” and mukha, “face”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Ṣaṇmukha Gayatri · Sanskrit Documents</a></p></div>
           <nav class="pager" aria-label="Murugan reading navigation"><a href="#savitri" rel="prev">← Savitri</a><a href="#index">Index</a><a href="#durga" rel="next">Durga →</a></nav>
         </article>
@@ -342,43 +310,6 @@
             <p class="iast" lang="sa-Latn">oṃ kātyāyanyai vidmahe<br>kanyākumāryai dhīmahi<br>tanno durgā pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know Kātyāyanī. We meditate on Kanyākumārī, the maiden goddess. May Durgā inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">कात्यायन्यै</span> <span lang="sa-Latn">kātyāyanyai</span></dt>
-                <dd>To Kātyāyanī, a name of Durgā.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">कन्याकुमार्यै</span> <span lang="sa-Latn">kanyākumāryai</span></dt>
-                <dd>To Kanyākumārī, the maiden goddess.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नो</span> <span lang="sa-Latn">tanno</span></dt>
-                <dd>Tat + naḥ in this recited form, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">दुर्गा</span> <span lang="sa-Latn">durgā</span></dt>
-                <dd>Durgā, the goddess invoked here.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Durgā Gayatri · Sanskrit Documents</a></p></div>
           <nav class="pager" aria-label="Durga reading navigation"><a href="#murugan" rel="prev">← Murugan</a><a href="#index">Index</a><a href="#yoga-narasimha" rel="next">Yoga Narasimha →</a></nav>
         </article>
@@ -391,43 +322,6 @@
             <p class="iast" lang="sa-Latn">oṃ vajranakhāya vidmahe<br>tīkṣṇadaṃṣṭrāya dhīmahi<br>tanno nṛsiṃhaḥ pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know the one with thunderbolt claws. We meditate on the one with sharp fangs. May Narasimha inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">वज्रनखाय</span> <span lang="sa-Latn">vajranakhāya</span></dt>
-                <dd>To the one with thunderbolt claws (vajra, “thunderbolt,” and nakha, “claw”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तीक्ष्णदंष्ट्राय</span> <span lang="sa-Latn">tīkṣṇadaṃṣṭrāya</span></dt>
-                <dd>To the one with sharp fangs (tīkṣṇa, “sharp,” and daṃṣṭrā, “fang”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नो</span> <span lang="sa-Latn">tanno</span></dt>
-                <dd>Tat + naḥ in this recited form, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">नृसिंहः</span> <span lang="sa-Latn">nṛsiṃhaḥ</span></dt>
-                <dd>Nṛsiṃha, the man-lion (nṛ, “man,” and siṃha, “lion”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes">
             <p>This card uses the Narasimha Gayatri for Yoga Narasimha practice. The verse names Nṛsiṃha.</p>
             <p><a href="https://www.drikpanchang.com/vedic-mantra/gods/lord-narasimha/mantra/narasimha-gayatri-mantra.html?lang=en">Narasimha Gayatri · Drik Panchang</a></p>
@@ -443,43 +337,6 @@
             <p class="iast" lang="sa-Latn">oṃ aṅgāla parameśvaryai vidmahe<br>śmaśānavāsinyai dhīmahi<br>tanno devī pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know Angala Parameshwari. We meditate on her who dwells in the cremation ground. May the Goddess inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">अङ्गाल परमेश्वर्यै</span> <span lang="sa-Latn">aṅgāla parameśvaryai</span></dt>
-                <dd>To Angala Parameshwari. Parameśvarī means “supreme goddess.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">श्मशानवासिन्यै</span> <span lang="sa-Latn">śmaśānavāsinyai</span></dt>
-                <dd>To her who dwells in the cremation ground (śmaśāna, “cremation ground,” and vāsinī, “female dweller”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नो</span> <span lang="sa-Latn">tanno</span></dt>
-                <dd>Tat + naḥ in this recited form, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">देवी</span> <span lang="sa-Latn">devī</span></dt>
-                <dd>The Goddess.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes">
             <p>This is a published devotional version for Angalamman. The Devanagari and IAST render the source’s Roman spelling. Family recitations may differ.</p>
             <p><a href="https://www.devotionalsculpture.com/post/angalamman-the-fierce-mother-goddess-of-melmalayanur">Angalamman Gayatri · Devotional Sculpture</a></p>
@@ -495,43 +352,6 @@
             <p class="iast" lang="sa-Latn">oṃ mahādevāya vidmahe<br>rudramūrtaye dhīmahi<br>tannaḥ śivaḥ pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know Mahādeva, the great god. We meditate on him in the form of Rudra. May Shiva inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">महादेवाय</span> <span lang="sa-Latn">mahādevāya</span></dt>
-                <dd>To the great god (mahā, “great,” and deva, “god”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">रुद्रमूर्तये</span> <span lang="sa-Latn">rudramūrtaye</span></dt>
-                <dd>To him in the form of Rudra (Rudra and mūrti, “form”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नः</span> <span lang="sa-Latn">tannaḥ</span></dt>
-                <dd>Tat + naḥ, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">शिवः</span> <span lang="sa-Latn">śivaḥ</span></dt>
-                <dd>Śiva, the auspicious one.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Śiva Gayatri · Sanskrit Documents</a></p></div>
           <nav class="pager" aria-label="Shiva reading navigation"><a href="#angala-parameshwari" rel="prev">← Angala Parameshwari</a><a href="#index">Index</a><a href="#dakshinamurti" rel="next">Dakshinamurti →</a></nav>
         </article>
@@ -544,43 +364,6 @@
             <p class="iast" lang="sa-Latn">oṃ dakṣiṇāmūrtaye vidmahe<br>dhyānasthāya dhīmahi<br>tanno dhīśaḥ pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know Dakshinamurti. We meditate on him who is established in meditation. May the lord of understanding inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">दक्षिणामूर्तये</span> <span lang="sa-Latn">dakṣiṇāmūrtaye</span></dt>
-                <dd>To Dakṣiṇāmūrti, Śiva as the south-facing teacher.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">ध्यानस्थाय</span> <span lang="sa-Latn">dhyānasthāya</span></dt>
-                <dd>To him who is established in meditation (dhyāna, “meditation,” and stha, “standing or abiding”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नो</span> <span lang="sa-Latn">tanno</span></dt>
-                <dd>Tat + naḥ in this recited form, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीशः</span> <span lang="sa-Latn">dhīśaḥ</span></dt>
-                <dd>Lord of understanding (dhī, “understanding,” and īśa, “lord”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Dakṣiṇāmūrti Gayatri · Sanskrit Documents</a></p></div>
           <nav class="pager" aria-label="Dakshinamurti reading navigation"><a href="#shiva" rel="prev">← Shiva</a><a href="#index">Index</a><a href="#lakshmi" rel="next">Lakshmi →</a></nav>
         </article>
@@ -593,51 +376,6 @@
             <p class="iast" lang="sa-Latn">oṃ mahādevyai ca vidmahe<br>viṣṇupatnyai ca dhīmahi<br>tanno lakṣmīḥ pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know the great goddess. We meditate on the consort of Vishnu. May Lakshmi inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">महादेव्यै</span> <span lang="sa-Latn">mahādevyai</span></dt>
-                <dd>To the great goddess (mahā, “great,” and devī, “goddess”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">च</span> <span lang="sa-Latn">ca</span></dt>
-                <dd>And or also.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विष्णुपत्न्यै</span> <span lang="sa-Latn">viṣṇupatnyai</span></dt>
-                <dd>To the consort of Viṣṇu (Viṣṇu and patnī, “wife or consort”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">च</span> <span lang="sa-Latn">ca</span></dt>
-                <dd>And or also.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नो</span> <span lang="sa-Latn">tanno</span></dt>
-                <dd>Tat + naḥ in this recited form, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">लक्ष्मीः</span> <span lang="sa-Latn">lakṣmīḥ</span></dt>
-                <dd>Lakṣmī, the goddess invoked here.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Lakṣmī Gayatri · Sanskrit Documents</a></p></div>
           <nav class="pager" aria-label="Lakshmi reading navigation"><a href="#dakshinamurti" rel="prev">← Dakshinamurti</a><a href="#index">Index</a><a href="#ganesha" rel="next">Ganesha →</a></nav>
         </article>
@@ -650,52 +388,134 @@
             <p class="iast" lang="sa-Latn">oṃ ekadantāya vidmahe<br>vakratuṇḍāya dhīmahi<br>tanno dantī pracodayāt</p>
           </blockquote>
           <div class="meaning"><h3>Meaning</h3><p>May we know the single-tusked one. We meditate on him with the curved trunk. May the tusked one inspire us.</p></div>
-          <details class="word-meanings">
-            <summary>Word by word</summary>
-            <dl>
-              <div>
-                <dt><span lang="sa-Deva">ॐ</span> <span lang="sa-Latn">oṃ</span></dt>
-                <dd>The sacred syllable Om.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">एकदन्ताय</span> <span lang="sa-Latn">ekadantāya</span></dt>
-                <dd>To the single-tusked one (eka, “one,” and danta, “tusk”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">विद्महे</span> <span lang="sa-Latn">vidmahe</span></dt>
-                <dd>May we know or come to understand.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">वक्रतुण्डाय</span> <span lang="sa-Latn">vakratuṇḍāya</span></dt>
-                <dd>To the one with the curved trunk (vakra, “curved,” and tuṇḍa, “trunk”).</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">धीमहि</span> <span lang="sa-Latn">dhīmahi</span></dt>
-                <dd>We meditate on or contemplate.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">तन्नो</span> <span lang="sa-Latn">tanno</span></dt>
-                <dd>Tat + naḥ in this recited form, “that one … us.”</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">दन्ती</span> <span lang="sa-Latn">dantī</span></dt>
-                <dd>The tusked one.</dd>
-              </div>
-              <div>
-                <dt><span lang="sa-Deva">प्रचोदयात्</span> <span lang="sa-Latn">pracodayāt</span></dt>
-                <dd>May he or she inspire or guide.</dd>
-              </div>
-            </dl>
-          </details>
           <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Gaṇeśa Gayatri · Sanskrit Documents</a></p></div>
           <nav class="pager" aria-label="Ganesha reading navigation"><a href="#lakshmi" rel="prev">← Lakshmi</a><a href="#index">Mantra index</a></nav>
         </article>
       </div>
     </div>
   </main>
+  <dialog class="word-dialog" id="word-dialog" aria-labelledby="word-title" aria-describedby="word-definition">
+    <h2 id="word-title" lang="sa-Deva"></h2>
+    <p class="iast" id="word-iast" lang="sa-Latn"></p>
+    <p id="word-definition"></p>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </dialog>
+  <script type="application/json" id="word-definitions">
+    {
+      "savitri": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["भूर्", "bhūr", "Earth, the first of the three worlds invoked."],
+        ["भुवः", "bhuvaḥ", "The space between earth and heaven."],
+        ["स्वः", "svaḥ", "Heaven, the celestial world."],
+        ["तत्", "tat", "That, referring to the radiance."],
+        ["सवितुः", "savituḥ", "Of Savitṛ, the divine impeller."],
+        ["वरेण्यम्", "vareṇyam", "Worthy of choosing or esteeming."],
+        ["भर्गः", "bhargaḥ", "Radiance or splendor."],
+        ["देवस्य", "devasya", "Of the god."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["धियः", "dhiyaḥ", "Thoughts or powers of understanding."],
+        ["यः", "yaḥ", "Who, referring here to Savitṛ."],
+        ["नः", "naḥ", "Our, as in “our understanding.”"],
+        ["प्रचोदयात्", "pracodayāt", "May he inspire or guide."]
+      ],
+      "murugan": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["तत्पुरुषाय", "tatpuruṣāya", "To that Person (tat, “that,” and puruṣa, “person”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["महासेनाय", "mahāsenāya", "To Mahāsena, the one with the great army (mahā, “great,” and senā, “army”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नः", "tannaḥ", "Tat + naḥ, “that one … us.”"],
+        ["षण्मुखः", "ṣaṇmukhaḥ", "The six-faced one (ṣaṣ, “six,” and mukha, “face”)."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "durga": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["कात्यायन्यै", "kātyāyanyai", "To Kātyāyanī, a name of Durgā."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["कन्याकुमार्यै", "kanyākumāryai", "To Kanyākumārī, the maiden goddess."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["दुर्गा", "durgā", "Durgā, the goddess invoked here."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "yoga-narasimha": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["वज्रनखाय", "vajranakhāya", "To the one with thunderbolt claws (vajra, “thunderbolt,” and nakha, “claw”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["तीक्ष्णदंष्ट्राय", "tīkṣṇadaṃṣṭrāya", "To the one with sharp fangs (tīkṣṇa, “sharp,” and daṃṣṭrā, “fang”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["नृसिंहः", "nṛsiṃhaḥ", "Nṛsiṃha, the man-lion (nṛ, “man,” and siṃha, “lion”)."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "angala-parameshwari": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["अङ्गाल परमेश्वर्यै", "aṅgāla parameśvaryai", "To Angala Parameshwari. Parameśvarī means “supreme goddess.”"],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["श्मशानवासिन्यै", "śmaśānavāsinyai", "To her who dwells in the cremation ground (śmaśāna, “cremation ground,” and vāsinī, “female dweller”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["देवी", "devī", "The Goddess."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "shiva": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["महादेवाय", "mahādevāya", "To the great god (mahā, “great,” and deva, “god”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["रुद्रमूर्तये", "rudramūrtaye", "To him in the form of Rudra (Rudra and mūrti, “form”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नः", "tannaḥ", "Tat + naḥ, “that one … us.”"],
+        ["शिवः", "śivaḥ", "Śiva, the auspicious one."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "dakshinamurti": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["दक्षिणामूर्तये", "dakṣiṇāmūrtaye", "To Dakṣiṇāmūrti, Śiva as the south-facing teacher."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["ध्यानस्थाय", "dhyānasthāya", "To him who is established in meditation (dhyāna, “meditation,” and stha, “standing or abiding”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["धीशः", "dhīśaḥ", "Lord of understanding (dhī, “understanding,” and īśa, “lord”)."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "lakshmi": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["महादेव्यै", "mahādevyai", "To the great goddess (mahā, “great,” and devī, “goddess”)."],
+        ["च", "ca", "And or also."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["विष्णुपत्न्यै", "viṣṇupatnyai", "To the consort of Viṣṇu (Viṣṇu and patnī, “wife or consort”)."],
+        ["च", "ca", "And or also."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["लक्ष्मीः", "lakṣmīḥ", "Lakṣmī, the goddess invoked here."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "ganesha": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["एकदन्ताय", "ekadantāya", "To the single-tusked one (eka, “one,” and danta, “tusk”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["वक्रतुण्डाय", "vakratuṇḍāya", "To the one with the curved trunk (vakra, “curved,” and tuṇḍa, “trunk”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["दन्ती", "dantī", "The tusked one."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ]
+    }
+  </script>
   <script>
     const mantraIndex = document.getElementById('index');
+    const indexDisclosure = mantraIndex.parentElement;
+    const indexSummary = indexDisclosure.querySelector('summary');
     const indexLinks = Array.from(mantraIndex.querySelectorAll('a'));
+    const mobileReader = matchMedia('screen and (max-width: 43rem), screen and (hover: none) and (max-height: 30rem)');
+
+    function syncIndexLayout() {
+      indexDisclosure.open = !mobileReader.matches || location.hash === '#index';
+    }
+
+    function isPlainClick(event) {
+      return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+    }
 
     function markCurrentMantra() {
       const currentLink = indexLinks.find(link => link.hash === location.hash) || indexLinks[0];
@@ -705,15 +525,122 @@
 
     markCurrentMantra();
     window.addEventListener('hashchange', markCurrentMantra);
+    syncIndexLayout();
+    mobileReader.addEventListener('change', syncIndexLayout);
+
+    indexLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (!mobileReader.matches || !isPlainClick(event)) return;
+        requestAnimationFrame(() => {
+          if (location.hash !== link.hash) return;
+          const card = document.getElementById(link.hash.slice(1));
+          indexDisclosure.open = false;
+          card.focus({ preventScroll: true });
+          card.scrollIntoView({ block: 'start' });
+        });
+      });
+    });
 
     document.querySelectorAll('.pager a[href="#index"]').forEach(link => {
       link.addEventListener('click', event => {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!isPlainClick(event)) return;
         event.preventDefault();
-        mantraIndex.focus({ preventScroll: true });
-        mantraIndex.scrollIntoView({ block: 'start' });
+        indexDisclosure.open = true;
+        const focusTarget = mobileReader.matches ? indexSummary : mantraIndex;
+        focusTarget.focus({ preventScroll: true });
+        indexDisclosure.scrollIntoView({ block: 'start' });
       });
     });
+
+    const wordDialog = document.getElementById('word-dialog');
+    if (typeof wordDialog.showModal === 'function') {
+      const wordDefinitions = JSON.parse(document.getElementById('word-definitions').textContent);
+      const savitriForms = {
+        'सवितुर्': 'सवितुः', 'वरेण्यं': 'वरेण्यम्', 'भर्गो': 'भर्गः', 'धियो': 'धियः', 'यो': 'यः',
+        savitur: 'savituḥ', vareṇyaṃ: 'vareṇyam', bhargo: 'bhargaḥ', dhiyo: 'dhiyaḥ', yo: 'yaḥ',
+      };
+      const wordButtons = new WeakMap();
+      const wordTitle = document.getElementById('word-title');
+      const wordIast = document.getElementById('word-iast');
+      const wordDefinition = document.getElementById('word-definition');
+      let wordInvoker;
+
+      function addWordButtons(passage, language, rows, column, isSavitri) {
+        const entries = new Map();
+        rows.forEach(row => {
+          row[column].split(' ').forEach(word => entries.set(word, row));
+        });
+
+        const walker = document.createTreeWalker(passage, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(node => {
+          // Separate words joined in the printed verse while keeping their recited forms on the buttons.
+          const text = isSavitri
+            ? node.data.replace('भूर्भुवः', 'भूर् भुवः').replace('तत्सवितुर्वरेण्यं', 'तत् सवितुर् वरेण्यं')
+            : node.data;
+          const fragment = document.createDocumentFragment();
+          text.split(/([\s।॥]+)/u).forEach(token => {
+            const entry = entries.get(isSavitri ? savitriForms[token] ?? token : token);
+            if (!entry) {
+              fragment.append(token);
+              return;
+            }
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'word-button';
+            button.lang = language;
+            button.textContent = token;
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-controls', 'word-dialog');
+            button.setAttribute('aria-expanded', 'false');
+            wordButtons.set(button, entry);
+            fragment.append(button);
+          });
+          node.replaceWith(fragment);
+        });
+      }
+
+      document.querySelectorAll('.mantra').forEach(card => {
+        const verse = card.querySelector('.verse');
+        const rows = wordDefinitions[card.id];
+        const isSavitri = card.id === 'savitri';
+        addWordButtons(verse.querySelector('.sanskrit'), 'sa-Deva', rows, 0, isSavitri);
+        addWordButtons(verse.querySelector('.iast'), 'sa-Latn', rows, 1, isSavitri);
+        const hint = document.createElement('p');
+        hint.className = 'word-help';
+        hint.textContent = 'Tap any word for its meaning.';
+        verse.prepend(hint);
+      });
+
+      document.querySelector('.reader').addEventListener('click', event => {
+        const button = event.target.closest('.word-button');
+        const entry = wordButtons.get(button);
+        if (!entry) return;
+        const [sanskrit, iast, definition] = entry;
+        wordTitle.textContent = sanskrit;
+        wordIast.textContent = iast;
+        wordDefinition.textContent = definition;
+        wordInvoker = button;
+        button.setAttribute('aria-expanded', 'true');
+        wordDialog.showModal();
+      });
+
+      wordDialog.addEventListener('close', () => {
+        wordInvoker.setAttribute('aria-expanded', 'false');
+        wordInvoker.focus({ preventScroll: true });
+        wordInvoker = null;
+      });
+
+      wordDialog.addEventListener('click', event => {
+        if (event.target !== wordDialog) return;
+        const { left, right, top, bottom } = wordDialog.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+          wordDialog.close();
+        }
+      });
+    }
   </script>
 </body>
 </html>
