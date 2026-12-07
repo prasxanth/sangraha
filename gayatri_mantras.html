@@ -57,6 +57,8 @@
       background: linear-gradient(105deg, #211b2b 8%, #2c2031 56%, #5b3534 100%);
     }
     .hero h1 { font-size: clamp(2.65rem, 7.6vw, 5.25rem); max-width: 12ch; }
+    .hero h1 a { color: inherit; text-decoration: none; }
+    .hero h1 a:hover { color: var(--gold); }
     .hero p { margin-top: .9rem; color: #ead7cd; max-width: 31ch; }
     .hero .hero-script {
       font-family: 'Tiro Devanagari Sanskrit', serif;
@@ -105,13 +107,35 @@
     }
     .mantra + .mantra { margin-top: 1rem; }
     .mantra h2 { font-size: clamp(1.85rem, 4.6vw, 2.95rem); overflow-wrap: anywhere; }
+    #savitri { --mantra-art: url("assets/gayatri/savitri.webp"); }
+    #murugan { --mantra-art: url("assets/gayatri/murugan.webp"); }
+    #durga { --mantra-art: url("assets/gayatri/durga.webp"); }
+    #yoga-narasimha { --mantra-art: url("assets/gayatri/yoga-narasimha.webp"); }
+    #angala-parameshwari { --mantra-art: url("assets/gayatri/angala-parameshwari.webp"); }
+    #shiva { --mantra-art: url("assets/gayatri/shiva.webp"); }
+    #dakshinamurti { --mantra-art: url("assets/gayatri/dakshinamurti.webp"); }
+    #lakshmi { --mantra-art: url("assets/gayatri/lakshmi.webp"); }
+    #ganesha { --mantra-art: url("assets/gayatri/ganesha.webp"); }
+    .reading-face { position: relative; isolation: isolate; }
+    .reading-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: .85rem;
+      background:
+        linear-gradient(180deg, #10111b99, #10111b33 30%, #10111b55 70%, #10111b),
+        var(--mantra-art, none) center 44% / cover no-repeat;
+      opacity: .31;
+    }
     .category { color: var(--gold); font: 500 .75rem/1.5 'DM Mono', monospace; letter-spacing: .07em; text-transform: uppercase; margin-bottom: .6rem; }
     .verse {
       border-inline-start: 2px solid #bd8958;
       padding: .8rem clamp(.7rem, 2.5vw, 1.25rem);
       margin-block: 1.5rem;
       border-radius: 0 .7rem .7rem 0;
-      background: #211f30;
+      background: #211f3077;
     }
     .verse p { overflow-wrap: anywhere; }
     .sanskrit { color: #ffda9f; font: 400 clamp(1.23rem, 3vw, 1.78rem)/1.8 'Tiro Devanagari Sanskrit', 'Noto Serif Devanagari', serif; }
@@ -205,8 +229,9 @@
         border-radius: 0;
         background: var(--background);
       }
-      .hero { display: flex; align-items: center; padding: .35rem 0 .35rem .85rem; z-index: 2; }
+      .hero { display: flex; align-items: center; padding: 0 0 0 .85rem; z-index: 2; }
       .hero h1 { max-width: none; font-size: 1rem; }
+      .hero h1 a { display: inline-flex; align-items: center; min-height: 44px; }
       .hero p, .sun { display: none; }
       .index {
         display: flex;
@@ -249,6 +274,7 @@
         text-align: center;
       }
       .reading-face .category { display: none; }
+      .reading-face::before { border-radius: 0; }
       .mantra h2 { font-size: clamp(1.4rem, 5.8vw, 2rem); }
       .verse {
         display: flex;
@@ -322,6 +348,7 @@
       .hero { padding: 1rem; }
       .layout { display: block; }
       .index, .masthead, .sun, .pager, .word-help, .word-dialog { display: none; }
+      .reading-face::before { display: none; }
       .word-button { padding: 0; min-width: 0; min-height: 0; text-decoration: none; }
       .mantra { break-inside: avoid; }
     }
@@ -335,7 +362,7 @@
   <main class="shell">
     <header class="hero">
       <div class="sun" aria-hidden="true"></div>
-      <h1>Gayatri Mantras</h1>
+      <h1><a href="#index">Gayatri Mantras</a></h1>
       <p class="hero-script" lang="sa-Deva">गायत्रीमन्त्राः</p>
       <p>The Vedic Gayatri and eight deity mantras, with Sanskrit, transliteration, and meaning.</p>
     </header>
@@ -630,6 +657,7 @@
   </script>
   <script>
     const indexDisclosure = document.getElementById('index');
+    const indexSummary = indexDisclosure.querySelector('summary');
     const mantraIndex = indexDisclosure.querySelector('nav');
     const indexLinks = Array.from(mantraIndex.querySelectorAll('a[href^="#"]'));
     const mobileReader = matchMedia('screen and (max-width: 43rem), screen and (hover: none) and (max-height: 30rem)');
@@ -666,13 +694,14 @@
       });
     });
 
-    document.querySelectorAll('.pager a[href="#index"]').forEach(link => {
+    document.querySelectorAll('a[href="#index"]').forEach(link => {
       link.addEventListener('click', event => {
         if (!isPlainClick(event)) return;
         event.preventDefault();
         indexDisclosure.open = true;
-        mantraIndex.focus({ preventScroll: true });
-        indexDisclosure.scrollIntoView({ block: 'start' });
+        const focusTarget = mobileReader.matches ? indexSummary : mantraIndex;
+        focusTarget.focus({ preventScroll: true });
+        if (!mobileReader.matches) indexDisclosure.scrollIntoView({ block: 'start' });
       });
     });
 
