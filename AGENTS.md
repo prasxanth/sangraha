@@ -41,3 +41,9 @@ See `books/AGENTS.md` for Marginalia-specific persistence rules.
 - Run `tests/mercury_guidance_journal.cjs` and `tests/mercury_journal_github.cjs` for journal changes. Run `tests/mercury_iphone_ux.cjs` (Chrome and WebKit) for reference-navigation/form changes. Preserve the existing model checks for changes that affect calculation or data presentation.
 
 These rules adapt the reconciliation safeguards in `books/AGENTS.md`; book metadata and Atlas journals remain separate datasets.
+
+## Mercury-only classical reasoning pilot
+
+`CLASSICAL_SOURCE`, `CLASSICAL_CHART`, and `CLASSICAL_RULES` in `mercury_atlas.html` define an explanation-only BPHS chapter 58 pilot. Keep it limited to Mercury MD unless the user explicitly extends the scope. Rule results must not change production scores, forecast stance, or cross-engine agreement. Preserve simultaneous supporting and obstructing evidence; unknown strength/aspect/dignity inputs are not false and must not be filled from profile scores.
+
+For rule changes, inspect the linked source pages, retain the PDF hash and verse/page provenance, document partial clauses and Atlas conventions, and version the rule/source release. Do not turn omitted medical/lifespan or remedy passages into personal predictions. Run `tests/mercury_classical.cjs`; for navigation changes also run the existing Chrome/WebKit mobile checks. Verify all embedded journal/forecast/model JSON blocks are unchanged for explanation-only edits.
