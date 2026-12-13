@@ -3,6 +3,7 @@ import { checklistUpdate, readAgenda } from './agenda.js';
 const $ = id => document.getElementById(id);
 const scope = 'https://www.googleapis.com/auth/drive.file';
 const storageKey = 'sangraha.familyAgenda.google.v1';
+const selectionKey = 'sangraha.familyAgenda.selection.v1';
 const filePattern = /^[A-Za-z0-9_-]+$/;
 const configPatterns = {
   client: /^[\w.-]+\.apps\.googleusercontent\.com$/,
@@ -90,6 +91,18 @@ function saveConfiguration() {
   return true;
 }
 
+function savedFile() {
+  if (!trustedOrigin || !config.client) return undefined;
+  try {
+    const saved = JSON.parse(localStorage.getItem(selectionKey));
+    if (saved?.client === config.client && typeof saved.file === 'string' && filePattern.test(saved.file)) {
+      return saved.file;
+    }
+  } catch {
+    // The Google Picker remains available when device storage is unavailable.
+  }
+}
+
 function controls() {
   const hasData = Boolean(session?.agenda);
   const blocked = Boolean(session?.busy || picker);
@@ -105,6 +118,7 @@ function controls() {
   $('refresh').disabled = blocked;
   $('retry').hidden = !session?.file || hasData;
   $('retry').disabled = blocked;
+  $('forget-agenda').hidden = Boolean(session) || authorizing || !savedFile();
 }
 
 function clearDashboard() {
@@ -212,13 +226,15 @@ function connect() {
         authorizing = false;
         session = {
           token: response.access_token,
+          file: savedFile(),
           expiresAt: Date.now() + Math.min(lifetime, 3600) * 1000,
           idleAt: Date.now() + idleLimit,
           abort: new AbortController()
         };
         extendIdle();
         controls();
-        message('Authorized. Select your private agenda document.');
+        if (session.file) refresh();
+        else message('Authorized. Select your private agenda document.');
       }
     }).requestAccessToken({ prompt: 'select_account' });
   } catch {
@@ -251,6 +267,7 @@ function pickFile() {
         const id = selected?.[api.Document.ID];
         if (action === api.Action.PICKED && typeof id === 'string' && filePattern.test(id)) {
           current.file = id;
+          current.rememberSelection = true;
           current.agenda = undefined;
           tab = 'today';
           clearDashboard();
@@ -294,7 +311,9 @@ async function docs(current, updating) {
       throw new Error('Google rejected the checklist edit. Review the refreshed agenda before trying again.');
     }
     if (response.status === 403 || response.status === 404) {
-      throw new Error('Google Docs access is unavailable. Check permissions and select the agenda again.');
+      const error = new Error('Google Docs access is unavailable. Check permissions and select the agenda again.');
+      error.status = response.status;
+      throw error;
     }
     throw new Error('Google Docs returned an error. Try refreshing.');
   }
@@ -313,9 +332,21 @@ async function refresh() {
     if (activeSession() !== current) return;
     current.agenda = result;
     message('Loaded private agenda.');
+    if (current.rememberSelection) {
+      current.rememberSelection = false;
+      try {
+        localStorage.setItem(selectionKey, JSON.stringify({ client: config.client, file: current.file }));
+      } catch {
+        message('Loaded private agenda. This browser could not remember your selection.');
+      }
+    }
   } catch (error) {
     if (session !== current) return;
     current.agenda = undefined;
+    if (error.status === 403 || error.status === 404) {
+      current.file = undefined;
+      current.rememberSelection = false;
+    }
     clearDashboard();
     message(error.message);
   } finally {
@@ -511,10 +542,27 @@ $('forget').onclick = () => {
   if (!trustedOrigin) return;
   lock();
   config = { ...defaults };
-  try { localStorage.removeItem(storageKey); } catch {}
   for (const field of configFields) $(field).value = config[field] || '';
   $('settings').open = true;
-  message('Configuration forgotten.');
+  try {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(selectionKey);
+    message('Configuration forgotten.');
+  } catch {
+    message('This browser could not remove all saved settings.');
+  } finally {
+    controls();
+  }
+};
+$('forget-agenda').onclick = () => {
+  if (!trustedOrigin || session || authorizing) return;
+  try {
+    localStorage.removeItem(selectionKey);
+    controls();
+    message('Saved agenda forgotten. Connect Google and select your document.');
+  } catch {
+    message('This browser could not remove the saved agenda.');
+  }
 };
 $('lock').onclick = () => lock();
 $('connect').onclick = connect;

@@ -59,6 +59,8 @@ async function verify(browser, url) {
   let source = JSON.stringify(fixture(), null, 2) + '\n';
   let revision = 'revision-1';
   let stale = false;
+  let denyRead = false;
+  let reads = 0;
   const firstExpected = source.replace('"completed": false', '"completed": true');
   let attempted = 0;
   let delayRead;
@@ -108,6 +110,8 @@ async function verify(browser, url) {
     assert.equal(request.headers().authorization, 'Bearer mock-access-token');
     assert.ok(new URL(request.url()).pathname.endsWith(file + (request.method() === 'POST' ? ':batchUpdate' : '')));
     if (request.method() === 'GET') {
+      reads++;
+      if (denyRead) return route.fulfill({ status: 403, json: {} });
       if (delayRead) {
         markReadStarted();
         await delayRead;
@@ -199,9 +203,37 @@ async function verify(browser, url) {
     assert.equal(await page.locator('#dashboard').isVisible(), false);
     assert.ok(await page.locator('#connect').isVisible());
     const storage = await page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }));
-    assert.deepEqual(Object.keys(storage.local), ['sangraha.familyAgenda.google.v1']);
-    assert.deepEqual(Object.keys(JSON.parse(Object.values(storage.local)[0])), ['client', 'key', 'project']);
+    const configKey = 'sangraha.familyAgenda.google.v1';
+    const selectionKey = 'sangraha.familyAgenda.selection.v1';
+    assert.deepEqual(Object.keys(storage.local).sort(), [configKey, selectionKey]);
+    const settings = JSON.parse(storage.local[configKey]);
+    assert.deepEqual(Object.keys(settings), ['client', 'key', 'project']);
+    assert.deepEqual(JSON.parse(storage.local[selectionKey]), { client: settings.client, file });
     assert.deepEqual(storage.session, {});
+
+    const readsBeforeReload = reads;
+    await page.reload();
+    await page.getByRole('button', { name: 'Forget saved agenda' }).waitFor();
+    await page.waitForFunction(() => window.google?.picker && window.google?.accounts);
+    assert.equal(reads, readsBeforeReload, 'a saved document must only be read after Google authorization');
+    assert.equal(await page.locator('#dashboard').isVisible(), false);
+    await page.locator('#connect').click();
+    await page.getByText('Loaded private agenda.', { exact: true }).waitFor();
+    assert.equal(reads, readsBeforeReload + 1, 'a fresh authorization reopens the picked document');
+    assert.equal(await page.evaluate(() => Boolean(window.mockPickerVisible)), false);
+
+    denyRead = true;
+    await page.locator('#lock').click();
+    await page.locator('#connect').click();
+    await page.getByText(/Google Docs access is unavailable/).waitFor();
+    assert.equal(await page.locator('#dashboard').isVisible(), false);
+    assert.ok(await page.locator('#pick').isEnabled());
+    await page.locator('#lock').click();
+    await page.getByRole('button', { name: 'Forget saved agenda' }).click();
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), selectionKey), null);
+    await page.locator('#connect').click();
+    await page.getByText('Authorized. Select your private agenda document.').waitFor();
+    assert.equal(reads, readsBeforeReload + 2, 'forgetting the document returns to manual selection');
     assert.deepEqual(errors, []);
   } finally {
     releaseRead?.();
@@ -218,7 +250,7 @@ async function verifyOfflineShell(browser, url) {
     await page.reload();
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     const files = await page.evaluate(async () => {
-      const cache = await caches.open('sangraha-family-agenda-shell-v3');
+      const cache = await caches.open('sangraha-family-agenda-shell-v4');
       return (await cache.keys()).map(request => new URL(request.url).pathname).sort();
     });
     assert.deepEqual(files, [
