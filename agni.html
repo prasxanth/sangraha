@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Agni">
-<meta name="theme-color" content="#090c0f">
+<meta name="theme-color" content="#14110d">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcng9IjIyIiBmaWxsPSIjMDkwYzBmIi8+PHBhdGggZD0iTTUwIDE4IEM1MCAxOCA2MiAzMiA2MiA0NCBDNjIgNTAgNTggNTQgNTQgNTYgQzU2IDQ4IDUwIDQyIDUwIDQyIEM1MCA0MiA0NCA1MiA0NiA2MCBDNDAgNTYgMzggNTAgMzggNDQgQzM4IDMyIDUwIDE4IDUwIDE4WiIgZmlsbD0iIzRFQzlCOCIgb3BhY2l0eT0iMC45Ii8+PHBhdGggZD0iTTUwIDM4IEM1MCAzOCA1NiA0NiA1NSA1NCBDNTIgNTcgNDggNTcgNDUgNTQgQzQ0IDQ2IDUwIDM4IDUwIDM4WiIgZmlsbD0iI0ZBQzc3NSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjYiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMjUiLz48L3N2Zz4=">
   <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
   <link rel="apple-touch-startup-image" href="data:image/png;base64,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">
@@ -14,18 +14,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:      #090c0f;
-  --bg2:     #0f1318;
-  --bg3:     #161c23;
-  --bg4:     #1d2530;
-  --bg5:     #24303d;
+  --bg:      #14110d;
+  --bg2:     #1d1812;
+  --bg3:     #262018;
+  --bg4:     #30271c;
+  --bg5:     #3c3022;
   --border:  rgba(255,255,255,0.07);
   --border2: rgba(255,255,255,0.13);
-  --text:    #dde6ef;
-  --text2:   #8a9db0;
-  --text3:   #4a5a6a;
-  --cyan:    #4EC9B8;
-  --cyan2:   #9FE5DC;
+  --text:    #f5ecdd;
+  --text2:   #d4c3aa;
+  --text3:   #ad9d85;
+  --brass:    #dbb66e;
+  --brass2:   #f0d9a5;
   --blue:    #5B9BD5;
   --blue2:   #A8CFF0;
   --amber:   #D4901A;
@@ -36,8 +36,6 @@
   --green2:  #8FD4A8;
   --purple:  #8B7FD4;
   --purple2: #C0B8F0;
-  --safe-b:  env(safe-area-inset-bottom, 0px);
-  --safe-t:  env(safe-area-inset-top, 0px);
   --sans:    'Nunito', system-ui, sans-serif;
   --serif:   'Playfair Display', Georgia, serif;
   --mono:    'DM Mono', monospace;
@@ -50,8 +48,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); }
 body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; font-size: 15px; line-height: 1.6; }
 
 /* ─── SHELL ───────────────────────────────────────────────── */
-#app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
-.status-bar { height: var(--safe-t); background: var(--bg); flex-shrink: 0; }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; overflow: hidden; }
 
 /* ─── HEADER ──────────────────────────────────────────────── */
 .app-header {
@@ -59,37 +56,37 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
   padding: 10px 18px; gap: 10px;
   border-bottom: 1px solid var(--border); background: var(--bg);
 }
-.hdr-back { color: var(--cyan); font-size: 22px; cursor: pointer; display: none; padding-right: 4px; line-height: 1; user-select: none; }
+.hdr-back { color: var(--brass); font-size: 22px; cursor: pointer; display: none; padding-right: 4px; line-height: 1; user-select: none; }
 .hdr-back.vis { display: block; }
 .hdr-label { font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em; color: var(--text3); text-transform: uppercase; flex: 1; }
-.hdr-logo { font-family: var(--serif); font-size: 19px; color: var(--cyan2); flex-shrink: 0; }
+.hdr-logo { font-family: var(--serif); font-size: 19px; color: var(--brass2); flex-shrink: 0; }
 .hdr-time { font-family: var(--mono); font-size: 11px; color: var(--text2); flex: 1; text-align: right; }
 
 /* ─── CONTENT ─────────────────────────────────────────────── */
-#content { flex: 1; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
+#content { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
 .screen { display: none; min-height: 100%; animation: fadeUp 0.28s ease both; }
 .screen.active { display: block; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ─── BOTTOM NAV ──────────────────────────────────────────── */
-.bottom-nav { flex-shrink: 0; display: flex; background: var(--bg2); border-top: 1px solid var(--border2); padding-bottom: var(--safe-b); }
+.bottom-nav { flex-shrink: 0; display: flex; background: var(--bg2); border-top: 1px solid var(--border2); padding-bottom: 0; }
 .nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 9px 4px; border: none; background: transparent; cursor: pointer; }
 .nav-btn:active { opacity: 0.5; }
 .nav-icon svg { width: 20px; height: 20px; }
 .nav-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text3); }
-.nav-btn.active .nav-label { color: var(--cyan); }
-.nav-btn.active .nav-icon svg { stroke: var(--cyan); }
+.nav-btn.active .nav-label { color: var(--brass); }
+.nav-btn.active .nav-icon svg { stroke: var(--brass); }
 .nav-btn:not(.active) .nav-icon svg { stroke: var(--text3); }
 
 /* ─── SHARED ──────────────────────────────────────────────── */
 .wrap { padding: 20px 18px 28px; }
 .sec-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.13em; color: var(--text3); text-transform: uppercase; margin-bottom: 10px; }
 .scr-head { margin-bottom: 18px; }
-.scr-head h2 { font-family: var(--serif); font-size: 22px; color: var(--cyan2); margin-bottom: 3px; }
+.scr-head h2 { font-family: var(--serif); font-size: 22px; color: var(--brass2); margin-bottom: 3px; }
 .scr-head p { font-size: 12px; color: var(--text3); font-style: italic; }
 .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
 .info-box { background: var(--bg3); border-radius: var(--r-sm); padding: 11px 13px; font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: 12px; }
-.info-box strong { color: var(--cyan2); font-weight: 600; }
+.info-box strong { color: var(--brass2); font-weight: 600; }
 
 /* expand cards */
 .xc { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-md); margin-bottom: 8px; overflow: hidden; }
@@ -110,7 +107,7 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 
 .home-intro { margin-bottom: 22px; }
 .home-intro-sub { font-family: var(--mono); font-size: 9px; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 5px; }
-.home-intro-title { font-family: var(--serif); font-size: 24px; color: var(--cyan2); margin-bottom: 4px; line-height: 1.2; }
+.home-intro-title { font-family: var(--serif); font-size: 24px; color: var(--brass2); margin-bottom: 4px; line-height: 1.2; }
 .home-intro-body { font-size: 13px; color: var(--text2); line-height: 1.6; }
 
 /* Timeline */
@@ -119,7 +116,7 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
   content: '';
   position: absolute; left: 9px; top: 8px; bottom: 8px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--cyan) 0%, rgba(78,201,184,0.2) 100%);
+  background: linear-gradient(to bottom, var(--brass) 0%, rgba(219,182,110,0.2) 100%);
   border-radius: 1px;
 }
 
@@ -130,17 +127,13 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
   border: 2px solid var(--bg);
   flex-shrink: 0;
 }
-.tl-dot.active { background: var(--cyan); box-shadow: 0 0 0 3px rgba(78,201,184,0.25); }
 .tl-dot.past   { background: var(--text3); opacity: 0.5; }
-.tl-dot.future { background: var(--bg3); border: 2px solid var(--border2); }
 
 /* Lab card */
 .lab-card {
   background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-lg);
-  overflow: hidden; cursor: pointer; transition: border-color .15s;
+  overflow: hidden;
 }
-.lab-card:active { border-color: var(--border2); }
-.lab-card.active-entry { border-color: rgba(78,201,184,0.35); }
 
 .lab-card-header { padding: 13px 15px 11px; }
 .lab-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
@@ -158,17 +151,6 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 .val-lo { color: var(--amber2); }
 .val-ok { color: var(--green2); }
 
-/* Arrow connector from lab → protocol */
-.connector {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 15px; background: var(--bg3);
-  border-top: 1px solid var(--border);
-  cursor: pointer;
-}
-.connector-label { font-family: var(--mono); font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; flex: 1; }
-.connector-protocol { font-family: var(--mono); font-size: 10px; font-weight: 500; }
-.connector-arrow { font-size: 13px; color: var(--text3); }
-
 /* Protocol pill inside lab card */
 .proto-pill {
   display: flex; align-items: center; gap: 10px;
@@ -185,8 +167,6 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 .proto-pill-chevron { color: var(--text3); font-size: 15px; }
 
 .proto-pill.sep  .proto-pill-name { color: var(--coral2); }
-.proto-pill.sepl .proto-pill-name { color: var(--green2); }
-.proto-pill.future .proto-pill-name { color: var(--text3); }
 
 /* Gate mini summary */
 .gate-mini { display: flex; gap: 5px; flex-wrap: wrap; padding: 10px 15px; border-top: 1px solid var(--border); }
@@ -198,47 +178,13 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 .gm-item .val.fail { color: var(--coral2); }
 .gm-item .val.pass { color: var(--green2); }
 
-/* Future entry */
-.future-card {
-  background: var(--bg2); border: 1px dashed var(--border2); border-radius: var(--r-lg);
-  padding: 14px 15px; opacity: 0.5;
-}
-.future-card-label { font-family: var(--mono); font-size: 9px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
-.future-card-title { font-size: 14px; color: var(--text2); }
-
 /* ══════════════════════════════════════════════════════════
    PROTOCOL DETAIL SCREEN
 ══════════════════════════════════════════════════════════ */
-.proto-origin-banner {
-  background: var(--bg3);
-  border: 1px solid rgba(78,201,184,0.2);
-  border-radius: var(--r-lg);
-  padding: 13px 15px;
-  margin-bottom: 18px;
-  cursor: pointer;
-  display: flex; align-items: center; gap: 11px;
-}
-.proto-origin-banner:active { background: var(--bg4); }
-.pob-left { flex: 1; }
-.pob-label { font-family: var(--mono); font-size: 8px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
-.pob-date { font-size: 13px; font-weight: 600; color: var(--text); }
-.pob-metrics { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 2px; line-height: 1.5; }
-.pob-arrow { color: var(--cyan); font-size: 16px; }
-
-.proto-phase-badge {
-  display: inline-flex; align-items: center; gap: 7px;
-  background: rgba(224,112,96,0.1); border: 1px solid rgba(224,112,96,0.3);
-  border-radius: 20px; padding: 5px 12px 5px 8px;
-  font-family: var(--mono); font-size: 10px; color: var(--coral2);
-  margin-bottom: 16px;
-}
-.proto-phase-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); animation: pulse 2.5s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }
-
 .ptabs { display: flex; border-bottom: 1px solid var(--border2); margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
 .ptabs::-webkit-scrollbar { display: none; }
 .ptab { padding: 8px 15px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; color: var(--text3); border: none; background: transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
-.ptab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+.ptab.active { color: var(--brass); border-bottom-color: var(--brass); }
 .ptab-section { display: none; }
 .ptab-section.active { display: block; }
 
@@ -246,17 +192,17 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 .dtabs { display: flex; border-bottom: 1px solid var(--border2); margin-bottom: 16px; overflow-x: auto; scrollbar-width: none; }
 .dtabs::-webkit-scrollbar { display: none; }
 .dtab { padding: 7px 13px; font-family: var(--mono); font-size: 9px; letter-spacing: 0.09em; color: var(--text3); border: none; background: transparent; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
-.dtab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+.dtab.active { color: var(--brass); border-bottom-color: var(--brass); }
 
 /* Time blocks */
 .tblock { margin-bottom: 16px; }
 .tblock-hdr { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
-.tbadge { font-family: var(--mono); font-size: 8px; letter-spacing: 0.07em; padding: 3px 9px; border-radius: 3px; text-transform: uppercase; font-weight: 600; color: #090c0f; }
+.tbadge { font-family: var(--mono); font-size: 8px; letter-spacing: 0.07em; padding: 3px 9px; border-radius: 3px; text-transform: uppercase; font-weight: 600; color: #14110d; }
 .tbadge.waking    { background: var(--purple2); }
-.tbadge.early     { background: var(--cyan2); }
+.tbadge.early     { background: var(--brass2); }
 .tbadge.breakfast { background: var(--amber2); }
 .tbadge.midmorn   { background: var(--blue2); }
-.tbadge.prelunch  { background: #9FE5DC; }
+.tbadge.prelunch  { background: #f0d9a5; }
 .tbadge.lunch     { background: var(--green2); }
 .tbadge.afternoon { background: var(--purple2); }
 .tbadge.dinner    { background: var(--coral2); }
@@ -290,13 +236,13 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 .cav-hdr.open .cav-arr { transform: rotate(90deg); }
 .cav-body { display: none; padding: 11px 13px 14px; }
 .cav-body.open { display: block; }
-.cav-condition { font-size: 13px; color: var(--cyan2); font-weight: 500; margin-bottom: 7px; }
+.cav-condition { font-size: 13px; color: var(--brass2); font-weight: 500; margin-bottom: 7px; }
 .cav-reason { background: var(--bg4); border-left: 2px solid var(--amber); border-radius: 0 5px 5px 0; padding: 7px 10px; font-family: var(--mono); font-size: 10px; color: var(--amber2); line-height: 1.5; }
 
 .sit-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-md); padding: 12px 14px; margin-bottom: 7px; }
-.sit-trigger { font-family: var(--mono); font-size: 8px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.sit-trigger { font-family: var(--mono); font-size: 8px; color: var(--brass); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
 .sit-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
-.sit-action { background: var(--bg3); border-left: 2px solid var(--cyan); border-radius: 0 5px 5px 0; padding: 6px 10px; font-size: 12px; color: var(--text2); line-height: 1.5; }
+.sit-action { background: var(--bg3); border-left: 2px solid var(--brass); border-radius: 0 5px 5px 0; padding: 6px 10px; font-size: 12px; color: var(--text2); line-height: 1.5; }
 .sit-why { font-family: var(--mono); font-size: 9px; color: var(--text3); margin-top: 6px; line-height: 1.4; }
 
 /* compare table */
@@ -312,12 +258,12 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
    LABS SCREEN (full detail)
 ══════════════════════════════════════════════════════════ */
 .lab-full-header {
-  background: linear-gradient(135deg, rgba(78,201,184,0.1) 0%, rgba(91,155,213,0.07) 100%);
-  border: 1px solid rgba(78,201,184,0.2);
+  background: linear-gradient(135deg, rgba(219,182,110,0.1) 0%, rgba(91,155,213,0.07) 100%);
+  border: 1px solid rgba(219,182,110,0.2);
   border-radius: var(--r-lg); padding: 15px 16px; margin-bottom: 18px;
 }
 .lfh-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
-.lfh-date { font-family: var(--mono); font-size: 9px; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+.lfh-date { font-family: var(--mono); font-size: 9px; color: var(--brass); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
 .lfh-title { font-size: 16px; font-weight: 600; color: var(--text); }
 .lfh-badge { font-family: var(--mono); font-size: 8px; background: var(--bg4); border: 1px solid var(--border2); padding: 3px 8px; border-radius: 3px; color: var(--text3); }
 .lfh-activated { font-family: var(--mono); font-size: 9px; color: var(--text3); }
@@ -334,37 +280,122 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 /* ══════════════════════════════════════════════════════════
    SUPPS SCREEN
 ══════════════════════════════════════════════════════════ */
+
+/* Brass reader */
+.app-header { min-height: 54px; padding-inline: clamp(16px, 4vw, 48px); }
+.hdr-back { border: 0; background: transparent; min-width: 32px; min-height: 36px; }
+.hdr-label, .nav-label { font-size: 11px; }
+.hdr-logo { font-size: 24px; }
+#content {
+  background: radial-gradient(ellipse at 75% 0%, rgba(219,182,110,.09), transparent 55%);
+}
+.wrap { max-width: 1100px; margin-inline: auto; padding: clamp(16px, 4vw, 40px); }
+.bottom-nav { justify-content: center; }
+.nav-btn { flex: 0 1 220px; min-width: 0; min-height: 58px; }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+.home-intro {
+  padding: clamp(20px, 5vw, 54px);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  background: linear-gradient(122deg, #362a1a, var(--bg2) 68%);
+}
+.home-intro-title { font-size: clamp(32px, 6vw, 60px); font-weight: 400; }
+.home-intro-body { max-width: 48ch; font-size: 15px; margin-top: 10px; }
+.agni-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.agni-action {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 8px 14px; border: 1px solid var(--border2); border-radius: var(--r-sm);
+  background: var(--bg3); color: var(--brass2); font: inherit; cursor: pointer;
+}
+.agni-action.primary { background: var(--brass2); color: var(--bg); font-weight: 700; }
+.history-title, .review-card h3 { color: var(--brass2); font-family: var(--serif); font-weight: 500; }
+.history-title { margin-bottom: 10px; }
+.home-layout, .lab-grid, .review-grid { display: grid; gap: 16px; }
+.lab-grid, .review-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); }
+.lab-grid { align-items: start; }
+.review-card, .latest-results { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px; }
+.review-card p { margin-top: 8px; }
+.review-card a { color: var(--brass2); }
+.review-urgent { border-color: rgba(224,112,96,.45); }
+.lab-grid .lab-cat { margin: 0; }
+.lab-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; line-height: 1.35; }
+.lab-table caption { text-align: left; margin-bottom: 8px; color: var(--brass2); font-weight: 700; }
+.lab-table th, .lab-table td { padding: 8px 5px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.lab-table th { font-weight: 600; }
+.lab-table thead { color: var(--text3); }
+.lab-table td:last-child { color: var(--text2); font-size: 12px; }
+.lab-table td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.latest-metrics { padding: 0; margin: 12px 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.latest-metrics .lcm { padding: 12px 5px; }
+.latest-metrics .lcm-val { font-size: clamp(16px, 2vw, 24px); margin-top: 4px; }
+.latest-metrics .lcm-name { color: var(--text2); font-size: 10px; }
+.metric-unit { font-size: 9px; }
+.latest-metrics .trend { color: var(--text3); font-size: 11px; margin-top: 3px; }
+.historical-labs { margin-top: 20px; }
+.historical-labs summary { color: var(--brass2); cursor: pointer; padding: 10px 0; }
+.ptabs, .dtabs { flex-wrap: wrap; overflow: visible; }
+.ptab, .dtab { min-height: 40px; padding-inline: 10px; font-size: 11px; }
+button.proto-pill { width: 100%; font: inherit; text-align: left; border: 0; border-top: 1px solid var(--border); }
+button.proto-pill:focus-visible { outline-offset: -3px; }
+button.proto-pill .proto-pill-text > span { display: block; }
+.lab-card .agni-actions { margin: 0 12px 12px; }
+@media (min-width: 780px) {
+  .latest-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .home-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  #sched-content, #supps-content, #caveats-content, #situations-content {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; align-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen { animation: none; }
+}
 </style>
 </head>
 <body>
 <div id="app">
-  <div class="status-bar"></div>
 
   <div class="app-header">
-    <div class="hdr-back" id="back-btn" onclick="goBack()">‹</div>
-    <div class="hdr-label" id="hdr-label">Agni</div>
+    <button class="hdr-back" id="back-btn" type="button" onclick="goBack()" aria-label="Back">‹</button>
+    <div class="hdr-label" id="hdr-label"></div>
     <div class="hdr-logo">Agni</div>
     <div class="hdr-time" id="hdr-time"></div>
   </div>
 
-  <div id="content">
+  <main id="content">
 
     <!-- ══ HOME: Lab → Protocol Timeline ══════════════════════ -->
     <div class="screen active" id="screen-home">
       <div class="wrap">
 
         <div class="home-intro">
-          <div class="home-intro-sub">Lab-Directed Protocol System</div>
-          <div class="home-intro-title">Each lab result<br>activates a protocol.</div>
-          <div class="home-intro-body">Tap any result set to see exactly what it found, why it chose this protocol, and the daily plan it generated.</div>
+          <p class="home-intro-sub">November 25, 2026 · Fasting</p>
+          <h1 class="home-intro-title">Function Health results</h1>
+          <p class="home-intro-body">Iron stores and hemoglobin fell. Triglycerides and A1c improved. Reviewing the anemia comes first in the next SEP decision.</p>
+          <div class="agni-actions">
+            <button class="agni-action primary" onclick="openLabEntry()">View latest labs</button>
+            <button class="agni-action" onclick="openProtocol()">Review SEP changes</button>
+          </div>
         </div>
 
-        <div class="timeline">
-
+        <div class="home-layout">
+          <section class="latest-results">
+            <h2 class="history-title">Change since April</h2>
+            <div class="lab-card-metrics latest-metrics">
+              <div class="lcm"><div class="lcm-name">Ferritin</div><div class="lcm-val val-lo">6 <span class="metric-unit">ng/mL</span></div><div class="trend">from 9</div></div>
+              <div class="lcm"><div class="lcm-name">Hemoglobin</div><div class="lcm-val val-lo">11.8 <span class="metric-unit">g/dL</span></div><div class="trend">from 13.7</div></div>
+              <div class="lcm"><div class="lcm-name">Iron saturation</div><div class="lcm-val val-lo">16%</div><div class="trend">from 21%</div></div>
+              <div class="lcm"><div class="lcm-name">Triglycerides</div><div class="lcm-val val-hi">152 <span class="metric-unit">mg/dL</span></div><div class="trend">from 167</div></div>
+              <div class="lcm"><div class="lcm-name">ApoB</div><div class="lcm-val val-hi">100 <span class="metric-unit">mg/dL</span></div><div class="trend">from 102</div></div>
+              <div class="lcm"><div class="lcm-name">HbA1c</div><div class="lcm-val val-ok">5.6%</div><div class="trend">from 5.8%</div></div>
+            </div>
+          </section>
+          <section>
+            <h2 class="history-title">Previous panels</h2>
+            <div class="timeline">
           <!-- ENTRY 1: Dec 2025 — HISTORICAL -->
           <div class="tl-entry">
             <div class="tl-dot past"></div>
-            <div class="lab-card" style="cursor:default;opacity:0.8;">
+            <div class="lab-card">
               <div class="lab-card-header">
                 <div class="lab-card-top">
                   <div>
@@ -383,15 +414,14 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
                 <div class="lcm"><div class="lcm-val val-hi">29</div><div class="lcm-name">HDL</div></div>
                 <div class="lcm"><div class="lcm-val val-hi">2.6</div><div class="lcm-name">hs-CRP</div></div>
               </div>
-              <!-- THE KEY CONNECTOR: Lab activated this protocol -->
-              <div class="proto-pill sep" onclick="openProtocol('sep','dec2025')">
+              <!-- Historical Phase 1 record -->
+              <div class="proto-pill sep">
                 <div class="proto-pill-icon">🔴</div>
                 <div class="proto-pill-text">
                   <div class="proto-pill-label">→ Activated Protocol</div>
                   <div class="proto-pill-name">SEP Reset · Phase 1</div>
                   <div class="proto-pill-reason">ApoB 114 · TG 277 · LDL-P 2157 · Ferritin 7 triggered decongestive reset</div>
                 </div>
-                <div class="proto-pill-chevron">›</div>
               </div>
               <!-- Gate progress mini -->
               <div class="gate-mini">
@@ -405,10 +435,10 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
             </div>
           </div>
 
-          <!-- ENTRY 2: Apr 2026 — ACTIVE -->
+          <!-- ENTRY 2: Apr 2026 — HISTORICAL -->
           <div class="tl-entry">
-            <div class="tl-dot active"></div>
-            <div class="lab-card active-entry" onclick="openLabEntry()">
+            <div class="tl-dot past"></div>
+            <div class="lab-card">
               <div class="lab-card-header">
                 <div class="lab-card-top">
                   <div>
@@ -427,16 +457,18 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
                 <div class="lcm"><div class="lcm-val val-lo">29</div><div class="lcm-name">HDL</div></div>
                 <div class="lcm"><div class="lcm-val val-hi">1.9</div><div class="lcm-name">hs-CRP</div></div>
               </div>
-              <!-- Protocol activated by this result -->
-              <div class="proto-pill sep" onclick="event.stopPropagation();openProtocol('sep','apr2026')">
-                <div class="proto-pill-icon">🔴</div>
-                <div class="proto-pill-text">
-                  <div class="proto-pill-label">→ Activated Protocol</div>
-                  <div class="proto-pill-name">SEP Reset · Phase 2</div>
-                  <div class="proto-pill-reason">TG ✓ LDL-P ✓ improved · ApoB 102 · Ferritin 9 · HbA1c 5.8 · hs-CRP 1.9 still failing</div>
-                </div>
-                <div class="proto-pill-chevron">›</div>
+              <div class="agni-actions">
+                <button class="agni-action" onclick="openLabEntry(true)">View April results</button>
               </div>
+              <button class="proto-pill sep" onclick="openProtocol('schedule')">
+                <span class="proto-pill-icon">🔴</span>
+                <span class="proto-pill-text">
+                  <span class="proto-pill-label">→ Activated Protocol</span>
+                  <span class="proto-pill-name">SEP Reset · Phase 2</span>
+                  <span class="proto-pill-reason">TG ✓ LDL-P ✓ improved · ApoB 102 · Ferritin 9 · HbA1c 5.8 · hs-CRP 1.9 still failing</span>
+                </span>
+                <span class="proto-pill-chevron">›</span>
+              </button>
               <!-- Gate progress mini -->
               <div class="gate-mini">
                 <div class="gm-item"><div class="gm-dot fail"></div><span>ApoB <span class="val fail">102</span></span></div>
@@ -449,36 +481,9 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
             </div>
           </div>
 
-          <!-- ENTRY 3: ~Jul–Aug 2026 — Future / Pending -->
-          <div class="tl-entry">
-            <div class="tl-dot future"></div>
-            <div class="future-card">
-              <div class="future-card-label">⏳ Planned · ~July–August 2026</div>
-              <div class="future-card-title">Follow-up Panel · 8–12 weeks on SEP Phase 2</div>
-              <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--text3);line-height:1.6;">
-                Gate markers: ApoB, LDL-P, TG, HDL, Ferritin, hs-CRP, HbA1c, AST/ALT<br>
-                If all 8 gates pass → SEP-L activated<br>
-                If TG 150–180 → Hold SEP-L, continue Phase 2<br>
-                If 2+ worsen → Re-evaluate protocol
-              </div>
             </div>
-          </div>
-
-          <!-- ENTRY 4: SEP-L — future -->
-          <div class="tl-entry">
-            <div class="tl-dot future"></div>
-            <div class="future-card">
-              <div class="future-card-label">Conditional · Gates-dependent</div>
-              <div class="future-card-title">SEP-L Reversal Phase</div>
-              <div style="margin-top:8px;font-family:var(--mono);font-size:9px;color:var(--text3);line-height:1.6;">
-                ApoB ≤90 · LDL-P ≤1400 · TG ≤180 · HDL ≥35 · Ferritin ≥30 · hs-CRP ≤1.5<br>
-                Shifts from export dominance → production control<br>
-                Protein-anchored breakfast · therapeutic Omega-3 · pulsed fiber
-              </div>
-            </div>
-          </div>
-
-        </div><!-- /timeline -->
+          </section>
+        </div>
 
       </div>
     </div>
@@ -486,17 +491,122 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
     <!-- ══ LAB DETAIL ══════════════════════════════════════════ -->
     <div class="screen" id="screen-labs">
       <div class="wrap">
+        <div class="scr-head">
+          <h2>November 2026 labs</h2>
+          <p>Function Health · Quest Diagnostics · Fasting draw November 25 · Final report December 12</p>
+        </div>
+        <div class="info-box">
+          Selected markers from the final report. Arrows indicate a result above or below the listed Quest threshold. Lp(a) appears in the historical panel only.
+        </div>
+        <div class="lab-grid">
+          <section class="latest-results">
+            <table class="lab-table">
+              <caption>Iron &amp; blood count</caption>
+              <thead><tr><th scope="col">Marker</th><th scope="col">Result</th><th scope="col">Quest reference</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Ferritin</th><td class="val-lo">6 <span aria-label="low">↓</span></td><td>38–380 ng/mL</td></tr>
+              <tr><th scope="row">Iron saturation</th><td class="val-lo">16% <span aria-label="low">↓</span></td><td>20–48%</td></tr>
+              <tr><th scope="row">Hemoglobin</th><td class="val-lo">11.8 <span aria-label="low">↓</span></td><td>13.2–17.1 g/dL</td></tr>
+              <tr><th scope="row">Hematocrit</th><td class="val-lo">35.1% <span aria-label="low">↓</span></td><td>39.4–51.1%</td></tr>
+              <tr><th scope="row">Red blood cells</th><td class="val-lo">4.02 <span aria-label="low">↓</span></td><td>4.20–5.80 million/µL</td></tr>
+              <tr><th scope="row">MCV</th><td>87.3</td><td>81.4–101.7 fL</td></tr>
+              <tr><th scope="row">Iron, total</th><td>62</td><td>50–180 µg/dL</td></tr>
+              <tr><th scope="row">TIBC</th><td>387</td><td>250–425 µg/dL</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="latest-results">
+            <table class="lab-table">
+              <caption>Lipids &amp; inflammation</caption>
+              <thead><tr><th scope="col">Marker</th><th scope="col">Result</th><th scope="col">Quest reference</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">ApoB</th><td class="val-hi">100 <span aria-label="high">↑</span></td><td>&lt;90 mg/dL</td></tr>
+              <tr><th scope="row">LDL-C</th><td>97</td><td>&lt;100 mg/dL</td></tr>
+              <tr><th scope="row">Non-HDL-C</th><td>122</td><td>&lt;130 mg/dL</td></tr>
+              <tr><th scope="row">HDL-C</th><td class="val-lo">28 <span aria-label="low">↓</span></td><td>≥40 mg/dL</td></tr>
+              <tr><th scope="row">Triglycerides</th><td class="val-hi">152 <span aria-label="high">↑</span></td><td>&lt;150 mg/dL</td></tr>
+              <tr><th scope="row">Total cholesterol</th><td>150</td><td>&lt;200 mg/dL</td></tr>
+              <tr><th scope="row">Total / HDL ratio</th><td class="val-hi">5.4 <span aria-label="high">↑</span></td><td>&lt;5.0</td></tr>
+              <tr><th scope="row">hs-CRP</th><td>1.2</td><td>&lt;1.0 mg/L optimal</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="latest-results">
+            <table class="lab-table">
+              <caption>LDL &amp; HDL particles</caption>
+              <thead><tr><th scope="col">Marker</th><th scope="col">Result</th><th scope="col">Quest reference</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">LDL particle number</th><td class="val-hi">1255 <span aria-label="high">↑</span></td><td>&lt;1138 nmol/L</td></tr>
+              <tr><th scope="row">Small LDL</th><td>130</td><td>&lt;142 nmol/L</td></tr>
+              <tr><th scope="row">Medium LDL</th><td>131</td><td>&lt;215 nmol/L</td></tr>
+              <tr><th scope="row">Large HDL</th><td class="val-lo">4035 <span aria-label="low">↓</span></td><td>&gt;6729 nmol/L</td></tr>
+              <tr><th scope="row">LDL pattern</th><td>B</td><td>A optimal</td></tr>
+              <tr><th scope="row">LDL peak size</th><td class="val-lo">204.6 <span aria-label="low">↓</span></td><td>&gt;222.9 Å</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="latest-results">
+            <table class="lab-table">
+              <caption>Glucose, liver &amp; kidney</caption>
+              <thead><tr><th scope="col">Marker</th><th scope="col">Result</th><th scope="col">Quest reference</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">HbA1c</th><td>5.6%</td><td>&lt;5.7%</td></tr>
+              <tr><th scope="row">Fasting glucose</th><td>98</td><td>65–99 mg/dL</td></tr>
+              <tr><th scope="row">Fasting insulin</th><td>8.5</td><td>≤18.4 µIU/mL</td></tr>
+              <tr><th scope="row">AST</th><td>19</td><td>10–40 U/L</td></tr>
+              <tr><th scope="row">ALT</th><td>32</td><td>9–46 U/L</td></tr>
+              <tr><th scope="row">GGT</th><td>9</td><td>3–95 U/L</td></tr>
+              <tr><th scope="row">Creatinine</th><td>0.93</td><td>0.60–1.29 mg/dL</td></tr>
+              <tr><th scope="row">eGFR</th><td>104</td><td>≥60 mL/min/1.73 m²</td></tr>
+              <tr><th scope="row">Uric acid</th><td>6.6</td><td>4.0–8.0 mg/dL</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="latest-results">
+            <table class="lab-table">
+              <caption>Fatty acids &amp; nutrients</caption>
+              <thead><tr><th scope="col">Marker</th><th scope="col">Result</th><th scope="col">Quest reference</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">EPA + DPA + DHA</th><td class="val-lo">5.0% <span aria-label="low">↓</span></td><td>&gt;5.4% by weight</td></tr>
+              <tr><th scope="row">Omega-6 / omega-3</th><td>8.1</td><td>3.7–14.4</td></tr>
+              <tr><th scope="row">Arachidonic acid</th><td class="val-lo">7.6% <span aria-label="low">↓</span></td><td>8.6–15.6% by weight</td></tr>
+              <tr><th scope="row">Vitamin D, 25-OH</th><td>53</td><td>30–100 ng/mL</td></tr>
+              <tr><th scope="row">RBC magnesium</th><td>6.4</td><td>4.0–6.4 mg/dL</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section class="latest-results">
+            <table class="lab-table">
+              <caption>Hormones</caption>
+              <thead><tr><th scope="col">Marker</th><th scope="col">Result</th><th scope="col">Quest reference</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">SHBG</th><td>12</td><td>10–50 nmol/L</td></tr>
+              <tr><th scope="row">Total testosterone</th><td>272</td><td>250–1100 ng/dL</td></tr>
+              <tr><th scope="row">Free testosterone</th><td>66.5</td><td>35.0–155.0 pg/mL</td></tr>
+              <tr><th scope="row">DHEA-S</th><td>156</td><td>61–442 µg/dL</td></tr>
+              <tr><th scope="row">TSH</th><td>1.27</td><td>0.40–4.50 mIU/L</td></tr>
+              <tr><th scope="row">Cortisol, total</th><td>6.7 µg/dL</td><td>Time-dependent</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+        <div class="agni-actions">
+          <button class="agni-action" onclick="openProtocol()">Review SEP changes</button>
+        </div>
+        <details class="historical-labs" id="april-labs">
+          <summary>April 2026 results and earlier comparison values</summary>
         <div class="lab-full-header">
           <div class="lfh-top">
             <div>
               <div class="lfh-date">April 24, 2026 · Fasting · Quest</div>
               <div class="lfh-title">Function Health Panel</div>
             </div>
-            <div class="lfh-badge">SZ648122W</div>
+            <div class="lfh-badge">Historical</div>
           </div>
           <div class="lfh-activated">→ Activated: <strong>SEP Reset Phase 2</strong> · 5 of 8 gates failing (TG ✓ LDL-P ✓ AST/ALT ✓)</div>
         </div>
 
+        <div class="info-box">April total cholesterol is 149 mg/dL in Quest’s November comparison column. Quest dates the previous omega-3, SHBG, total testosterone, RBC magnesium, vitamin D, DHEA-S and TSH values to December 2025.</div>
         <!-- Gate status -->
         <div class="sec-label">Transition Gate Status</div>
         <div class="gate-row"><div class="gdot fail"></div><div class="gate-row-label">ApoB</div><div class="gate-row-val fail">102</div><div class="gate-row-target">goal ≤90 (−12 needed)</div></div>
@@ -512,7 +622,7 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 
         <div class="lab-cat">
           <div class="lab-cat-title">Lipids & Lipoproteins</div>
-          <div class="lab-row"><div class="lab-row-name">Total Cholesterol</div><div class="lab-row-val val-ok">179</div><div class="lab-row-range">&lt;200</div><div class="lab-row-flag">✓</div></div>
+          <div class="lab-row"><div class="lab-row-name">Total Cholesterol</div><div class="lab-row-val val-ok">149</div><div class="lab-row-range">&lt;200</div><div class="lab-row-flag">✓</div></div>
           <div class="lab-row"><div class="lab-row-name">HDL</div><div class="lab-row-val val-lo">29</div><div class="lab-row-range">≥40</div><div class="lab-row-flag">⚠️</div></div>
           <div class="lab-row"><div class="lab-row-name">Triglycerides</div><div class="lab-row-val val-hi">167</div><div class="lab-row-range">&lt;150</div><div class="lab-row-flag">⚠️</div></div>
           <div class="lab-row"><div class="lab-row-name">LDL-C</div><div class="lab-row-val val-ok">93</div><div class="lab-row-range">&lt;100</div><div class="lab-row-flag">✓</div></div>
@@ -560,18 +670,10 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
           <div class="lab-row"><div class="lab-row-name">AST / ALT</div><div class="lab-row-val val-ok">19 / 32</div><div class="lab-row-range">normal</div><div class="lab-row-flag">✓</div></div>
         </div>
 
-        <!-- Protocol link from within labs -->
-        <div class="sec-label" style="margin-top:4px;">Activated Protocol</div>
-        <div class="proto-pill sep" style="border-radius:var(--r-md);border:1px solid rgba(224,112,96,0.3);background:rgba(224,112,96,0.07);" onclick="openProtocol('sep','apr2026')">
-          <div class="proto-pill-icon">🔴</div>
-          <div class="proto-pill-text">
-            <div class="proto-pill-label">Activated by this result set</div>
-            <div class="proto-pill-name">SEP Reset · Phase 2</div>
-            <div class="proto-pill-reason">5 gates still failing · Phase 2 intensified clearance + muscle disposal · 8–12 wk</div>
-          </div>
-          <div class="proto-pill-chevron">›</div>
+        <div class="agni-actions">
+          <button class="agni-action" onclick="openProtocol('schedule')">View archived Phase 2 schedule</button>
         </div>
-
+        </details>
       </div>
     </div>
 
@@ -579,41 +681,50 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
     <div class="screen" id="screen-protocol">
       <div class="wrap">
 
-        <!-- Provenance banner: what labs activated this -->
-        <div class="proto-origin-banner" onclick="navigate('labs','Protocol · SEP Reset')">
-          <div class="pob-left">
-            <div class="pob-label">⬆ Activated by lab results</div>
-            <div class="pob-date">Function Health · Apr 24, 2026</div>
-            <div class="pob-metrics">ApoB 102 · TG 167 · LDL-P 1299 · Ferritin 9 · HbA1c 5.8 · hs-CRP 1.9</div>
-          </div>
-          <div class="pob-arrow">›</div>
-        </div>
-
-        <div class="proto-phase-badge">
-          <div class="proto-phase-dot"></div>
-          SEP Reset · Phase 2 · Active
-        </div>
-
         <div class="scr-head">
-          <h2>SEP Protocol</h2>
-          <p>Signal-Explicit Partitioning · Phase 2 · Intensified Clearance + Muscle Disposal · 8–12 wks</p>
+          <h2>SEP protocol review</h2>
+          <p>Signal-Explicit Partitioning · November 25, 2026 panel</p>
         </div>
 
-        <div class="info-box">
-          <strong>Why SEP Phase 2?</strong> TG and LDL-P improved; ApoB, HDL, Ferritin, HbA1c, and hs-CRP remain failing. Phase 2 intensifies: omega-3 therapy (2–3 g EPA+DHA/day), mandatory post-meal walks for insulin/A1c, BALT shifted to afternoon, iron protected in dedicated 2:30 PM window, berberine anchored at lunch and conditional at dinner. Core diet and sleep unchanged.
-        </div>
-
-        <div class="ptabs">
-          <button class="ptab active" onclick="showPTab('schedule',this)">Schedule</button>
-          <button class="ptab" onclick="showPTab('supps',this)">Supps</button>
-          <button class="ptab" onclick="showPTab('gates',this)">Gates</button>
+        <div class="ptabs" aria-label="Protocol sections">
+          <button class="ptab active" id="review-tab" onclick="showPTab('review',this)">November review</button>
+          <button class="ptab" id="schedule-tab" onclick="showPTab('schedule',this)">Phase 2 schedule</button>
+          <button class="ptab" onclick="showPTab('supps',this)">Supplements</button>
+          <button class="ptab" onclick="showPTab('gates',this)">April gates</button>
           <button class="ptab" onclick="showPTab('caveats',this)">Caveats</button>
           <button class="ptab" onclick="showPTab('situations',this)">Situations</button>
-          <button class="ptab" onclick="showPTab('sepl',this)">→ SEP-L</button>
+          <button class="ptab" onclick="showPTab('sepl',this)">SEP-L draft</button>
         </div>
 
+        <div class="ptab-section active" id="ptab-review">
+          <div class="review-grid">
+            <section class="review-card review-urgent">
+              <h3>Hold SEP-L and address the iron deficiency</h3>
+              <p>Ferritin fell from 9 to 6 ng/mL, iron saturation from 21% to 16%, and hemoglobin from 13.7 to 11.8 g/dL. Together these results are consistent with iron-deficiency anemia even with a normal MCV.</p>
+              <p>Contact primary care promptly to evaluate why iron is falling, review any iron actually taken, and agree on replacement and follow-up. Ask about gastrointestinal blood loss, blood donation and malabsorption. AGA recommends upper endoscopy and colonoscopy for adult men with confirmed iron-deficiency anemia. <a href="https://gastro.org/news/aga-recommends-bidirectional-endoscopy-for-most-patients-with-iron-deficiency-anemia/">AGA evaluation guidance summary</a></p>
+            </section>
+            <section class="review-card">
+              <h3>Replace the fixed iron schedule with a clinician-directed plan</h3>
+              <p>Bring the Phase 2 iron schedule, current supplements and medications to the visit. Ask about a daily or alternate-day oral regimen and a repeat CBC in about 2–4 weeks after starting treatment. Arrange follow-up ferritin and iron saturation, and ask when poor tolerance, poor absorption or inadequate response would warrant IV iron.</p>
+              <p><a href="https://gastro.org/clinical-guidance/management-of-iron-deficiency-anemia/">AGA iron management update</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8515119/">BSG iron-deficiency anemia guideline</a></p>
+            </section>
+            <section class="review-card">
+              <h3>Keep the food and activity habits</h3>
+              <p>Keep the heart-healthy eating pattern and post-meal walks as tolerated. Triglycerides improved to 152 mg/dL and ApoB to 100 mg/dL. Use a clinician-reviewed PREVENT-ASCVD estimate to set lipid goals and discuss whether treatment is appropriate. Defer omega-3 and other supplement dose increases pending that review.</p>
+              <p><a href="https://www.ahajournals.org/doi/10.1161/CIR.0000000000001423">ACC/AHA dyslipidemia guideline</a></p>
+            </section>
+            <section class="review-card">
+              <h3>Recheck glucose after iron recovery</h3>
+              <p>A1c fell from 5.8% to 5.6% while fasting glucose stayed at 98 mg/dL. Iron deficiency and changes in red-cell turnover can affect A1c. Use plasma glucose for interim assessment with your clinician and revisit A1c after the anemia is treated. Defer berberine escalation based on this A1c alone.</p>
+              <p><a href="https://ngsp.org/factors.asp">NGSP on A1c interpretation</a></p>
+            </section>
+          </div>
+        </div>
+
+        <p class="info-box" id="phase-archive-note" hidden>Archived Phase 2 plan for clinician review. The doses, schedules and supplement rules below predate the November results.</p>
+
         <!-- SCHEDULE TAB -->
-        <div class="ptab-section active" id="ptab-schedule">
+        <div class="ptab-section" id="ptab-schedule">
           <div class="dtabs" id="dtabs">
             <button class="dtab" onclick="showDay('Mon',this)">Mon</button>
             <button class="dtab" onclick="showDay('Tue',this)">Tue</button>
@@ -634,7 +745,7 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 
         <!-- GATES TAB -->
         <div class="ptab-section" id="ptab-gates">
-          <div class="info-box">All 8 gates must pass to transition to <strong>SEP-L</strong>. Currently 5 failing (3 new passes: TG, LDL-P, AST/ALT). Retest at 8–12 weeks.</div>
+          <div class="info-box">Original April Phase 2 tracking thresholds. Five were unmet on that panel.</div>
           <div class="gate-row"><div class="gdot fail"></div><div class="gate-row-label">ApoB ≤ 90</div><div class="gate-row-val fail">102 H</div><div class="gate-row-target">−12 needed</div></div>
           <div class="gate-row"><div class="gdot pass"></div><div class="gate-row-label">LDL-P ≤ 1400</div><div class="gate-row-val pass">1299 ✓</div><div class="gate-row-target">passing</div></div>
           <div class="gate-row"><div class="gdot pass"></div><div class="gate-row-label">TG ≤ 180</div><div class="gate-row-val pass">167 ✓</div><div class="gate-row-target">passing</div></div>
@@ -662,10 +773,10 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
 
         <!-- SEP-L TAB -->
         <div class="ptab-section" id="ptab-sepl">
-          <div class="info-box">SEP-L is activated <strong>only after all 8 gates pass</strong> in a follow-up panel. It shifts from bile export dominance to production control.</div>
-          <div class="sec-label">Phase Comparison</div>
+          <div class="info-box">Historical SEP-L proposal. The November review recommends deferring this transition until the anemia has been evaluated and the treatment response reviewed.</div>
+          <div class="sec-label">Original phase comparison</div>
           <table class="comp-table">
-            <thead><tr><th>Lever</th><th>SEP (now)</th><th>SEP-L (future)</th></tr></thead>
+            <thead><tr><th>Lever</th><th>Original SEP draft</th><th>Original SEP-L draft</th></tr></thead>
             <tbody>
               <tr><td>Portfolio+</td><td>2 Tbsp × 2/day</td><td>1–2 Tbsp × 1/day</td></tr>
               <tr><td>Plant Sterols</td><td>2000 mg/day</td><td>1000 mg/day</td></tr>
@@ -683,11 +794,11 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
       </div>
     </div>
 
-  </div><!-- /content -->
+  </main>
 
   <!-- ─── BOTTOM NAV ──────────────────────────────────────── -->
-  <div class="bottom-nav">
-    <button class="nav-btn active" id="nav-home" onclick="navigate('home','Agni')">
+  <nav class="bottom-nav" aria-label="Agni">
+    <button class="nav-btn active" id="nav-home" aria-current="page" onclick="navigate('home')">
       <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
       <div class="nav-label">Timeline</div>
     </button>
@@ -695,11 +806,11 @@ body { font-family: var(--sans); color: var(--text); overscroll-behavior: none; 
       <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v11m0 0H5a2 2 0 00-2 2v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 00-2-2h-4m-5 0h6"/></svg></div>
       <div class="nav-label">Labs</div>
     </button>
-    <button class="nav-btn" id="nav-protocol" onclick="openProtocol('sep','dec2025')">
+    <button class="nav-btn" id="nav-protocol" onclick="openProtocol()">
       <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
       <div class="nav-label">Protocol</div>
     </button>
-  </div>
+  </nav>
 
 </div>
 
@@ -859,18 +970,21 @@ const SITUATIONS = [
 
 /* ─── NAV ─────────────────────────────────────────────────── */
 const screens = ['home','labs','protocol'];
+const screenLabels = {home:'', labs:'Lab results', protocol:'SEP review'};
 let history = ['home'];
 
-function navigate(id, label) {
+function navigate(id) {
   screens.forEach(s => {
     document.getElementById('screen-'+s).classList.remove('active');
     const b = document.getElementById('nav-'+s);
-    if (b) b.classList.remove('active');
+    b.classList.remove('active');
+    b.removeAttribute('aria-current');
   });
   document.getElementById('screen-'+id).classList.add('active');
   const b = document.getElementById('nav-'+id);
-  if (b) b.classList.add('active');
-  document.getElementById('hdr-label').textContent = label || 'Agni';
+  b.classList.add('active');
+  b.setAttribute('aria-current', 'page');
+  document.getElementById('hdr-label').textContent = screenLabels[id];
   document.getElementById('back-btn').classList.toggle('vis', id !== 'home');
   document.getElementById('content').scrollTop = 0;
   if (history[history.length-1] !== id) history.push(id);
@@ -880,12 +994,20 @@ function goBack() {
   history.pop();
   const prev = history[history.length-1] || 'home';
   history.pop();
-  const labels = {home:'Agni',labs:'Lab Results · Apr 2026',protocol:'SEP Protocol'};
-  navigate(prev, labels[prev]);
+  navigate(prev);
 }
 
-function openLabEntry() { navigate('labs','Lab Results · Apr 2026'); }
-function openProtocol(p, src) { navigate('protocol','SEP Protocol'); }
+function openLabEntry(showApril = false) {
+  navigate('labs');
+  const april = document.getElementById('april-labs');
+  april.open = showApril;
+  if (showApril) april.scrollIntoView({block: 'start'});
+}
+
+function openProtocol(tab = 'review') {
+  navigate('protocol');
+  showPTab(tab, document.getElementById(tab + '-tab'));
+}
 
 /* ─── CLOCK ─────────────────────────────────────────────────── */
 function tick() {
@@ -901,6 +1023,7 @@ function showPTab(id, btn) {
   document.querySelectorAll('.ptab-section').forEach(s => s.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('ptab-'+id).classList.add('active');
+  document.getElementById('phase-archive-note').hidden = id === 'review';
 }
 
 /* ─── SCHEDULE ───────────────────────────────────────────────── */
@@ -942,11 +1065,11 @@ function renderSupps() {
       <div class="xh" onclick="toggleX(this)">
         <div class="xh-em">${s.e}</div>
         <div class="xh-name">${s.n}</div>
-        <div class="xh-tag" style="background:rgba(78,201,184,0.12);color:var(--cyan)">${s.f}</div>
+        <div class="xh-tag" style="background:rgba(219,182,110,0.12);color:var(--brass)">${s.f}</div>
         <div class="xh-arr">›</div>
       </div>
       <div class="xb">
-        <div style="font-family:var(--mono);font-size:11px;color:var(--cyan2);margin-bottom:6px;">${s.d}</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--brass2);margin-bottom:6px;">${s.d}</div>
         ${s.note}
       </div>
     </div>`).join('');
