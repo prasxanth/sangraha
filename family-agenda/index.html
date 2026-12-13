@@ -25,11 +25,18 @@
       </div>
       <button id="lock" hidden>Lock</button>
     </header>
+    <p id="message" class="muted" role="status" aria-live="polite"></p>
     <section class="card" id="setup">
       <h2>Connect your private agenda</h2>
-      <p>Connect Google, then choose your Family Agenda document.</p>
-      <form id="configuration" autocomplete="off">
-        <details id="settings" open>
+      <div class="toolbar">
+        <a id="open-live" class="primary action" href="https://sangraha-family-agenda.web.app/">Open Family Agenda</a>
+        <button id="connect" class="primary" hidden disabled>Connect Google</button>
+        <button id="pick" class="primary" hidden disabled>Select agenda file</button>
+        <button id="retry" hidden>Refresh agenda</button>
+      </div>
+      <noscript><p class="muted">Enable JavaScript in Safari to connect to Google.</p></noscript>
+      <form id="configuration" autocomplete="off" hidden>
+        <details id="settings">
           <summary>Google Cloud configuration</summary>
           <p class="muted">Enter the browser configuration for the dedicated Family Agenda project. These settings are saved on this device.</p>
           <label for="client">OAuth web client ID</label>
@@ -42,14 +49,8 @@
           <button id="forget" type="button">Forget configuration</button>
         </details>
       </form>
-      <div class="toolbar">
-        <button id="connect" class="primary" disabled>Connect Google</button>
-        <button id="pick" disabled>Select agenda file</button>
-        <button id="retry" hidden>Refresh agenda</button>
-      </div>
-      <p id="install" class="muted">On iPhone, open this page in Safari, tap Share, then Add to Home Screen and enable Open as Web App when shown.</p>
+      <p id="install" class="muted" hidden>On iPhone, open this page in Safari, tap Share, then Add to Home Screen and enable Open as Web App when shown.</p>
     </section>
-    <p id="message" class="muted" role="status" aria-live="polite">Locked. Connect Google to view your agenda.</p>
     <section id="dashboard" hidden>
       <div class="toolbar">
         <button class="primary" id="refresh">Refresh</button>

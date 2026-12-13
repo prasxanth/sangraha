@@ -6,6 +6,7 @@ const storageKey = 'sangraha.familyAgenda.google.v1';
 const configFields = ['client', 'key', 'project'];
 const filePattern = /^[A-Za-z0-9_-]+$/;
 const idleLimit = 5 * 60 * 1000;
+const lockedMessage = 'Locked. Connect Google to view your agenda.';
 const configuredOrigin = document.querySelector('meta[name="family-agenda-origin"]').content;
 const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const trustedOrigin = isSecureContext && (loopback ||
@@ -23,8 +24,9 @@ if (trustedOrigin) {
 }
 for (const key of configFields) $(key).value = config[key] || '';
 $('settings').open = !configFields.every(key => config[key]);
-$('configuration').hidden = !trustedOrigin;
-if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('install').hidden = true;
+$('open-live').hidden = trustedOrigin;
+$('install').hidden = !trustedOrigin ||
+  matchMedia('(display-mode: standalone)').matches || Boolean(navigator.standalone);
 
 let session;
 let authorizing = false;
@@ -47,10 +49,15 @@ function node(tag, text, className) {
 
 function saveConfiguration() {
   const next = Object.fromEntries(configFields.map(key => [key, $(key).value.trim()]));
-  if (!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(next.client) ||
-      !filePattern.test(next.key) || !/^\d+$/.test(next.project)) {
+  const invalidField = [
+    ['client', /^[\w.-]+\.apps\.googleusercontent\.com$/],
+    ['key', filePattern],
+    ['project', /^\d+$/]
+  ].find(([field, pattern]) => !pattern.test(next[field]));
+  if (invalidField) {
     $('settings').open = true;
-    message('Enter the OAuth client ID, restricted Picker API key and numeric Cloud project number.');
+    message('Enter your Google Cloud configuration below, then tap Connect Google.');
+    $(invalidField[0]).focus();
     return false;
   }
   config = next;
@@ -71,8 +78,9 @@ function controls() {
   $('setup').hidden = hasData;
   $('lock').hidden = !session && !authorizing;
   $('configuration').hidden = !trustedOrigin || Boolean(session) || authorizing;
-  $('connect').hidden = Boolean(session);
+  $('connect').hidden = !trustedOrigin || Boolean(session);
   $('connect').disabled = !trustedOrigin || authorizing;
+  $('pick').hidden = !session;
   $('pick').disabled = !session || blocked;
   $('change').disabled = blocked;
   $('refresh').disabled = blocked;
@@ -95,7 +103,7 @@ function closePicker() {
   active?.dispose?.();
 }
 
-function lock(text = 'Locked. Connect Google to view your agenda.') {
+function lock(text = lockedMessage) {
   authAttempt++;
   authorizing = false;
   clearTimeout(timer);
@@ -518,8 +526,9 @@ window.addEventListener('pagehide', () => lock());
 
 controls();
 if (trustedOrigin) {
+  message(lockedMessage);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   if (configFields.every(key => config[key])) loadGoogle().catch(() => {});
 } else {
-  message('Google connection is disabled here. Open Family Agenda on its dedicated HTTPS site.');
+  message('Open Family Agenda on its dedicated site to connect to Google.');
 }

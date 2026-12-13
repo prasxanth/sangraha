@@ -146,6 +146,11 @@ async function verify(browser, url) {
     for (const icon of manifest.icons) assert.ok((await page.request.get(new URL(icon.src, url).href)).ok());
     assert.ok((await page.request.get(url + 'icon-180.png')).ok());
     assert.equal(await page.locator('#dashboard').isVisible(), false);
+    assert.equal(await page.locator('#open-live').isVisible(), false);
+    assert.ok(await page.locator('#connect').isEnabled());
+    await page.locator('#connect').click();
+    await page.getByText('Enter your Google Cloud configuration below, then tap Connect Google.').waitFor();
+    assert.equal(await page.locator('#client').evaluate(element => document.activeElement === element), true);
     const css = await page.locator('main').evaluate(el => el.scrollWidth <= document.documentElement.clientWidth);
     assert.ok(css, 'dashboard shell fits iPhone viewport');
 
@@ -155,6 +160,8 @@ async function verify(browser, url) {
     await page.getByRole('button', { name: 'Save configuration' }).click();
     await page.waitForFunction(() => window.google?.picker && window.google?.accounts);
     await page.locator('#connect').click();
+    assert.equal(await page.locator('#connect').isVisible(), false);
+    assert.ok(await page.locator('#pick').isVisible());
     await page.locator('#pick').click();
     await page.evaluate(() => window.mockPick({ action: 'cancel' }));
     await page.locator('#pick').click();
@@ -190,6 +197,7 @@ async function verify(browser, url) {
     await page.getByText('Locked. Connect Google to view your agenda.').waitFor();
     assert.equal(await page.getByText(/Concurrent update/).count(), 0);
     assert.equal(await page.locator('#dashboard').isVisible(), false);
+    assert.ok(await page.locator('#connect').isVisible());
     const storage = await page.evaluate(() => ({ local: { ...localStorage }, session: { ...sessionStorage } }));
     assert.deepEqual(Object.keys(storage.local), ['sangraha.familyAgenda.google.v1']);
     assert.deepEqual(Object.keys(JSON.parse(Object.values(storage.local)[0])), ['client', 'key', 'project']);
@@ -210,7 +218,7 @@ async function verifyOfflineShell(browser, url) {
     await page.reload();
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     const files = await page.evaluate(async () => {
-      const cache = await caches.open('sangraha-family-agenda-shell-v1');
+      const cache = await caches.open('sangraha-family-agenda-shell-v2');
       return (await cache.keys()).map(request => new URL(request.url).pathname).sort();
     });
     assert.deepEqual(files, [
@@ -221,6 +229,27 @@ async function verifyOfflineShell(browser, url) {
     await page.reload();
     await page.getByText('Locked. Connect Google to view your agenda.').waitFor();
     assert.equal(await page.locator('#dashboard').isVisible(), false);
+  } finally {
+    await context.close();
+  }
+}
+
+async function verifySharedOrigin(browser) {
+  const context = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  try {
+    const origin = 'https://shared.example.test';
+    await context.route(origin + '/family-agenda/**', async route => {
+      const pathname = new URL(route.request().url()).pathname;
+      const name = path.basename(pathname.endsWith('/') ? pathname + 'index.html' : pathname);
+      await route.fulfill({ path: path.join(root, name), contentType: mime[path.extname(name)] });
+    });
+    const page = await context.newPage();
+    await page.goto(origin + '/family-agenda/');
+    const link = page.getByRole('link', { name: 'Open Family Agenda' });
+    await link.waitFor();
+    assert.equal(await link.getAttribute('href'), 'https://sangraha-family-agenda.web.app/');
+    assert.equal(await page.locator('#connect').isVisible(), false);
+    assert.equal(await page.locator('#configuration').isVisible(), false);
   } finally {
     await context.close();
   }
@@ -239,6 +268,7 @@ async function verifyOfflineShell(browser, url) {
       } : {});
       try {
         await verify(browser, url);
+        await verifySharedOrigin(browser);
         if (name === 'Chromium') await verifyOfflineShell(browser, url);
         console.log(name + ' Family Agenda flow passed');
       } finally {
