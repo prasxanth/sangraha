@@ -3,26 +3,48 @@ import { checklistUpdate, readAgenda } from './agenda.js';
 const $ = id => document.getElementById(id);
 const scope = 'https://www.googleapis.com/auth/drive.file';
 const storageKey = 'sangraha.familyAgenda.google.v1';
-const configFields = ['client', 'key', 'project'];
 const filePattern = /^[A-Za-z0-9_-]+$/;
+const configPatterns = {
+  client: /^[\w.-]+\.apps\.googleusercontent\.com$/,
+  key: filePattern,
+  project: /^\d+$/
+};
+const configFields = Object.keys(configPatterns);
 const idleLimit = 5 * 60 * 1000;
 const lockedMessage = 'Locked. Connect Google to view your agenda.';
-const configuredOrigin = document.querySelector('meta[name="family-agenda-origin"]').content;
+const deployment = document.querySelector('meta[name="family-agenda-origin"]');
 const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const trustedOrigin = isSecureContext && (loopback ||
-  (location.protocol === 'https:' && location.origin === configuredOrigin &&
+  (location.protocol === 'https:' && location.origin === deployment.content &&
     ['/', '/index.html'].includes(location.pathname)));
 
-let config = {};
+const defaults = Object.fromEntries(configFields.flatMap(field => {
+  const value = deployment.dataset[field];
+  return trustedOrigin && value && configPatterns[field].test(value) ? [[field, value]] : [];
+}));
+const managed = configFields.every(field => defaults[field]);
+let config = { ...defaults };
 if (trustedOrigin) {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    config = Object.fromEntries(configFields.map(key => [key, typeof stored?.[key] === 'string' ? stored[key] : '']));
+    // Keep settings from this project when the deployment begins supplying its own defaults.
+    const compatible = stored && ['client', 'project'].every(field =>
+      !defaults[field] || stored[field] === defaults[field]);
+    if (compatible) {
+      for (const field of configFields) {
+        if (!defaults[field] && typeof stored[field] === 'string' && configPatterns[field].test(stored[field])) {
+          config[field] = stored[field];
+        }
+      }
+    }
   } catch {
     // Configuration can still be used for this page if browser storage is unavailable.
   }
 }
-for (const key of configFields) $(key).value = config[key] || '';
+for (const field of configFields) {
+  $(field).value = config[field] || '';
+  $(field + '-setting').hidden = Boolean(defaults[field]);
+}
 $('settings').open = !configFields.every(key => config[key]);
 $('open-live').hidden = trustedOrigin;
 $('install').hidden = !trustedOrigin ||
@@ -48,16 +70,13 @@ function node(tag, text, className) {
 }
 
 function saveConfiguration() {
-  const next = Object.fromEntries(configFields.map(key => [key, $(key).value.trim()]));
-  const invalidField = [
-    ['client', /^[\w.-]+\.apps\.googleusercontent\.com$/],
-    ['key', filePattern],
-    ['project', /^\d+$/]
-  ].find(([field, pattern]) => !pattern.test(next[field]));
+  if (managed) return true;
+  const next = Object.fromEntries(configFields.map(field => [field, defaults[field] || $(field).value.trim()]));
+  const invalidField = configFields.find(field => !configPatterns[field].test(next[field]));
   if (invalidField) {
     $('settings').open = true;
     message('Enter your Google Cloud configuration below, then tap Connect Google.');
-    $(invalidField[0]).focus();
+    $(invalidField).focus();
     return false;
   }
   config = next;
@@ -77,7 +96,7 @@ function controls() {
   $('dashboard').hidden = !hasData;
   $('setup').hidden = hasData;
   $('lock').hidden = !session && !authorizing;
-  $('configuration').hidden = !trustedOrigin || Boolean(session) || authorizing;
+  $('configuration').hidden = !trustedOrigin || managed || Boolean(session) || authorizing;
   $('connect').hidden = !trustedOrigin || Boolean(session);
   $('connect').disabled = !trustedOrigin || authorizing;
   $('pick').hidden = !session;
@@ -491,9 +510,9 @@ $('configuration').onsubmit = event => {
 $('forget').onclick = () => {
   if (!trustedOrigin) return;
   lock();
-  config = {};
+  config = { ...defaults };
   try { localStorage.removeItem(storageKey); } catch {}
-  for (const key of configFields) $(key).value = '';
+  for (const field of configFields) $(field).value = config[field] || '';
   $('settings').open = true;
   message('Configuration forgotten.');
 };

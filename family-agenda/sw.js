@@ -1,4 +1,4 @@
-const cacheName = 'sangraha-family-agenda-shell-v2';
+const cacheName = 'sangraha-family-agenda-shell-v3';
 const shell = ['./index.html', './styles.css', './app.js', './agenda.js', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png'];
 const shellURLs = new Set(shell.map(path => new URL(path, self.registration.scope).href));

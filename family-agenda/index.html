@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#183f34">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="family-agenda-origin" content="">
+  <meta name="family-agenda-origin" content="" data-client="" data-key="" data-project="">
   <title>Family Agenda | Sangraha</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icon-180.png">
@@ -38,13 +38,19 @@
       <form id="configuration" autocomplete="off" hidden>
         <details id="settings">
           <summary>Google Cloud configuration</summary>
-          <p class="muted">Enter the browser configuration for the dedicated Family Agenda project. These settings are saved on this device.</p>
-          <label for="client">OAuth web client ID</label>
-          <input id="client" spellcheck="false" autocapitalize="none" placeholder="…apps.googleusercontent.com">
-          <label for="key">Restricted Picker API key</label>
-          <input id="key" spellcheck="false" autocapitalize="none">
-          <label for="project">Cloud project number</label>
-          <input id="project" inputmode="numeric">
+          <p class="muted">Save these settings once in the browser or Home Screen app you use.</p>
+          <div id="client-setting">
+            <label for="client">OAuth web client ID</label>
+            <input id="client" spellcheck="false" autocapitalize="none" placeholder="…apps.googleusercontent.com">
+          </div>
+          <div id="key-setting">
+            <label for="key">Restricted Picker API key</label>
+            <input id="key" spellcheck="false" autocapitalize="none">
+          </div>
+          <div id="project-setting">
+            <label for="project">Cloud project number</label>
+            <input id="project" inputmode="numeric">
+          </div>
           <button type="submit">Save configuration</button>
           <button id="forget" type="button">Forget configuration</button>
         </details>

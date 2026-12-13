@@ -218,7 +218,7 @@ async function verifyOfflineShell(browser, url) {
     await page.reload();
     await page.waitForFunction(() => navigator.serviceWorker.controller);
     const files = await page.evaluate(async () => {
-      const cache = await caches.open('sangraha-family-agenda-shell-v2');
+      const cache = await caches.open('sangraha-family-agenda-shell-v3');
       return (await cache.keys()).map(request => new URL(request.url).pathname).sort();
     });
     assert.deepEqual(files, [
@@ -255,6 +255,55 @@ async function verifySharedOrigin(browser) {
   }
 }
 
+async function verifyDeploymentConfig(browser, url, managed) {
+  const context = await browser.newContext({ ...devices['iPhone 13'], serviceWorkers: 'block' });
+  const testKey = 'synthetic-picker-key';
+  const testClient = 'synthetic-client.apps.googleusercontent.com';
+  const testProject = '123456789';
+  try {
+    await context.route(url, async (route) => {
+      const html = (await fs.readFile(path.join(root, 'index.html'), 'utf8'))
+        .replace('data-client=""', `data-client="${testClient}"`)
+        .replace('data-project=""', `data-project="${testProject}"`)
+        .replace('data-key=""', `data-key="${managed ? testKey : ''}"`);
+      await route.fulfill({ body: html, contentType: 'text/html' });
+    });
+    await context.route('https://accounts.google.com/gsi/client', route => route.fulfill({
+      contentType: 'text/javascript',
+      body: `window.google ??= {}; google.accounts = {oauth2: {initTokenClient(config) {
+        window.capturedClient = config.client_id;
+        return {requestAccessToken() {}};
+      }}};`
+    }));
+    await context.route('https://apis.google.com/js/api.js', route => route.fulfill({
+      contentType: 'text/javascript',
+      body: `window.google ??= {}; google.picker = {}; window.gapi = {load(name, config) {config.callback();}};`
+    }));
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.locator('#connect').waitFor();
+    assert.equal(await page.locator('#client').isVisible(), false);
+    assert.equal(await page.locator('#project').isVisible(), false);
+    if (managed) {
+      assert.equal(await page.locator('#configuration').isVisible(), false);
+    } else {
+      await page.locator('#key').fill(testKey);
+      await page.getByRole('button', {name: 'Save configuration'}).click();
+      await page.reload();
+      assert.equal(await page.locator('#key').inputValue(), testKey);
+      assert.equal(await page.locator('#settings').evaluate(element => element.open), false);
+    }
+    await page.waitForFunction(() => window.google?.accounts && window.google?.picker);
+    await page.locator('#connect').click();
+    await page.waitForFunction(client => window.capturedClient === client, testClient);
+    if (managed) {
+      assert.equal(await page.evaluate(() => localStorage.length), 0);
+    }
+  } finally {
+    await context.close();
+  }
+}
+
 (async () => {
   await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -269,6 +318,8 @@ async function verifySharedOrigin(browser) {
       try {
         await verify(browser, url);
         await verifySharedOrigin(browser);
+        await verifyDeploymentConfig(browser, url, false);
+        await verifyDeploymentConfig(browser, url, true);
         if (name === 'Chromium') await verifyOfflineShell(browser, url);
         console.log(name + ' Family Agenda flow passed');
       } finally {
