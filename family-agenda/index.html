@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Family Agenda">
+  <meta name="theme-color" content="#183f34">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="family-agenda-origin" content="">
+  <title>Family Agenda | Sangraha</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Family Agenda</h1>
+        <p id="week" class="muted">Private weekly dashboard</p>
+      </div>
+      <button id="lock" hidden>Lock</button>
+    </header>
+    <section class="card" id="setup">
+      <h2>Connect your private agenda</h2>
+      <p>Connect Google, then choose your Family Agenda document.</p>
+      <form id="configuration" autocomplete="off">
+        <details id="settings" open>
+          <summary>Google Cloud configuration</summary>
+          <p class="muted">Enter the browser configuration for the dedicated Family Agenda project. These settings are saved on this device.</p>
+          <label for="client">OAuth web client ID</label>
+          <input id="client" spellcheck="false" autocapitalize="none" placeholder="…apps.googleusercontent.com">
+          <label for="key">Restricted Picker API key</label>
+          <input id="key" spellcheck="false" autocapitalize="none">
+          <label for="project">Cloud project number</label>
+          <input id="project" inputmode="numeric">
+          <button type="submit">Save configuration</button>
+          <button id="forget" type="button">Forget configuration</button>
+        </details>
+      </form>
+      <div class="toolbar">
+        <button id="connect" class="primary" disabled>Connect Google</button>
+        <button id="pick" disabled>Select agenda file</button>
+        <button id="retry" hidden>Refresh agenda</button>
+      </div>
+      <p id="install" class="muted">On iPhone, open this page in Safari, tap Share, then Add to Home Screen and enable Open as Web App when shown.</p>
+    </section>
+    <p id="message" class="muted" role="status" aria-live="polite">Locked. Connect Google to view your agenda.</p>
+    <section id="dashboard" hidden>
+      <div class="toolbar">
+        <button class="primary" id="refresh">Refresh</button>
+        <button id="open">Open private source</button>
+        <button id="change">Change file</button>
+      </div>
+      <p id="stamp" class="muted"></p>
+      <p id="note" class="muted"></p>
+      <div id="metrics" class="summary"></div>
+      <nav id="tabs" aria-label="Agenda views">
+        <button data-tab="today" aria-pressed="true">Today</button>
+        <button data-tab="week">Week</button>
+        <button data-tab="tasks">To do</button>
+        <button data-tab="upcoming">Upcoming</button>
+        <button data-tab="changes">Changes</button>
+        <button data-tab="sources">Sources</button>
+      </nav>
+      <div id="view"></div>
+    </section>
+    <footer class="muted">Checklist changes sync to Google Docs. Lock when finished.</footer>
+  </main>
+</body>
+</html>
