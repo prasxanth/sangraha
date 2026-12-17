@@ -197,6 +197,24 @@
       font: inherit;
       cursor: pointer;
     }
+    .meaning p + p, .commentary-body p + p { margin-top: .7rem; }
+    .meaning .translation { color: var(--gold); }
+    .commentary {
+      margin-top: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+    }
+    .commentary summary {
+      min-height: 44px;
+      padding: .65rem .9rem;
+      color: var(--gold);
+      cursor: pointer;
+    }
+    .commentary summary:hover { background: #262337; border-radius: inherit; }
+    .commentary-body { padding: .85rem .9rem 1rem; border-top: 1px solid var(--line); }
+    .commentary-body h4 { margin: 0 0 .35rem; font: 600 1.05rem/1.35 var(--serif); }
+    .commentary-body h4:not(:first-child) { margin-top: 1.1rem; }
+    .commentary-body .commentary-source { font-size: .875rem; overflow-wrap: anywhere; }
     .notes { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: .85rem; font-size: .9rem; color: var(--muted); }
     .notes p + p { margin-top: .5rem; }
     .pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem .75rem; margin-top: 1rem; }
@@ -402,7 +420,26 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>We meditate on the worthy radiance of the god Savitṛ. May he inspire our understanding.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">We meditate on the worthy radiance of the god Savitṛ. May he inspire our understanding.</p>
+              <p>Here the object of meditation is <i lang="sa-Latn">bhargas</i>, the radiance of Savitṛ, a Vedic deity whose name evokes setting things in motion. <i lang="sa-Latn">Vareṇyam</i> calls that radiance worthy of being chosen or held in reverence. The first two lines describe a single act of turning our attention toward that radiance.</p>
+              <p>The third line asks what that light might do in us. <i lang="sa-Latn">Dhiyaḥ</i> is plural and can refer to thoughts, insights, or faculties of understanding. <i lang="sa-Latn">Naḥ</i> makes the prayer collective. The people reciting ask together for their understanding to be stirred and directed.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>Sāyaṇa on radiance and inspiration</h4>
+                <p>Sāyaṇa’s commentary, as presented in H. H. Wilson’s edition, offers several ways to read the verse. In one, Savitṛ is the divine impeller present within beings, and the radiance of Brahman dispels ignorance. In a solar reading, the radiance is the visible orb and Savitṛ moves beings to action. The commentary also records a reading in which <i lang="sa-Latn">bhargas</i> is nourishment and <i lang="sa-Latn">dhiyaḥ</i> refers to works. These readings place the emphasis on insight, action, and sustenance respectively.</p>
+                <p class="commentary-source"><a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html">Sāyaṇa’s commentary in Wilson’s Ṛgveda 3.62.10</a></p>
+                <h4>Gāyatrī in the Chāndogya Upaniṣad</h4>
+                <p>Chāndogya 3.12 begins with speech, then connects Gāyatrī with the earth, the body, and the heart. The passage moves from the ground that supports beings to the heart in which the vital breaths are said to rest. Śaṅkara explains this as a meditation on Gāyatrī as a form through which Brahman is contemplated. Read alongside the Ṛgvedic verse, it gives a later Upaniṣadic context for bringing the prayer inward, from the visible world to the life of the person who recites it.</p>
+                <p class="commentary-source"><a href="https://www.wisdomlib.org/hinduism/book/chandogya-upanishad-shankara-bhashya/d/doc1145255.html">Chāndogya Upaniṣad 3.12 with Śaṅkara’s commentary</a></p>
+                <h4>The words before the verse</h4>
+                <p>In the customary opening, <i lang="sa-Latn">oṃ</i> precedes the three <i lang="sa-Latn">vyāhṛtis</i>, sacred utterances associated with earth, the space between earth and heaven, and heaven. The Taittirīya Upaniṣad teaches these correspondences and introduces a fourth utterance, <i lang="sa-Latn">mahas</i>, in its own meditation. The verse on this card begins at <i lang="sa-Latn">tat savitur</i>.</p>
+                <p class="commentary-source"><a href="https://theosislibrary.com/library/verified-upanishads-taittiriya-1">Taittirīya Upaniṣad 1.5</a></p>
+              </div>
+            </details>
             <div class="notes">
               <p>The customary recitation opens with <i lang="sa-Latn">oṃ bhūr bhuvaḥ svaḥ</i>. The Ṛgvedic verse begins with <i lang="sa-Latn">tat savitur</i> and is shown here without Vedic accent marks.</p>
               <p><a href="https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-03-sukta-062/">Ṛgveda · Vedic Heritage Portal</a> · <a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html">Ṛgveda word divisions</a></p>
@@ -421,7 +458,22 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know that Person. We meditate on Mahāsena, the lord of the great army. May the six-faced one inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know that Person. We meditate on Mahāsena, the lord of the great army. May the six-faced one inspire us.</p>
+              <p>The three names progressively identify the figure being invoked. <i lang="sa-Latn">Tatpuruṣa</i> means “that Person.” <i lang="sa-Latn">Mahāsena</i> names Murugan as the lord of a great host, and <i lang="sa-Latn">Ṣaṇmukha</i> points to his six-faced form. The verse moves from a broad address toward a figure the reciter can picture.</p>
+              <p>The reciter first seeks to know him, then holds his form in meditation, and finally asks for his guidance. The martial epithet gives the meditation an image of strength and leadership. The final request turns that strength toward discernment and action.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>A related Upaniṣadic version</h4>
+                <p>In the Mahānārāyaṇa Upaniṣad version cited here, the first line already names Ṣaṇmukha, the middle line keeps Mahāsena, and the final line invokes Ṣaṣṭha, “the sixth.” The wording on this card comes from the Sanskrit Documents collection. Comparing the two shows how the same deity and three-part prayer can be retained while the names change places.</p>
+                <p class="commentary-source"><a href="https://indike.org/pramana/in.veda.upanisad.vaisnava.yajniki#:~:text=%E1%B9%A3a%E1%B9%87mukh%C4%81ya%20vidmahe%20mah%C4%81sen%C4%81ya%20dh%C4%ABmahi">Mahānārāyaṇa Upaniṣad 3.5, in this edition</a></p>
+                <h4>Strength directed by attention</h4>
+                <p>As a devotional reading of this wording, Mahāsena suggests power gathered toward a purpose, and the six faces give that power a form to contemplate. The prayer’s final verb, <i lang="sa-Latn">pracodayāt</i>, makes the recitation a request for direction. The lines move from recognizing a power to attending to it and finally asking how it might guide one’s response.</p>
+              </div>
+            </details>
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Ṣaṇmukha Gayatri · Sanskrit Documents</a></p></div>
           </div>
           <nav class="pager" aria-label="Murugan reading navigation"><a href="#savitri" rel="prev">← Savitri</a><a href="#index">Index</a><a href="#durga" rel="next">Durga →</a></nav>
@@ -437,7 +489,23 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know Kātyāyanī. We meditate on Kanyākumārī, the maiden goddess. May Durgā inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Kātyāyanī. We meditate on Kanyākumārī, the maiden goddess. May Durgā inspire us.</p>
+              <p>The names Kātyāyanī, Kanyākumārī, and Durgā address the goddess in succession. <i lang="sa-Latn">Kanyākumārī</i> means the maiden goddess and gives the second line its particular image for meditation. Durgā is the name used when the reciter asks for guidance.</p>
+              <p>The sequence brings maidenhood and protective strength into a single devotional address. The verbs carry the prayer from the wish to know the goddess, through meditation on her form, to a request for guidance.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The verse in the Mahānārāyaṇa Upaniṣad</h4>
+                <p>The edition linked here preserves the sequence Kātyāyanī, Kanyākumārī, and Durgā among a series of deity invocations. Each name has a distinct function in the sentence. The first two identify whom we seek to know and meditate on, while Durgā is the subject of the closing request for inspiration.</p>
+                <p class="commentary-source"><a href="https://indike.org/pramana/in.veda.upanisad.vaisnava.yajniki#:~:text=kany%C4%81kum%C4%81ryai%20dh%C4%ABmahi">Mahānārāyaṇa Upaniṣad 3.12, in this edition</a></p>
+                <h4>Refuge in the Nārāyaṇī Stuti</h4>
+                <p>The Devī Māhātmya offers a related devotional context. In 11.10–12, the gods praise the goddess as auspicious, as the power behind creation, preservation, and dissolution, and as a refuge for those in distress. In 11.24–25, they ask Durgā for protection from fear and Kātyāyanī to protect them through her gentle face. These verses give the Gāyatrī’s appeal for guidance a concrete setting.</p>
+                <p class="commentary-source"><a href="https://devimahatmya.com/book/chapter-11-hymn-to-narayani/">Devī Māhātmya 11.10–12 and 11.24–25</a></p>
+              </div>
+            </details>
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Durgā Gayatri · Sanskrit Documents</a></p></div>
           </div>
           <nav class="pager" aria-label="Durga reading navigation"><a href="#murugan" rel="prev">← Murugan</a><a href="#index">Index</a><a href="#yoga-narasimha" rel="next">Yoga Narasimha →</a></nav>
@@ -453,7 +521,23 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know the one with thunderbolt claws. We meditate on the one with sharp fangs. May Narasimha inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know the one with thunderbolt claws. We meditate on the one with sharp fangs. May Narasimha inspire us.</p>
+              <p><i lang="sa-Latn">Vajranakha</i> combines <i lang="sa-Latn">vajra</i>, thunderbolt, and <i lang="sa-Latn">nakha</i>, claw. <i lang="sa-Latn">Tīkṣṇadaṃṣṭra</i> gives a second image, the one with sharp fangs. The claws and fangs come before the name Nṛsiṃha, the man-lion, so the verse builds its image before naming him.</p>
+              <p>The fierce epithets accompany a prayer for guidance. In the Yoga Narasimha reading of this card, the same formidable figure is contemplated in a steady, seated posture. The coexistence of force and composure gives the reciter a way to reflect on strength held in reserve and directed with care.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The wording and its setting</h4>
+                <p>The translation of Nārada Purāṇa chapter 71 gives this sequence of epithets in a note to its description of Nṛsiṃha worship. Both belong to the body of the invoked deity. Reading them together makes the object of meditation unusually concrete, and the closing request turns from what the deity looks like to what the devotee asks of him.</p>
+                <p class="commentary-source"><a href="https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1857933.html">Nārada Purāṇa 71, note 15</a></p>
+                <h4>What the yoga form adds</h4>
+                <p>South Indian sculptures of Yoga Narasimha depict the lion-faced deity seated, sometimes with a <i lang="sa-Latn">yogapaṭṭa</i>, a band supporting the posture. That iconography supplies the meditative setting for this card. It brings stillness into a reading whose spoken words retain the claws and fangs of the fierce form.</p>
+                <p class="commentary-source"><a href="https://www.metmuseum.org/art/collection/search/39251">The Met’s Yoga Narasimha sculpture</a> · <a href="https://asia.si.edu/wp-content/uploads/2023/07/09-9_yoga_4.pdf#page=31">Smithsonian study of the yoga band</a></p>
+              </div>
+            </details>
             <div class="notes">
               <p>This card uses the Narasimha Gayatri for Yoga Narasimha practice. The verse names Nṛsiṃha.</p>
               <p><a href="https://www.drikpanchang.com/vedic-mantra/gods/lord-narasimha/mantra/narasimha-gayatri-mantra.html?lang=en">Narasimha Gayatri · Drik Panchang</a></p>
@@ -472,7 +556,22 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know Angala Parameshwari. We meditate on her who dwells in the cremation ground. May the Goddess inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Angala Parameshwari. We meditate on her who dwells in the cremation ground. May the Goddess inspire us.</p>
+              <p><i lang="sa-Latn">Parameśvarī</i> addresses the supreme goddess. The middle line gives Angala Parameshwari a sharply defined place, <i lang="sa-Latn">śmaśāna</i>, the cremation ground. <i lang="sa-Latn">Vāsinī</i> means one who dwells there. Taken together, the phrases invite the devotee to contemplate the Mother in a place associated with death and impermanence.</p>
+              <p>The final line addresses her simply as <i lang="sa-Latn">Devī</i>, the Goddess. In a devotional reading, the prayer asks for the steadiness to face what is frightening or difficult to look at. The closeness of the Mother and the severity of the setting give this version its distinctive character.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The Melmalayanur tradition</h4>
+                <p>The Viluppuram district account situates Angala Parameshwari at Melmalayanur and describes pilgrims setting out cooked grain in the burning ground during a festival there. This gives the middle line a concrete parallel in local worship. The district account documents the temple tradition. The published devotional version linked below supplies the wording recited on this card.</p>
+                <p class="commentary-source"><a href="https://viluppuram.nic.in/tourist-place/melmalaiyanur/">Melmalayanur temple and festival · Viluppuram District</a> · <a href="https://www.devotionalsculpture.com/post/angalamman-the-fierce-mother-goddess-of-melmalayanur">Published Angalamman Gāyatrī version</a></p>
+                <h4>A devotional reading of the cremation ground</h4>
+                <p>The epithet makes the cremation ground a place of encounter with the goddess. For a reader reflecting on the verse, it can also bring mortality and loss into view without turning away from the presence of the Mother. The closing request then asks for guidance in meeting those realities. This is a reflective reading of the wording on this card.</p>
+              </div>
+            </details>
             <div class="notes">
               <p>This is a published devotional version for Angalamman. The Devanagari and IAST render the source’s Roman spelling. Family recitations may differ.</p>
               <p><a href="https://www.devotionalsculpture.com/post/angalamman-the-fierce-mother-goddess-of-melmalayanur">Angalamman Gayatri · Devotional Sculpture</a></p>
@@ -491,7 +590,23 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know Mahādeva, the great god. We meditate on him in the form of Rudra. May Shiva inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Mahādeva, the great god. We meditate on him in the form of Rudra. May Shiva inspire us.</p>
+              <p><i lang="sa-Latn">Mahādeva</i>, the great god, opens the verse. <i lang="sa-Latn">Rudramūrti</i> then directs meditation toward a specific form, Rudra. The last line invokes Śiva, a name that also carries the sense of auspiciousness.</p>
+              <p>The verse holds together the force associated with Rudra and the blessing sought from Śiva. Its movement is from recognition, through meditation, to a request that the deity guide us. A devotional reading can take this as a prayer to meet intense or unsettling circumstances with clarity and care.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>Rudra as fierce and auspicious</h4>
+                <p>The eighth section of the Śrī Rudram addresses the deity as Rudra, salutes fierce forms, and offers homage to the auspicious and the more auspicious. These names stand within the same litany. The passage gives a Vedic parallel for the juxtaposition in this Gāyatrī, whose middle and closing lines address Rudra’s form and Śiva’s auspicious name.</p>
+                <p class="commentary-source"><a href="https://vedshala.org/taittiriya-samhita/4/5/8">Śrī Rudram · Taittirīya Saṃhitā 4.5.8</a></p>
+                <h4>An appeal for the gracious face of power</h4>
+                <p>At the opening of the Rudram, the worshipper addresses Rudra’s bow and arrows and asks him to be gracious through the auspicious form of his weapons. Read alongside this Gāyatrī, that appeal gives a concrete example of how a prayer can acknowledge formidable power and ask how it may act for well-being.</p>
+                <p class="commentary-source"><a href="https://indike.org/pramana/in.veda.samhita.krsnayajur%2Ataittiriya.4.5.1.1">Śrī Rudram · Taittirīya Saṃhitā 4.5.1.1</a></p>
+              </div>
+            </details>
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Śiva Gayatri · Sanskrit Documents</a></p></div>
           </div>
           <nav class="pager" aria-label="Shiva reading navigation"><a href="#angala-parameshwari" rel="prev">← Angala Parameshwari</a><a href="#index">Index</a><a href="#dakshinamurti" rel="next">Dakshinamurti →</a></nav>
@@ -507,7 +622,23 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know Dakshinamurti. We meditate on him who is established in meditation. May the lord of understanding inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Dakshinamurti. We meditate on him who is established in meditation. May the lord of understanding inspire us.</p>
+              <p>Dakṣiṇāmūrti is Śiva in the form of the south-facing teacher. The phrase <i lang="sa-Latn">dhyānasthāya</i> describes him as abiding in meditation, and <i lang="sa-Latn">dhīśaḥ</i> addresses him as lord of understanding. The verse joins the teacher’s posture to his role. The one to whom the reciter turns for instruction is himself established in contemplation.</p>
+              <p>The last line asks for understanding to be awakened in the learner. On this reading, the act of attending to the still teacher prepares the reciter to recognize what becomes clear through that attention.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The teacher beneath the banyan</h4>
+                <p>The meditation verses associated with the Dakṣiṇāmūrti Stotra picture a young teacher beneath a banyan tree, with older students and a teaching conveyed through silence. The reversal of age puts the emphasis on understanding itself, and the silence gives the students room to see for themselves. This scene supplies a devotional context for <i lang="sa-Latn">dhyānasthāya</i> and <i lang="sa-Latn">dhīśaḥ</i>.</p>
+                <p class="commentary-source"><a href="https://www.kamakoti.org/shlokas/kshlok5.htm">Dakṣiṇāmūrti Stotra and meditation verses · Kanchi Kamakoti Peetham</a> · <a href="https://asia.si.edu/education/educator-resources/encountering-religion-in-asian-art/explore-by-object/object/shiva-as-teacher-dakshinamurti-shiva-who-faces-south/">Dakṣiṇāmūrti as teacher · Smithsonian</a></p>
+                <h4>The mirror in the stotra</h4>
+                <p>The stotra’s opening verse compares the world to a city seen in a mirror and also invokes the experience of a dream that seems external until waking. In its Advaita reading, the images invite inquiry into how a world of names and forms appears in awareness. Beside the Gāyatrī, this example gives the prayer for understanding a precise object of reflection.</p>
+                <p class="commentary-source"><a href="https://greenmesg.org/stotras/shiva/dakshinamurthy_stotram.php">Dakṣiṇāmūrti Stotra, opening verse · GreenMesg</a></p>
+              </div>
+            </details>
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Dakṣiṇāmūrti Gayatri · Sanskrit Documents</a></p></div>
           </div>
           <nav class="pager" aria-label="Dakshinamurti reading navigation"><a href="#shiva" rel="prev">← Shiva</a><a href="#index">Index</a><a href="#lakshmi" rel="next">Lakshmi →</a></nav>
@@ -523,7 +654,23 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know the great goddess. We meditate on the consort of Vishnu. May Lakshmi inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know the great goddess. We meditate on the consort of Vishnu. May Lakshmi inspire us.</p>
+              <p><i lang="sa-Latn">Mahādevī</i> names Lakṣmī as the great goddess, and <i lang="sa-Latn">Viṣṇupatnī</i> identifies her as Viṣṇu’s consort. The two occurrences of <i lang="sa-Latn">ca</i>, “and,” link the first two invocations. Her greatness and her relationship to the deity who sustains the world both belong to the same act of contemplation.</p>
+              <p>The final appeal asks Lakṣmī for inspiration. Her association with flourishing invites reflection on what makes a life or community thrive and what understanding helps sustain it.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>Śrī and Viṣṇu in the Viṣṇu Purāṇa</h4>
+                <p>Book 1, chapter 8 pairs Viṣṇu with Śrī through a series of related qualities, among them the moon and its radiance. Those pairings give the word <i lang="sa-Latn">Viṣṇupatnī</i> a theological setting. The relationship is portrayed through the mutual presence of two qualities in the world, which is a richer object of meditation than the title by itself supplies.</p>
+                <p class="commentary-source"><a href="https://wiswo.org/books/_resources/book-reference-pdfs/Taylor-2021-Visnu-Purana.pdf#page=87">Viṣṇu Purāṇa 1.8 · McComas Taylor’s translation</a></p>
+                <h4>What flourishes when Śrī returns</h4>
+                <p>In chapter 9, after the churning of the ocean and Śrī’s return, the narrative describes renewed prosperity and a turn toward virtue. Indra’s hymn praises her in connection with speech and knowledge as well as good fortune. Read alongside the closing request that Lakṣmī inspire us, the episode puts material well-being within a wider picture of a life and a world able to flourish.</p>
+                <p class="commentary-source"><a href="https://wiswo.org/books/_resources/book-reference-pdfs/Taylor-2021-Visnu-Purana.pdf#page=96">Viṣṇu Purāṇa 1.9 · Indra’s praise of Śrī</a></p>
+              </div>
+            </details>
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Lakṣmī Gayatri · Sanskrit Documents</a></p></div>
           </div>
           <nav class="pager" aria-label="Lakshmi reading navigation"><a href="#dakshinamurti" rel="prev">← Dakshinamurti</a><a href="#index">Index</a><a href="#ganesha" rel="next">Ganesha →</a></nav>
@@ -539,7 +686,22 @@
             </blockquote>
           </div>
           <div class="reading-details">
-            <div class="meaning"><h3>Meaning</h3><p>May we know the single-tusked one. We meditate on him with the curved trunk. May the tusked one inspire us.</p></div>
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know the single-tusked one. We meditate on him with the curved trunk. May the tusked one inspire us.</p>
+              <p><i lang="sa-Latn">Ekadanta</i> points to Gaṇeśa’s single tusk. <i lang="sa-Latn">Vakra</i> means curved and <i lang="sa-Latn">tuṇḍa</i> means trunk or snout. The first two lines build the meditation out of recognizable features. The tusk draws attention first, and the curved trunk fixes the form in the mind.</p>
+              <p>The third line returns to the tusk through <i lang="sa-Latn">Dantī</i>, the tusked one, and asks him to inspire us. The visual movement of the verse is simple and deliberate. What begins as recognition of a familiar image becomes a request for the clarity to proceed.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The Gāyatrī in the Gaṇapati Atharvaśīrṣa</h4>
+                <p>A closely related form of this Gāyatrī appears in the Gaṇapati Atharvaśīrṣa. The text first addresses Gaṇapati as the directly manifest reality and the Self, then gives the Gāyatrī and a fuller visualization of the deity. In that sequence, the single tusk and curved trunk give the devotee a concrete form through which to approach the text’s wider theological claims.</p>
+                <p class="commentary-source"><a href="https://sanskritdocuments.org/doc_ganesha/atharva.html">Gaṇapati Atharvaśīrṣa · Sanskrit Documents</a> · <a href="https://www.greenmesg.org/stotras/ganesha/ganapati_atharvashirsha.php">Gaṇapati Atharvaśīrṣa · English rendering</a></p>
+                <h4>The remover of obstacles and the request for insight</h4>
+                <p>Later in the Atharvaśīrṣa, Gaṇapati is saluted as the remover of obstacles. The Gāyatrī’s own closing request is for inspiration. Together, the two expressions suggest a devotional reading in which the reciter asks both for the way to open and for the understanding to recognize it.</p>
+              </div>
+            </details>
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Gaṇeśa Gayatri · Sanskrit Documents</a></p></div>
           </div>
           <nav class="pager" aria-label="Ganesha reading navigation"><a href="#lakshmi" rel="prev">← Lakshmi</a><a href="#index">Mantra index</a></nav>
