@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sādhanā · A personal mantra companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ee;color:#322922;font:16px/1.55 system-ui,sans-serif;--red:#883828;--line:#e5dacc;--gold:#ad672c}header,main{max-width:1152px;margin:auto;padding:0 26px}header,nav,.row,.controls,.brand{display:flex;align-items:center}header,.row{justify-content:space-between}header{height:86px}.brand{font:30px Georgia;gap:10px;color:var(--red)}button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:0;border-radius:10px}button:hover,select:hover{background:#f3e8d9}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #bc772e;outline-offset:2px}nav{gap:12px}nav button{font-size:15px;padding:9px 17px;color:#67594e}nav [aria-pressed=true],.primary{background:var(--red);color:white}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:clamp(36px,4vw,51px);letter-spacing:-1.3px;margin:8px 0}h2{font-size:35px}h3{font-size:24px}small,.sub,footer{color:#736357;font-size:14px}.kicker{font-size:11px;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;color:var(--red)}.banner{border-radius:21px;overflow:hidden;position:relative;background:linear-gradient(110deg,#f2e4cc,#fae6bd);padding:32px 38px;margin-bottom:24px}.scene{height:100%;width:65%;position:absolute;right:0;top:0;mask-image:linear-gradient(90deg,transparent,#000 39%)}.intro{position:relative;width:57%}.intro p{color:#664631;font-size:15px}.grid{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}.box{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:26px;min-width:0}.list{padding:22px 14px 14px}.list>.row{padding:0 9px 14px}.item{width:100%;display:flex;align-items:center;text-align:left;gap:13px;padding:14px 12px;border:1px solid transparent;margin:2px 0}.item[aria-pressed=true]{background:#fbefe2;border-color:#edcfaf;color:var(--red)}.item b{font:21px Georgia}.item small{display:block;font-size:13px;margin-top:4px}.num{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}.sigil{flex:none;border-radius:50%;width:40px;height:40px;display:grid;place-items:center;background:var(--t);color:var(--c)}svg{display:block}.context{padding:20px 22px;margin-top:16px;background:#f1eadf;border:0;font-size:14px}.context button{padding:0;color:var(--red);font-weight:600;margin-top:10px}.context p{margin-top:7px}.chant{text-align:center;padding:28px 34px}.chant h2{margin:7px 0}.sanskrit{font:clamp(23px,2vw,29px)/1.8 'Kohinoor Devanagari','Noto Serif Devanagari',serif;color:#752e21;margin:22px 0 9px}.roman{font:italic 18px/1.55 Georgia;color:#685040}.orn{display:flex;align-items:center;gap:11px;color:#bf894e;justify-content:center;margin:20px auto}.orn:before,.orn:after{content:'';width:74px;height:1px;background:#dcc093}.controls{justify-content:center;gap:14px;margin:12px 0}.primary{padding:14px 28px;font-weight:600;min-width:175px}.primary:hover{background:#6c2b20}.minus{border:1px solid #d8c7b6;width:50px;height:50px;font-size:23px}.minus:disabled{opacity:.45;cursor:default}progress{display:block;width:100%;height:6px;appearance:none;border:0;background:#ede4d7;border-radius:6px;overflow:hidden;accent-color:var(--red)}progress::-webkit-progress-bar{background:#ede4d7}progress::-webkit-progress-value{background:#ac5037}progress::-moz-progress-bar{background:#ac5037}.meter{max-width:370px;margin:auto}.meter .row{margin:0 0 8px;font-size:14px}.reason{text-align:left;border-top:1px solid var(--line);margin-top:22px;padding-top:20px}.reason p,.copy p{margin:9px 0 16px;font-size:15px;color:#57483d}.reason b,.copy b,a{color:var(--red)}.reason p:last-child{margin-bottom:0}.copy{max-width:870px;margin:auto}.copy h3{margin-top:22px}.copy h2{font-size:29px}.copy button{color:var(--red);font-weight:600;padding:7px 10px;background:#f6ebdd}.period{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}.period button{padding:13px 3px;font-weight:400}.period strong{display:block;font:21px Georgia}.period [aria-pressed=true]{background:var(--red);color:white}.period [aria-pressed=true] small{color:inherit}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);text-align:left;padding:9px 3px}td:last-child,th:last-child{text-align:right}footer{text-align:center;margin:25px auto 38px;padding:0 20px;font-size:13px}details{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}summary{cursor:pointer;color:var(--red)}.mobile{display:none}
+@media(max-width:840px){.grid{grid-template-columns:270px 1fr;gap:12px}.item{gap:8px;padding:12px 5px}.chant{padding:24px 16px}.intro{width:65%}.banner{padding:24px}.scene{width:55%}}
+@media(max-width:700px){header,main{padding:0 14px}header{height:auto;flex-direction:column;padding:15px 0;gap:12px}.brand{font-size:25px}nav{gap:3px}nav button{padding:8px 13px;font-size:14px}.grid{display:flex;flex-direction:column}.box{width:100%;padding:20px 16px}.banner{padding:20px 18px 92px;margin-bottom:12px}.scene{height:120px;width:100%;top:auto;bottom:0;mask-image:linear-gradient(transparent,#000 32%)}.intro{width:100%}.intro p{font-size:14px}.list{display:none}.mobile{display:block;width:100%;border:1px solid #d3bfa8;padding:12px;background:#fffdf9}.side{display:contents}.context{order:3;margin:0}.sanskrit{font-size:22px}.roman{font-size:17px}.period{grid-template-columns:repeat(3,1fr)}.period small{font-size:12px}td,th{font-size:13px}.chant h2{font-size:30px}.copy h2{font-size:26px}}
+</style></head><body>
+<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button>Practice</button><button>Timing</button><button>Reference</button></nav></header>
+<main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
+<footer id="foot"></footer>
+<script>
+const $=id=>document.getElementById(id);
+const icons=[
+'<path d="M12 21V9M8 12l4-4 4 4M4 6h16M6 3h12M6 16h12M8 19h8"/>',
+'<path d="M12 20C4 20 2 14 2 9c6 1 9 5 10 11Zm0 0c8 0 10-6 10-11-6 1-9 5-10 11ZM8 11q0-5 4-9 4 4 4 9M3 20q9 3 18 0"/>',
+'<path d="M12 22V2m-2 4 2-4 2 4M4 4q-2 12 8 10 10 2 8-10M4 4l3 4M20 4l-3 4M9 17h6"/>',
+'<circle cx="12" cy="12" r="5"/>'+Array.from({length:12},(_,i)=>'<path d="M12 1v3" transform="rotate('+i*30+' 12 12)"/>').join(''),
+'<path d="M8 8Q1 3 2 10t6 6M16 8q7-5 6 2t-6 6M7 10a5 5 0 0 1 10 0c0 5-5 4-5 8s6 4 6 0M7 10q0 5 3 6M9 4l3-2 3 2M10 10h.5m3 0h.5"/>'
+];
+function icon(i,size=24){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'+icons[i]+'</svg>'}
+$('logo').innerHTML=icon(1,36);
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+$('land').innerHTML=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8e9cd"/><stop offset="1" stop-color="#edb66c"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H700V210H0Z"/>
+<g transform="translate(428 92)" stroke="#dc9245" fill="none">${repeat(64,i=>`<path opacity=".42" transform="rotate(${i*5.625})" d="M0 49V${i%2?63:77}"/>`)}<circle r="45"/><circle r="40" fill="#e99c42" stroke="none"/></g>
+<path fill="#dfb47e" d="M0 102L92 76 150 91 235 52 283 85 321 69 408 113 485 98 535 62 595 84 700 35V210H0Z"/>
+<path fill="#ce905d" d="M0 101Q105 64 265 117L325 94 410 131 503 101 562 118 700 81V210H0Z"/>
+<path fill="#a96340" d="M0 120Q142 85 326 138L408 148 490 132Q555 108 700 111V210H0Z"/>
+<path fill="#f6cf94" d="M0 144H700V210H0Z"/>
+${repeat(34,i=>`<path stroke="${i%2?'#fff2c8':'#d28b54'}" opacity=".65" d="M${245+i*73%414} ${147+i*17%60}h${10+i*7%60}"/>`)}
+<g fill="#80442f"><path d="M700 121Q630 101 555 130L485 151 541 155 496 160 700 171Z"/>
+${[0,1,2].map((n)=>`<g transform="translate(${[574,523,630][n]} ${[133,143,138][n]}) scale(${[1,.54,.7][n]})"><path d="M-29 0V-32H29V0M-35-32L-23-42H23L35-32M-20-42Q-15-76 0-99Q15-76 20-42M-10-94H10L0-104Z"/><circle cy="-106" r="3"/><path d="M-1-106V-123L20-118 1-115V-106"/><path fill="#f4be79" d="M-6 0V-18Q0-30 6-18V0M-22-6V-20H-17V-6M17-6V-20H22V-6"/>${repeat(5,j=>`<rect x="${-22+3*j}" y="${-47-j*10}" width="${44-j*6}" height="3"/>`)}</g>`).join('')}
+${repeat(44,i=>`<circle cx="${644+i*19%68}" cy="${90+i*23%50}" r="${6+i%9}"/>`)}
+<path d="M0 210V125Q170 122 312 167L248 173 405 210M700 210H490Q600 188 700 176"/></g>
+<g stroke="#83452b" stroke-width="1.7" fill="none">${repeat(5,i=>`<path transform="translate(${269+i*21} ${32+i*13%31})" d="M-7 0Q-3-1 0 4Q3-1 7 0"/>`)}</g>`;
+</script>
+<script>
+const practices=[
+['Brihaspati','Wisdom & prosperity',11,'Rigveda 2.23.15','बृहस्पते अति यदर्यो अर्हाद्द्युमद्विभाति क्रतुमज्जनेषु ।<br>यद्दीदयच्छवस ऋतप्रजात तदस्मासु द्रविणं धेहि चित्रम् ॥','Bṛhaspate ati yad aryo arhād dyumad vibhāti kratumaj janeṣu,<br>yad dīdayac chavasa ṛtaprajāta tad asmāsu draviṇaṃ dhehi citram.','The verse asks Bṛhaspati for radiant abundance. For Scorpio rising, Jupiter rules both the second house of speech and resources and the fifth of learning and judgment. That pairing makes this a natural anchor for your daily practice.','At the start of the day, bring to mind one decision where good judgment matters more than a quick answer.','Daily · long term','#f9e7c4','#9c5c14'],
+['Saraswati','Learning & clarity',27,'Traditional nāma mantra','ॐ सरस्वत्यै नमः','Om Sarasvatyai Namaḥ','A salutation to Saraswati, goddess of learning and speech. Your Mercury period gives study and expression a place in this routine. BPHS 72.25 names Vāgīśvarī in a specific calculation. Its condition has not been established for your chart.','Before reading, writing or studying, frame the question you want to understand. Return to it after reciting.','Daily · before study','#e2ece7','#356c5a'],
+['Durga','Peace & protection',27,'Traditional nāma mantra','ॐ दुर्गायै नमः','Om Durgāyai Namaḥ','A salutation to Durga. Venus rules your seventh house and sits twelfth from Mercury. BPHS 58.18–19 recommends Durga japa in this context without fixing syllables or a count. You can include it in your Angala Parameswari practice.','When unease arises, name the feeling and separate it from what you know. A feeling alone does not predict a setback.','Daily · Venus period to May 2027','#fae1d9','#a23c2d'],
+['Surya','Work & leadership',11,'Rigveda 1.35.2','आ कृष्णेन रजसा वर्तमानो निवेशयन्नमृतं मर्त्यं च ।<br>हिरण्ययेन सविता रथेना देवो याति भुवनानि पश्यन् ॥','Ā kṛṣṇena rajasā vartamāno niveśayann amṛtaṃ martyaṃ ca,<br>hiraṇyayena savitā rathenā devo yāti bhuvanāni paśyan.','The verse pictures Savitṛ surveying the worlds from a golden chariot. The Sun rules Leo, your tenth house of work and public responsibility. Use this image to reflect on how your decisions affect others.','In the morning or before leading a meeting, choose one responsibility you will own and one question you will ask.','Daily · morning','#fce8d1','#ac541c'],
+['Ganesha','New beginnings',11,'Traditional nāma mantra','ॐ गणपतये नमः','Om Gaṇapataye Namaḥ','A salutation to Gaṇapati. This customary opening fits the emphasis on analysis and communication in your Mercury period. It is a personal choice for starting demanding work.','Before a significant intellectual task, set aside distractions and identify the first concrete step.','As needed · before work','#eae4f1','#77568c']
+];
+const periods=[
+['Sun','2026-12-04T08:18:51.182Z',3,'Friction with authority','If feedback feels personal, write down the actual request before replying.'],
+['Moon','2026-12-11T16:14:21.677Z',0,'Steadiness of mind','If you feel uneasy, pause for contemplation or speak with a trusted teacher. BPHS 62.60 associates this interval with steadiness, good fortune and supportive company.'],
+['Mars','2026-12-23T21:26:52.502Z',2,'Agitation and haste','If a conversation grows heated, pause before sending a reply. The change of period promises no particular emotional shift.'],
+['Rahu','2027-01-01T10:41:38.080Z',4,'Mixed demands','When priorities compete, check assumptions and choose a single task to start.'],
+['Jupiter','2027-01-23T10:28:09.565Z',0,'Generosity and recognition','After a success, credit someone who helped you or share what you learned with a colleague.']];
+const end='2027-02-11T23:36:10.885Z',pdEnd='2027-03-07T04:41:57.452Z',adEnd='2027-05-06T13:29:40.352Z';
+const zone='America/Los_Angeles',fmt=(d,opts)=>new Date(d).toLocaleString('en-US',{timeZone:zone,...opts}),short=d=>fmt(d,{month:'short',day:'numeric'}),full=d=>fmt(d,{dateStyle:'medium',timeStyle:'medium'}),today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:zone});
+const current=()=>periods.findIndex((p,i)=>Date.now()>=Date.parse(p[1])&&Date.now()<Date.parse(periods[i+1]?.[1]||end));
+let tab=0,selected=0,windowIndex=current()<0?1:current(),day=today(),saved=true,counts;
+function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||'[]');counts=practices.map((p,i)=>Number.isSafeInteger(a[i])&&a[i]>=0?a[i]:0)}catch{counts=practices.map(()=>0);saved=false}}
+read();
+const activeVenus=()=>Date.now()>=Date.parse('2026-10-11T14:11:47.552Z')&&Date.now()<Date.parse(adEnd);
+function banner(){
+ $('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('title').textContent=['Daily practice','Daśā timing','Mantra reference'][tab];
+ $('lead').textContent=[current()>=0?'Mercury · Venus · Mercury · '+periods[current()][0]+' Sookshma':activeVenus()?'Mercury Mahadasha · Venus Antardasha':'A personal routine for Scorpio rising','December 2026 – February 2027 · Pacific time','Formal counts, devotional choices and sources'][tab];
+ $('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · counts last for this session')+' · New day at midnight Pacific time';
+}
+function progress(){
+ const n=counts[selected],target=practices[selected][2];
+ $('count').textContent=n+' / '+target;
+ $('meter').value=Math.min(n,target);
+ $('minus').disabled=!n;
+ $('plus').textContent=n>=target?'Continue  +1':'Count  +1';
+ $('caption').textContent=n>=target?'Practice complete':'Recitations today';
+ practices.forEach((p,i)=>{$('n'+i).textContent=counts[i]>=p[2]?'✓ '+counts[i]:counts[i]+' / '+p[2];$('pick').options[i].textContent=p[0]+'  ·  '+counts[i]+' / '+p[2]});
+ $('done').textContent=practices.filter((p,i)=>counts[i]>=p[2]).length+' of 5';
+}
+function change(delta){
+ if(day!==today()){day=today();read();render();return}
+ if(saved)read();
+ counts[selected]=Math.max(0,counts[selected]+delta);
+ try{localStorage.setItem('sadhana.v1.'+day,JSON.stringify(counts));saved=true}catch{saved=false}
+ progress();banner()
+}
+function practice(){
+ const [name,theme,target,source,dev,roman,why,when,schedule]=practices[selected],now=current();
+ $('view').innerHTML=`<div class="grid"><aside class="side"><div class="box list"><div class="row"><h3>Recitations</h3><small id="done"></small></div>${practices.map((p,i)=>`<button class="item" aria-pressed="${i===selected}" data-p="${i}"><span class="sigil" style="--t:${p[7]};--c:${p[8]}">${icon(i)}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="num" id="n${i}"></span></button>`).join('')}</div>
+ <select id="pick" aria-label="Choose recitation" class="mobile">${practices.map((p,i)=>`<option value="${i}" ${selected===i?'selected':''}>${p[0]}</option>`).join('')}</select>
+ <div class="box context"><div class="kicker">${now<0?'Timing guide':periods[now][0]+' Sookshma'}</div><p>${now<0?'Explore five periods from December 2026 to February 2027.':periods[now][4]}</p><button data-tab="1">Explore timing →</button></div></aside>
+ <article class="box chant"><div class="kicker">${source}</div><h2>${name}</h2><div class="sub">${theme}</div><div class="sanskrit" lang="sa">${dev}</div><div class="roman" lang="sa-Latn">${roman}</div>
+ ${selected===2?'<details><summary>Alternative with bīja</summary><div class="sanskrit" lang="sa">ॐ दुं दुर्गायै नमः</div><i>Om Duṃ Durgāyai Namaḥ</i><p>Use this form if taught in your family or by your guru.</p></details>':''}
+ <div class="orn" aria-hidden="true">✦</div><div class="meter"><div class="row"><span id="caption"></span><b aria-live="polite" id="count"></b></div><progress id="meter" aria-label="Recitations" max="${target}"></progress>
+ <div class="controls"><button id="minus" class="minus" aria-label="Subtract one recitation">−</button><button id="plus" class="primary"></button></div><small>${schedule} · ${target} suggested</small></div>
+ <div class="reason"><h3>Why this practice?</h3><p>${why}</p><p><b>When to recite</b> · ${when}</p></div></article></div>`;
+ $('minus').onclick=()=>change(-1);$('plus').onclick=()=>change(1);$('pick').onchange=e=>{selected=+e.target.value;practice();$('pick').focus()};progress()
+}
+function timing(){
+ const [name,start,idx,theme,advice]=periods[windowIndex];
+ $('view').innerHTML=`<article class="box copy"><div class="kicker">Mercury Mahadasha → Venus Antardasha → Mercury Pratyantardasha</div>
+ <h3>Choose a Sookshma period</h3><div class="period">${periods.map(([n,s],i)=>`<button data-index="${i}" aria-pressed="${i===windowIndex}"><strong>${n}</strong><small>${short(s)}${current()===i?' · Now':''}</small></button>`).join('')}</div>
+ <h2>${theme}</h2><small>${full(start)} – ${full(periods[windowIndex+1]?.[1]||end)} PT</small><p>${advice}</p>
+ ${windowIndex===1?'<p lang="sa" class="sanskrit" style="font-size:22px">सुभगः स्थिरबुद्धिश्च राजसन्मानसम्पदः ।<br>सुहृदां गुरुसंचारो बौधे सूक्ष्मगते विधौ ॥</p><p><i>Subhagaḥ</i> means fortunate. <i>Sthirabuddhiḥ</i> describes a steady intellect. Your ninth lord Moon joins fifth lord Jupiter in Libra in the twelfth house. This links teachers and learning with time spent in contemplation. You might include Dakshinamurti worship or Dṛg Dṛśya Viveka, observing fear as an experience that comes and goes.</p>':''}
+ <button data-p="${idx}">Practice ${practices[idx][0]} →</button>
+ <h3>How the periods fit together</h3>
+ <p><b>Venus within Mercury · until ${full(adEnd)} PT</b><br>Venus in Capricorn is twelfth from Mercury in Aquarius. For Scorpio rising it rules the seventh and twelfth houses and looks across to Cancer, your ninth. The notes also report Venus in its own Navamsa. These factors can coexist. The English scan of BPHS 58.16–19 reads “weak or” where the notes combine the conditions. Placement is known. Weakness remains unconfirmed.</p>
+ <p><b>Mercury within Venus · until ${full(pdEnd)} PT</b><br>Your notes read BPHS 61.81 as a theme of learning, resources and authority. One way to apply it is to write down what you learn before making a consequential decision.</p>
+ <p><b>Moon within Mercury · December 11–23</b><br>BPHS 62.60 addresses this finer interval directly. The Jupiter association in 58.26–29 concerns a Moon Antardasha, a different level. It cannot establish a second prediction for these days.</p>
+ <details><summary>How the dates were chosen</summary><p>These five windows use the stored Life Atlas boundaries in Los Angeles time. Each ends as the next begins. The notes round some dates, including the Moon transition to December 24. Saturn follows Jupiter on February 11. These are traditional interpretations and optional prompts. The dates do not predict how you will feel.</p></details></article>`
+}
+</script>
+<script>
+function reference(){
+ const rows=[['Sun','Ā Kṛṣṇena',7],['Moon','Imaṃ Devā',11],['Mars','Agnir Mūrdhā',10],['Mercury','Udbudhyasva',9],['Jupiter','Bṛhaspate',19],['Venus','Annāt Pariśrutaḥ',16],['Saturn','Śaṃ No Devīḥ',23],['Rahu','Kayā Naś Citra',18],['Ketu','Ketuṃ Kṛṇvan',17]];
+ $('view').innerHTML=`<article class="box copy"><h2>Formal graha japa</h2><p>BPHS 84.17–20 gives cumulative totals for a formal rite. The smaller practice targets come from your notes and are optional. Learn Vedic pronunciation and pitch accents with a teacher. The text here is unaccented.</p>
+ <table><thead><tr><th>Graha</th><th>Opening words</th><th>Formal total</th></tr></thead><tbody>${rows.map(([n,m,c])=>`<tr><td>${n}</td><td>${m}</td><td>${c},000</td></tr>`).join('')}</tbody></table>
+ <p>BPHS 84.21–22 separately describes 28 or 108 fire offerings per graha. Those offerings do not count toward the daily recitations.</p>
+ <h3>Other recitations in your notes</h3>
+ <p><b>Chandra</b> · The notes give the opening words above for the Moon.</p><p><b>Shani</b> · <i>Śaṃ no devīr abhiṣṭaya āpo bhavantu pītaye, śaṃ yor abhi sravantu naḥ.</i></p>
+ <p><b>Shiva and Vishnu</b> · Their respective Sahasranamas, or thousand names, for extended devotional reading.</p><p><b>Lakshmi</b> · Śrī Sūkta for reflection on abundance and gratitude.</p><p><b>Mrityunjaya</b> · Mahāmṛtyuñjaya, Rigveda 7.59.12. The cited daśā notes give no daily target for these devotional texts.</p>
+ <h3>Texts and interpretation</h3><p>The practice wording and daily suggestions follow your two supplied notes. The Vedic verses are Rigveda 2.23.15 and 1.35.2. The short invocations are customary forms. Suggested times of day and situations are personal applications.</p>
+ <p><a href="https://sanjayrath.com/wp-content/uploads/BPHS-BJC2.pdf#page=125">Bṛhat Parāśara Horā Śāstra, chapter 58</a> · Printed pages 708–709, Mercury with Venus and Moon.</p>
+ <p><a href="https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-62">BPHS 62.60</a> · Mercury–Moon text. Other short-period themes and the 61.81 attribution follow the notes.</p>
+ <p><a href="https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-72">BPHS 72.25</a> · Vāgīśvarī in the Aṣṭakavarga context.</p>
+ <p><a href="https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-84">BPHS 84.17–22</a> · Mantra openings, totals and offerings.</p>
+ <p><a href="mercury_atlas.html">Life Atlas</a> · Scorpio ascendant, sign placements and period boundaries. All practice features work offline. Linked sources open separately from the practice.</p></article>`
+}
+function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tab));banner();[practice,timing,reference][tab]()}
+function go(i){tab=i;render();window.scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(i));
+$('view').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab)go(+b.dataset.tab);
+ if(b.dataset.p!==undefined){selected=+b.dataset.p;if(tab)go(0);else{practice();document.querySelector('.item[aria-pressed=true]').focus({preventScroll:true})}}
+ if(b.dataset.index!==undefined){windowIndex=+b.dataset.index;timing();document.querySelector('.period [aria-pressed=true]').focus({preventScroll:true})}
+};
+let last=current();
+function refresh(){if(day!==today()||last!==current()){day=today();last=current();if(last>=0)windowIndex=last;read();render()}}
+window.addEventListener('storage',()=>{read();if(!tab)progress()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
+</script></body></html>
