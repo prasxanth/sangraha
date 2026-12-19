@@ -11,6 +11,22 @@
 @media(max-width:780px){.peak-card{padding:12px;gap:9px}.peak-card h3{font-size:18px}.peak-rank{font-size:10px}.peak-date{font-size:16px}.peak-metrics{gap:4px}.peak-metric{padding:7px 5px}.peak-metric strong{font-size:19px}.peak-metric .metric-label{font-size:11px}.peak-metric small{font-size:10px}.peak-toolbar{grid-template-columns:1fr}.peak-link{font-size:14px}.peak-tabs button{font-size:14px}.focus-window .focus-copy{min-width:100%}.focus-window button{width:100%}.download-area{margin-top:10px}}
 
 
+#year-controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+#year-controls button{padding:0;font-size:23px;line-height:1;background:#edf4ef;color:var(--teal);border-color:#ccdcd3}
+#year-controls button:disabled{opacity:.4}
+.year-rail{position:relative;min-width:0;display:flex;align-items:center;height:48px}
+.year-rail:before{content:"";position:absolute;inset:calc(50% - 3px) 0 auto;height:6px;border-radius:6px;background:linear-gradient(to right,var(--teal) calc(100% * var(--progress)),#d8e3dc calc(100% * var(--progress)))}
+#year-drag{appearance:none;-webkit-appearance:none;position:relative;width:100%;height:48px;margin:0;padding:0;background:transparent;border:none;cursor:ew-resize;touch-action:pan-y}
+#year-drag::-webkit-slider-thumb{-webkit-appearance:none;width:62px;height:44px;background:transparent;border:0}
+#year-drag::-moz-range-thumb{width:62px;height:44px;background:transparent;border:0}
+.year-handle{position:absolute;inset:0;pointer-events:none}
+.year-handle span,.strip.dragging:before{position:absolute;transform:translateX(-50%);color:white;background:#175741;box-shadow:0 2px 5px #14322430;border-radius:20px;font:bold 14px/34px system-ui;text-align:center;white-space:nowrap;pointer-events:none}
+.year-handle span{left:calc((100% - 62px) * var(--progress));transform:none;top:7px;width:62px}
+.year-handle span:before{content:"‹ ";color:#c0e6cd}
+.year-handle span:after{content:" ›";color:#c0e6cd}
+.strip.dragging:before{content:attr(data-preview);left:clamp(32px,var(--marker),100% - 32px);bottom:calc(100% + 12px);padding:0 10px;z-index:6}
+#heat-grid .strip{cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#heat-grid .strip.dragging:after{box-shadow:inset 0 0 0 1px white,0 0 0 2px #102e24}
 #heat-grid{--label:clamp(78px,22vw,148px);--value:44px;margin:8px 0;font-variant-numeric:tabular-nums}
 .map-line{display:grid;grid-template-columns:var(--label) minmax(0,1fr) var(--value);align-items:center;gap:3px;margin:2px 0;font-size:13px;font-weight:650}
 .map-line button{padding:0;border:0;min-width:0;font-size:inherit}
@@ -81,7 +97,15 @@
 <div class="focus-card"><h2>Life domain heatmap</h2><p>Each color shows one year’s percentile against your adult history.</p>
 <div class="filter-grid" id="heat-filter"><label>Years<select id="heat-range"><option value="2025,2035">2025–2035 · near term</option><option value="1982,2026">1982–2026 · lived history</option><option value="2027,2081">2027–2081 · future</option><option value="1982,2081">1982–2081 · full lifetime</option><option value="2033,2045">2033–2045 · Mercury / Ketu</option><option value="2045,2065">2045–2065 · Venus</option></select></label><label>Inspect<select id="heat-year"></select></label></div>
 <div class="outcome-legend"><div><span>Lower</span><span>Typical</span><span>Higher</span></div><div class="outcome-ramp"></div><div><span>0</span><span>50</span><span>100</span></div></div>
-<p class="hint">Tap a strip to compare all domains in that year. Tap a score for details.</p>
+<p class="hint">Drag the year or any color strip. Use the arrows to move one year at a time.</p>
+<div id="year-controls" role="group" aria-label="Browse heatmap years">
+<button id="year-back" aria-label="Previous year">‹</button>
+<div class="year-rail">
+<input type="range" id="year-drag" aria-label="Selected heatmap year" step="1">
+<div class="year-handle" aria-hidden="true"><span id="drag-label"></span></div>
+</div>
+<button id="year-forward" aria-label="Next year">›</button>
+</div>
 <div id="heat-grid" aria-label="Annual heatmap"></div>
 <div id="heat-detail" class="detail-card" aria-live="polite"></div>
 <button id="heat-trend">View trend</button>
@@ -191,12 +215,18 @@ function explainCell(d,j){
  heatYear=d.year;heatDomain=j;
  $('heat-year').value=d.year;
  $('map-year').textContent=d.year;
+ $('year-drag').value=d.year;
+ $('drag-label').textContent=d.year;
+ $('year-controls').style.setProperty('--progress',(d.year-heatStart)/(heatEnd-heatStart));
+ $('year-back').disabled=d.year===heatStart;
+ $('year-forward').disabled=d.year===heatEnd;
  $('heat-grid').style.setProperty('--marker',100*(d.year-heatStart+.5)/(heatEnd-heatStart+1)+'%');
  document.querySelectorAll('#heat-grid .strip').forEach((strip,i)=>{
   const score=strip.nextElementSibling;
   strip.parentElement.classList.toggle('active',j===i);
   strip.setAttribute('aria-valuenow',d.year);
   strip.setAttribute('aria-valuetext',d.year+', percentile '+d.rank[i]);
+  if(i===j)strip.dataset.preview=d.year+' · '+Math.round(d.rank[i]);
   score.textContent=Math.round(d.rank[i]);
   score.setAttribute('aria-label',shortNames[i]+', '+d.year+', percentile '+d.rank[i]+', details');
  });
@@ -207,9 +237,16 @@ function explainCell(d,j){
 }
 function yearFraction(t){let d=new Date(t),y=d.getUTCFullYear();return y+(t-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))}
 let heatStart,heatEnd,heatYear=2027,heatDomain=0;
+function browseYear(year){
+ if(year!==heatYear&&year>=heatStart&&year<=heatEnd)explainCell(annual.find(d=>d.year===year),heatDomain);
+}
+$('year-drag').oninput=e=>browseYear(e.target.valueAsNumber);
+$('year-back').onclick=()=>browseYear(heatYear-1);
+$('year-forward').onclick=()=>browseYear(heatYear+1);
 function renderHeat(target=heatYear){
  const [first,last]=$('heat-range').value.split(',').map(Number);
  heatStart=first;heatEnd=last;
+ $('year-drag').min=first;$('year-drag').max=last;
  heatYear=Math.max(first,Math.min(last,target));
  const cells=annual.filter(r=>r.year>=first&&r.year<=last);
  const grid=$('heat-grid');grid.replaceChildren();
@@ -247,9 +284,38 @@ function renderHeat(target=heatYear){
    strip.append(part);
   }
   const select=i=>explainCell(cells[Math.max(0,Math.min(cells.length-1,i))],j);
-  strip.onclick=e=>{
+  // Wait for a horizontal gesture so scrolling past the chart leaves the selection alone.
+  let pointer=null,dragged=false;
+  function selectAt(x){
    const box=strip.getBoundingClientRect();
-   select(e.detail?Math.floor((e.clientX-box.left)*cells.length/box.width):heatYear-first);
+   const i=Math.max(0,Math.min(cells.length-1,Math.floor((x-box.left)*cells.length/box.width)));
+   if(cells[i].year!==heatYear||j!==heatDomain)select(i);
+  }
+  strip.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   pointer={id:e.pointerId,x:e.clientX,y:e.clientY};dragged=false;
+   strip.setPointerCapture(e.pointerId);
+  };
+  strip.onpointermove=e=>{
+   if(pointer?.id!==e.pointerId)return;
+   if(!dragged){
+    const dx=Math.abs(e.clientX-pointer.x),dy=Math.abs(e.clientY-pointer.y);
+    if(Math.max(dx,dy)<5)return;
+    if(dy>dx){pointer=null;return}
+    dragged=true;strip.classList.add('dragging');
+   }
+   selectAt(e.clientX);
+  };
+  strip.onpointerup=e=>{
+   if(pointer?.id===e.pointerId&&dragged)selectAt(e.clientX);
+  };
+  strip.onlostpointercapture=strip.onpointercancel=e=>{
+   if(pointer?.id!==e.pointerId)return;
+   pointer=null;strip.classList.remove('dragging');
+  };
+  strip.onclick=e=>{
+   if(!e.detail)select(heatYear-first);
+   else if(!dragged)selectAt(e.clientX);
   };
   strip.onkeydown=e=>{
    const i=heatYear-first,keys={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i+1,ArrowDown:i-1,Home:0,End:cells.length-1};
@@ -309,7 +375,7 @@ function switchTab(next){
 }
 document.querySelectorAll('.app-nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('svg'))$('tooltip').style.display='none'});
-let resizeT;window.addEventListener('resize',()=>{clearTimeout(resizeT);resizeT=setTimeout(()=>{if(tab==='heatmap')renderHeat();if(tab==='trends'&&startedTrends)render()},220)});
+let resizeT,lastWidth=innerWidth;window.addEventListener('resize',()=>{if(innerWidth===lastWidth)return;lastWidth=innerWidth;clearTimeout(resizeT);resizeT=setTimeout(()=>{if(tab==='heatmap')renderHeat();if(tab==='trends'&&startedTrends)render()},220)});
 renderHeat();
 </script><script>function clearFocus(){focusInfo=null;focusDomains=[];$('focus-window').hidden=true;$('linked-option').disabled=true;$('focus-option').disabled=true;if($('domain-select').value==='focus')$('domain-select').value='all'}
 function openExactPeriod(w,keys,title,mode='fixed'){
