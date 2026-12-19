@@ -75,6 +75,12 @@ if closing:
         raise ValueError('Could not locate the end of mantra 4.9')
 
 s = s.replace('<title>Kena Upaniṣad · केनोपनिषद्</title>', '<title>Kena Upaniṣad · Offline Audio Edition</title>', 1)
+# Keep the audio edition distinguishable from the reader on the Home Screen.
+for rel, size in [('apple-touch-icon', 180), ('icon', 32)]:
+    icon = (ROOT / f'assets/kena_audio/icon-{size}.png').read_bytes()
+    prefix = f'<link rel="{rel}" type="image/png" sizes="{size}x{size}" href="data:image/png;base64,'
+    assert s.count(prefix) == 1, f'Check reader icon markup for {rel}'
+    s = re.sub(re.escape(prefix) + r'[^"]+', prefix + base64.b64encode(icon).decode('ascii'), s, count=1)
 s = re.sub(r'<link href="https://fonts.googleapis.com[^>]+>', '', s, count=1)
 s = s.replace('const number=reference.match(/\\d+\\.\\d+/)[0];', "const number=(reference.match(/\\d+\\.\\d+/)||[reference.includes('Closing')?'closing-shanti':'shanti'])[0];")
 s = s.replace('KENA_PHRASE_TRANSLATIONS[number].forEach(phrase=>{', '(KENA_PHRASE_TRANSLATIONS[number]||[]).forEach(phrase=>{')
