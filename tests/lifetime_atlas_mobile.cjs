@@ -21,22 +21,37 @@ const {pathToFileURL} = require('node:url');
           if(overflow.length) errors.push([width,label,overflow]);
         };
         await check('heatmap');
+        for(const option of await page.locator('#heat-range option').allTextContents()){
+          await page.selectOption('#heat-range',{label:option});
+          const [first,last]=(await page.inputValue('#heat-range')).split(',').map(Number);
+          assert.equal(await page.locator('.strip span').count(),10*(last-first+1));
+          await check(option);
+        }
         await page.selectOption('#heat-range','1982,2081');
-        await page.click('#later');
-        await check('later');
-        await page.click('#earlier');
-        assert.equal(await page.locator('.heat-year').first().textContent(),'1982');
-        await page.fill('#heat-year','2081');
-        await page.click('#heat-jump');
-        await page.locator('[data-year="2081"][data-domain="9"]').tap();
+        const strip=page.locator('.strip').last();
+        await strip.tap({position:{x:2,y:12}});
+        assert(Number(await page.inputValue('#heat-year'))<=1983);
+        await strip.press('End');
+        assert.equal(await page.inputValue('#heat-year'),'2081');
+        await strip.press('ArrowLeft');
+        assert.equal(await page.inputValue('#heat-year'),'2080');
+        await page.selectOption('#heat-year','2081');
+        await page.locator('.readout').last().tap();
         assert.match(await page.innerText('#heat-detail'),/Reinvention.*2081/);
         await check('last year');
+        await page.click('#heat-trend');
+        assert.equal(await page.inputValue('#domain-select'),'9');
+        assert.equal(await page.inputValue('#start'),'1982');
+        assert.equal(await page.inputValue('#end'),'2082');
         for (const tab of ['trends','alignment','audit']) {
           await page.click('[data-tab="'+tab+'"]');
           if(tab==='trends') await page.selectOption('#domain-select','all');
           await page.evaluate(()=>document.querySelectorAll('.app-page:not([hidden]) details').forEach(d=>d.open=true));
           await check(tab);
           if(tab==='alignment') {
+            assert.equal(await page.locator('.period-strip').count(),10);
+            await page.locator('.period-strip').last().click();
+            assert(await page.locator('.peak-card:focus').count());
             await page.click('[data-peak-mode="multi"]');
             await check('multi');
             await page.locator('.peak-link').first().click();
