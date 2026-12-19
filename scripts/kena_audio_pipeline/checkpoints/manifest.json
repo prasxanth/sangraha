@@ -1,7 +1,7 @@
 {
-  "sourceHtmlSha256": "65e08cd5c6b9a2f72e7b12c457a19464e9c596fe6f125db7bb25d63644b2a2f0",
+  "sourceHtmlSha256": "ffed07a24251d865ebcc8018b88e4f0f70e65b3e863b4439a2979efdbab209a1",
   "audioSha256": "6720a5ae8ae37fb158867c17421082fb2b6e5b05487c98ce3cfa711059adb7fb",
-  "htmlSha256": "55f97554f3d0fc71dac17f7c1068baa13a3689b399240595f37e9b49ed6329ad",
+  "htmlSha256": "b986a11f9c8b960e32eee9f2bb0209f7b22acb137a5227f62fd995fe10c35984",
   "sourceUrl": "https://www.youtube.com/watch?v=4YirltXJXtA",
   "sampleRate": 16000,
   "channels": 1,
@@ -39,11 +39,11 @@
   "checkpointSha256": {
     "closing_alignment.json": "ddf6ba703077ef814a418aa369deb62d01ffed4a5e3518cbef11d0fcfaabc190",
     "opening_invocation.json": "facf21a56e4e7f391a6045dd4ab15843b080c90b15c750299c31534874312d97",
-    "metadata.json": "b626dff88a44ec638fe843d0162253a56cb0f23aec2e690913c8d6ef44ed24e3",
+    "metadata.json": "5a8e4236478ca7a5c86bd96ecc5f44c27273efacbc07798f0399ab0511f730c1",
     "source_verses.json": "0dba56dd91f2db86543d6aa175d85c32861d1766a92d5c111fe6ef32515f2fba",
     "verse_alignment.json": "1613fa4f4a2d51e1ef085acf90bdbc969832c1fad21eccfd50d46f6242fd011f",
     "pauses.json": "ea610f212c6d137464cdec8947f203617ba29647776efa6ff09230c986569ab4",
-    "reviewed_recitation.json": "694b442b00eb63795674af20f4fcec6b6cdee50af986af101dbc830100117c06",
+    "reviewed_recitation.json": "329f5198e46a5801a3c6da48d5f9895e55147bf78faa89d28df1bee7a902005f",
     "recitation_review_evidence.json": "29bd462aef273a4aec2da05566844550b4dbdff821e82ffaaa0d0973c5c175b4",
     "boundary_recheck.json": "531dbae8c18ba0e2e42e2bc7efbe73327d624a55c6ecdf5c0904f8f12090f08e"
   },

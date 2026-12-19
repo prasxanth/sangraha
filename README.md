@@ -407,32 +407,27 @@ Each recipe detail screen includes a hero block, color-coded stats bar (batch si
 
 ## iOS Home Screen Icons
 
-Most apps are configured for iOS "Add to Home Screen" via Safari. Each HTML file includes:
+Open the published app in Safari, tap **Share**, then **Add to Home Screen**. Check the icon in the preview before tapping **Add**.
 
-```html
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="[App Name]">
-<link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,...">
-```
+The apps below link to individual PNG files for Home Screen icons and browser bookmarks. Keep the relative paths intact when hosting the HTML elsewhere. A standalone download still runs without these files, but its icon may be missing.
 
-The `apple-touch-icon` is inlined as an SVG data URI — no separate image file needed. Once added to the home screen, each app launches full-screen with no browser chrome.
-
-**To install on iPhone:** Open the file in Safari → tap **Share** → tap **Add to Home Screen** → confirm name → tap **Add**.
-
-| App | Icon | Home Screen Name |
-|---|---|---|
-| Project Dashboard | No icon defined (uses Safari default) | Project Dashboard |
-| Gantt Planner | No icon defined (uses Safari default) | Gantt Planner |
-| Agni | Dark amber with Agni flame motif | Agni |
-| Astrology Engine | Dark navy with ♌ glyph | Astro Engine |
-| Jyotish Sādhana | Deep amber radial gradient with white ॐ | Jyotish Sādhana |
-| Kena Upaniṣad | Deep violet radial gradient with केन | Kena Upaniṣad |
-| Kena Game | No icon defined (uses Safari default) | Kena · Memorization |
-| Yoga Sudhakara | Deep teal with white ॐ | Yoga Sudhakara |
-| Marginalia | Navy-to-steel-blue gradient with ✏️ | Marginalia |
-| Recipes | Dark green radial gradient with 🍃 | Recipes |
-| I Ching Oracle | Copper 易 glyph on black | I Ching Oracle |
+| App | Icon |
+|---|---|
+| Agni | Flame |
+| Gayatri Mantras | Sun |
+| I Ching Oracle | Hexagram |
+| Jyotish Sādhana | Crescent and stars |
+| Kena Game | Flashcards |
+| Kena Upaniṣad | Open book |
+| Kena Audio | Waveform |
+| Life Atlas | Ringed planet |
+| Marginalia | Books |
+| Recipes | Bowl and leaves |
+| Sādhanā | Prayer beads |
+| Tao Te Ching | Yin and yang |
+| Yoga Sudhakara | Lotus |
+| Gantt Planner | Timeline |
+| Project Dashboard | Panels |
 
 ---
 
