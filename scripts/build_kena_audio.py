@@ -76,11 +76,15 @@ if closing:
 
 s = s.replace('<title>Kena Upaniṣad · केनोपनिषद्</title>', '<title>Kena Upaniṣad · Offline Audio Edition</title>', 1)
 # Keep the audio edition distinguishable from the reader on the Home Screen.
-for size in (180, 32):
-    reader_icon = f'assets/icons/kena_upanishad-{size}.png'
-    audio_icon = f'assets/kena_audio/icon-{size}.png'
-    assert s.count(reader_icon) == 1 and (ROOT / audio_icon).is_file()
-    s = s.replace(reader_icon, audio_icon, 1)
+s = s.replace('name="apple-mobile-web-app-title" content="Kena Upaniṣad"',
+              'name="apple-mobile-web-app-title" content="Kena Audio"', 1)
+reader_icons = ('<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/icons/kena_upanishad-180.png">\n'
+                '<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/kena_upanishad-32.png">')
+assert s.count(reader_icons) == 1
+s = s.replace(reader_icons, """<link rel="apple-touch-icon" href="kena-audio/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="kena-audio/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/kena_audio/icon-32.png">
+<link rel="manifest" href="kena-audio/manifest.webmanifest">""", 1)
 s = re.sub(r'<link href="https://fonts.googleapis.com[^>]+>', '', s, count=1)
 s = s.replace('const number=reference.match(/\\d+\\.\\d+/)[0];', "const number=(reference.match(/\\d+\\.\\d+/)||[reference.includes('Closing')?'closing-shanti':'shanti'])[0];")
 s = s.replace('KENA_PHRASE_TRANSLATIONS[number].forEach(phrase=>{', '(KENA_PHRASE_TRANSLATIONS[number]||[]).forEach(phrase=>{')
