@@ -21,6 +21,14 @@ const {pathToFileURL} = require('node:url');
           if(overflow.length) errors.push([width,label,overflow]);
         };
         await check('heatmap');
+        assert.equal(await page.inputValue('#heat-model'),'12');
+        assert.equal(await page.locator('#year-drag').count(),0);
+        for(const model of ['12','14','16','0','18','20']){
+          await page.selectOption('#heat-model',model);
+          const scores=await page.locator('.readout').allTextContents();
+          const expected=await page.evaluate(key=>annualModels[key].find(r=>r.year===2027).rank.map(n=>String(Math.round(n))),model);
+          assert.deepEqual(scores,expected);
+        }
         for(const option of await page.locator('#heat-range option').allTextContents()){
           await page.selectOption('#heat-range',{label:option});
           const [first,last]=(await page.inputValue('#heat-range')).split(',').map(Number);
@@ -40,6 +48,7 @@ const {pathToFileURL} = require('node:url');
         assert.match(await page.innerText('#heat-detail'),/Reinvention.*2081/);
         await check('last year');
         await page.click('#heat-trend');
+        assert.equal(await page.inputValue('#engine'),'20');
         assert.equal(await page.inputValue('#domain-select'),'9');
         assert.equal(await page.inputValue('#start'),'1982');
         assert.equal(await page.inputValue('#end'),'2082');
@@ -48,6 +57,16 @@ const {pathToFileURL} = require('node:url');
           if(tab==='trends') await page.selectOption('#domain-select','all');
           await page.evaluate(()=>document.querySelectorAll('.app-page:not([hidden]) details').forEach(d=>d.open=true));
           await check(tab);
+          if(tab==='audit'){
+            await page.selectOption('#v7-domain','0');
+            await page.selectOption('#v7-md','3');
+            assert(await page.locator('#v7-ad-cards article').count()>0);
+            assert.equal(await page.locator('#v7-profile tbody tr').count(),90);
+            await page.locator('#v7-md-cards button').first().click();
+            assert.equal(await page.inputValue('#engine'),'12');
+            await page.click('#back-peaks');
+            assert(await page.isVisible('#page-audit'));
+          }
           if(tab==='alignment') {
             assert.equal(await page.locator('.period-strip').count(),10);
             await page.locator('.period-strip').last().click();
