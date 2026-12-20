@@ -20,6 +20,31 @@ const {pathToFileURL} = require('node:url');
           ).map(e=>[e.id||e.className||e.tagName,e.scrollWidth-e.clientWidth]).slice(0,6));
           if(overflow.length) errors.push([width,label,overflow]);
         };
+        const fits = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),engine.name()+' '+width+' '+await page.url());
+        assert(await page.isVisible('#page-overview'));
+        await page.selectOption('#v8-range','1982:2027');
+        await page.selectOption('#year-inspect','2004');
+        assert.equal(await page.locator('#year-overview .strip span').count(),450);
+        assert.equal(await page.locator('#year-overview button[data-y="2004"]').count(),10);
+        await fits();
+        await page.locator('#year-overview .year-score button').first().click();
+        assert(await page.isVisible('#page-timeline'));
+        await fits();
+        for(const name of ['periods','feedback','evidence']){
+          await page.click('[data-tab="'+name+'"]');
+          assert(await page.isVisible('#page-'+name));
+          if(name==='feedback'){
+            assert.match(await page.innerText('#v12-sync'),/Offline/);
+            await page.click('#v12-reveal');
+            assert.equal(await page.getAttribute('#v12-reveal','aria-pressed'),'true');
+          }
+          await fits();
+        }
+        const research = async name=>{
+          await page.click('[data-tab="evidence"]');
+          await page.locator('.v9researchlinks button').filter({hasText:name}).first().click();
+        };
+        await research('Jyotish-only heatmap');
         await check('heatmap');
         assert.equal(await page.inputValue('#heat-model'),'12');
         assert.equal(await page.locator('#year-drag').count(),0);
@@ -32,11 +57,11 @@ const {pathToFileURL} = require('node:url');
         for(const option of await page.locator('#heat-range option').allTextContents()){
           await page.selectOption('#heat-range',{label:option});
           const [first,last]=(await page.inputValue('#heat-range')).split(',').map(Number);
-          assert.equal(await page.locator('.strip span').count(),10*(last-first+1));
+          assert.equal(await page.locator('#heat-grid .strip span').count(),10*(last-first+1));
           await check(option);
         }
         await page.selectOption('#heat-range','1982,2081');
-        const strip=page.locator('.strip').last();
+        const strip=page.locator('#heat-grid .strip').last();
         await strip.tap({position:{x:2,y:12}});
         assert(Number(await page.inputValue('#heat-year'))<=1983);
         await strip.press('End');
@@ -53,7 +78,8 @@ const {pathToFileURL} = require('node:url');
         assert.equal(await page.inputValue('#start'),'1982');
         assert.equal(await page.inputValue('#end'),'2082');
         for (const tab of ['trends','alignment','audit']) {
-          await page.click('[data-tab="'+tab+'"]');
+          if(tab!=='trends') await research(tab==='alignment'?'Jyotish-only periods':'Reassessment');
+          assert(await page.isVisible('#page-'+tab));
           if(tab==='trends') await page.selectOption('#domain-select','all');
           await page.evaluate(()=>document.querySelectorAll('.app-page:not([hidden]) details').forEach(d=>d.open=true));
           await check(tab);
