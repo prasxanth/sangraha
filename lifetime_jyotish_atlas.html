@@ -134,6 +134,61 @@
  #v8rules td:first-child{font-weight:700;background:#edf3ed}
  #v8rules td:before{content:attr(data-label);display:block;font-size:12px;color:var(--muted)}
 }
+
+#page-timeline .v9chart-scroll{overflow:visible;border:0}
+#v9plot{min-width:0;touch-action:pan-y}
+#v9plot svg{width:100%;display:block}
+#v8-selection{margin:8px 0;color:var(--muted);font-size:13px}
+.month-picker{display:grid;grid-template-columns:44px minmax(0,210px) 44px;gap:6px;align-items:center;margin:10px 0}
+.month-picker input,.month-picker button{width:100%;min-width:0;height:44px;padding:4px;font-size:16px;text-align:center}
+.month-picker button{font-size:22px;color:var(--teal)}
+.month-picker button:disabled{opacity:.4}
+#trend-reading{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;padding:9px 11px;background:#eff5f1;border-radius:8px;font-size:13px;font-variant-numeric:tabular-nums}
+#trend-reading strong{flex-basis:100%}
+#trend-reading b{font-size:15px}
+#trend-reading span{white-space:nowrap}
+#v8timeline{overflow:visible;border:0}
+#v8timeline .v8month{table-layout:fixed;width:100%;border-spacing:0}
+#v8timeline .v8month :is(td,th){min-width:0;max-width:none;white-space:normal;word-break:normal}
+#v8timeline .v8month :is(td,th):first-child{position:static;width:38%;padding:5px 3px;overflow-wrap:anywhere}
+#v8timeline .v8month button{min-width:0;min-height:42px;height:auto;font-size:12px;overflow-wrap:anywhere}
+#v8timeline .v8month th{padding:6px 1px;font-size:11px}
+#v8timeline .v8month th.current{background:#286d57;color:white}
+#v8evidence,#v8-detail{scroll-margin-top:72px}
+#v8-detail .v9details summary{min-height:42px;padding:8px 0}
+#v8-detail .v9details{padding:5px 10px}
+#v9-lanes{width:100%}
+#v9-lanes .signal{display:block;padding:0;border:0;background:transparent;text-align:left;width:100%;font-size:12px;min-height:44px}
+.signal i{display:block;position:relative;height:17px;border-radius:3px}
+.signal i:after{content:"";position:absolute;top:0;bottom:0;left:var(--left);width:var(--size);min-width:2px;box-shadow:inset 0 0 0 1px white,0 0 0 1px #18392e}
+@media(max-width:780px){
+ #page-timeline .v9intro{margin:8px 0}
+ #page-timeline .v9intro p{display:none}
+ #v8-detail{padding:9px;margin:8px 0}
+ #v8-detail .v9controls{display:grid;grid-template-columns:minmax(0,1fr) 114px;gap:7px;margin:0}
+ #v8-detail .v9controls label{min-width:0;font-size:12px}
+ #v8-detail .v9controls label:first-child{grid-column:1/-1}
+}
+@media(max-width:400px){#v8-detail .v9controls{grid-template-columns:minmax(0,1fr)}#v8-detail .v9controls label:last-child{display:grid;grid-template-columns:1fr 52%;align-items:center}}
+@media(max-width:780px){
+ #v8timeline thead th{position:sticky;top:54px;z-index:3}
+ #v8timeline thead th:first-child{position:sticky!important}
+ #v9-month-detail{overflow:visible}
+ #v8-detail select{padding:4px;font-size:16px}
+ #v8-detail .month-picker{grid-template-columns:44px minmax(0,1fr) 44px}
+ #v8-detail .v9plot-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-timeline .v9selected{margin-top:10px}
+ #v8-detail .v9note{margin:6px 0!important}
+}
+@media(max-width:900px){
+ #v8evidence .v8scroll{border:0;overflow:visible}
+ #v8evidence .v8table,#v8evidence tbody{display:block}
+ #v8evidence thead{position:absolute;clip-path:inset(100%);width:1px;overflow:hidden}
+ #v8evidence tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#f5f8f5;margin-bottom:8px;border-radius:8px}
+ #v8evidence td{white-space:normal;min-width:0;padding:7px}
+ #v8evidence td:first-child{grid-column:1/-1}
+ #v8evidence td:not(:first-child):before{display:block;content:attr(data-label);font-size:12px;color:var(--muted)}
+}
 </style></head><body><main><h1>Lifetime Jyotish Atlas</h1><p class="app-subtitle">1982–2081 · V12 · prospective forecast feedback</p>
 <p class="hint">Offline personal copy · export feedback to import into the private hosted Atlas.</p><nav class="app-nav v9nav" aria-label="Atlas sections">
 <button data-tab="overview" class="selected" aria-current="page">Heatmap</button>
@@ -167,14 +222,21 @@
 <section id="page-timeline" class="app-page atlas-multi" hidden>
 <div class="v9intro"><div><h2>Life domain trends</h2><p>Follow direction and timing activation on synchronized time axes.</p></div></div>
 <div class="v8panel v9panel" id="v8-detail">
-<div class="v8controls v9controls"><label>Life domain<select id="v8-detail-domain"></select></label><label>Period<select id="v9-trend-range"><option value="2026:2030">2026–2029 · near term</option><option value="2025:2036">2025–2035 · 11 years</option><option value="1982:2027">1982–2026 · lived history</option><option value="2027:2082">2027–2081 · future</option><option value="1982:2082">1982–2081 · lifetime</option><option value="2021:2039">2021–2038 · Mercury era</option><option value="2038:2046">2038–2045 · Ketu</option><option value="2045:2066">2045–2065 · Venus</option><option value="2065:2082">2065–2081 · Sun / Moon</option><option value="2082:2142">2082–2141 · theoretical</option><option value="linked">Exact linked window</option><option value="custom">Custom years</option></select></label><label>Time resolution<select id="v9-granularity"><option value="auto">Automatic · monthly / annual</option><option value="annual">Calendar years</option><option value="month">Months</option></select></label></div>
+<div class="v8controls v9controls"><label>Life domain<select id="v8-detail-domain"></select></label><label>Period<select id="v9-trend-range"><option value="2026:2030">2026–2029 · near term</option><option value="2025:2036">2025–2035 · 11 years</option><option value="1982:2027">1982–2026 · lived history</option><option value="2027:2082">2027–2081 · future</option><option value="1982:2082">1982–2081 · lifetime</option><option value="2021:2039">2021–2038 · Mercury era</option><option value="2038:2046">2038–2045 · Ketu</option><option value="2045:2066">2045–2065 · Venus</option><option value="2065:2082">2065–2081 · Sun / Moon</option><option value="2082:2142">2082–2141 · theoretical</option><option value="linked">Exact linked window</option><option value="custom">Custom years</option></select></label><label>Time resolution<select id="v9-granularity"><option value="auto">Automatic</option><option value="annual">Annual</option><option value="month">Monthly</option></select></label></div>
 <div class="v8controls" id="v9-custom-years" hidden><label>Start year<input id="v9-from" type="number" min="1982" max="2141" value="2027"></label><label>End year<input id="v9-to" type="number" min="1982" max="2141" value="2031"></label><button id="v9-apply">Apply years</button></div>
 <p id="v8-selection"></p>
-<div id="v9-chart-summary" class="v9plot-summary"></div>
-<div class="v8scroll v9chart-scroll" tabindex="0" aria-label="Synchronized directional and timing charts"><div id="v9plot"></div></div>
+<div class="month-picker">
+<button id="v9-prev" aria-label="Previous month">‹</button>
+<input type="month" min="1982-03" max="2141-03" id="v8-month" aria-label="Inspect month" value="2027-06">
+<button id="v9-next" aria-label="Next month">›</button>
+</div>
+<div id="trend-reading" aria-live="polite"></div>
+<div class="v9chart-scroll" aria-label="Synchronized directional and timing charts"><div id="v9plot"></div></div>
 <p id="v9-plot-legend" class="v9note"></p>
-<div class="v9selected"><h3>Selected month</h3><div class="v8controls"><label>Inspect month<input type="month" min="1982-03" max="2141-03" id="v8-month" value="2027-06"></label><button id="v8-now">Dec 2026</button><button id="v9-prev">Previous month</button><button id="v9-next">Next month</button></div><div id="v8evidence"></div></div>
-<details class="v9details" id="v9-month-detail"><summary>Monthly timing strips &amp; method-level signals</summary><p class="v9note">A focused 24-month window around the selected month. A check means topical activation, not favorable direction; — means unavailable.</p><div id="v8timeline" class="v8scroll"></div></details>
+<details class="v9details"><summary>Period averages</summary><div id="v9-chart-summary" class="v9plot-summary"></div></details>
+<details class="v9details" id="signal-detail"><summary>Timing by method</summary><div id="v9-lanes"></div></details>
+<div class="v9selected"><button id="v8-now">Go to Dec 2026</button><h3>Selected month</h3><div id="v8evidence"></div></div>
+<details class="v9details" id="v9-month-detail"><summary>Monthly timing strips &amp; method-level signals</summary><p class="v9note">Choose a month to compare nearby samples. A check means topical activation, not favorable direction; — means unavailable.</p><div class="month-picker"><button id="sample-prev" aria-label="Inspect preceding month">‹</button><select aria-label="Timing sample month" id="sample-month"></select><button id="sample-next" aria-label="Inspect following month">›</button></div><div id="v8timeline"></div></details>
 <details class="v9details"><summary>Advanced Jyotish-only trend comparison</summary><p>Open the original directional plots, including raw scores, adult-relative baselines, dasha layers and documented milestones.</p><button id="v8-v7" class="v9secondary">Open detailed Jyotish chart</button></details>
 </div>
 </section>
@@ -715,38 +777,67 @@ function renderPlot(){
  $8('v9-chart-summary').innerHTML=joint?
  '<div><small>Mean domains above high-rank gate</small><strong>'+compact(rank)+' / 10</strong></div><div><small>Mean domains with agreement</small><strong>'+compact(agree)+'</strong></div><div><small>Months with 3+ joint-screen domains</small><strong>'+roundEven(avg(KS.map(k=>jointCount(k,11)>=3?100:0)))+'%</strong></div>':
  '<div><small>Mean '+modelName()+'</small><strong>'+fnum(rank)+'<em> / 100</em></strong><small>'+labelrank(rank)+'</small></div><div><small>'+timingName()+'</small><strong>'+fpct(agree)+'</strong><small>'+valid(KS,d,9).length+'/'+KS.length+' months applicable</small></div><div><small>High rank + agreement</small><strong>'+fpct(strict)+'</strong><small>Joint screening measure</small></div><div><small>Modern Western rank</small><strong>'+fnum(getRate(KS,d,13))+'<em> / 100</em></strong><small>Intensity '+fnum(getRate(KS,d,14))+' / 100 · separate reading</small></div><div><small>Weighted timing (research)</small><strong>'+fnum(getRate(KS,d,19))+'<em> / 100</em></strong><small>V11 fitted / prior activity</small></div>';
- let step=Math.min(40,Math.max(isYear?16:16,780/Math.max(1,bins.length))), L=142, R=30, W=Math.max(790,L+R+bins.length*step), actual=(W-L-R)/bins.length, H=joint?395:641, C='#294f79', grid='#dce5e0', teal='#26806a', purple='#66588c';
+ const W=$8('v9plot').clientWidth||600,L=40,R=12,actual=(W-L-R)/bins.length,H=380,C='#294f79',grid='#dce5e0',purple='#66588c';
+ const current=bins[focal];
+ const values=joint?[['High rank',compact(current.rank)],['Agreement',compact(current.agree)],['Both',compact(current.strict)]]:
+  [['Direction',fnum(current.rank)],['Western',fnum(current.western)],['Agreement',fpct(current.agree)],['Both',fpct(current.strict)]];
+ $8('trend-reading').innerHTML='<strong>'+(annual?current.key+' average':month(D.times[selected]))+'</strong>'+values.map(([name,v])=>'<span>'+name+' <b>'+v+'</b></span>').join('');
+ $8('v9-prev').disabled=selected===0;$8('v9-next').disabled=selected===D.times.length-1;
  const x=i=>L+(i+.5)*actual, top=40, plotH=132, bottom=top+plotH, max=joint?10:100, y=v=>bottom-(v/max)*plotH, botTop=225, botH=99, y2=v=>botTop+botH-(v/max)*botH;
- let svg='<svg class="v9chart" role="img" aria-label="'+(joint?'Number of domains meeting each screen':'Jyotish directional rank and timing activation over time')+'" viewBox="0 0 '+W+' '+H+'" style="min-width:'+W+'px" xmlns="http://www.w3.org/2000/svg"><rect width="'+W+'" height="'+H+'" fill="white"/>';
+ let svg='<svg class="v9chart" role="img" aria-label="'+(joint?'Number of domains meeting each screen':'Jyotish directional rank and timing activation over time')+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><rect width="'+W+'" height="'+H+'" fill="white"/>';
  const txt=(x,y,t,attr='')=>'<text x="'+x+'" y="'+y+'" '+attr+'>'+String(t).replaceAll('&','&amp;').replaceAll('<','&lt;')+'</text>';
  const line=(x1,y1,x2,y2,color=grid,dash='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>';
- svg+=txt(14,22,joint?'High-rank domains':modelName()+' & Western direction','font-weight="700" fill="#253746" font-size="15"');
+ svg+=txt(2,22,joint?'High-rank domains':'Direction and Western rank','font-weight="700" fill="#253746" font-size="15"');
  for(let val of joint?[0,2,4,6,8,10]:[0,25,50,75,100]){svg+=line(L,y(val),W-R,y(val));svg+=txt(L-8,y(val)+4,val,'text-anchor="end" font-size="12" fill="#52645e"')}
- if(!joint){svg+=line(L,y(70),W-R,y(70),'#8a879b','4 4');svg+=txt(14,y(70)-4,'70 gate','font-size="12" fill="#66588c"')}
- if(focal>=0)svg+='<rect x="'+(x(focal)-actual/2)+'" y="30" width="'+actual+'" height="'+(H-58)+'" fill="#f1eade" opacity=".55"/>';
+ if(!joint){svg+=line(L,y(70),W-R,y(70),'#8a879b','4 4');svg+=txt(W-R,y(70)-4,'70','text-anchor="end" font-size="11" fill="#66588c"')}
+ if(focal>=0)for(const [yy,height] of [[top,plotH],[botTop,botH]])svg+='<rect x="'+(x(focal)-actual/2)+'" y="'+yy+'" width="'+actual+'" height="'+height+'" fill="#f1eade" opacity=".55"/>';
  // Directional rank connected line is intentionally distinct from topical bars.
  let path='';bins.forEach((b,i)=>{if(b.rank!==null)path+=(path?' L':'M')+x(i)+' '+y(b.rank)});svg+='<path d="'+path+'" fill="none" stroke="'+C+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
  if(!joint){let wp=bins.map((b,i)=>(i?'L':'M')+x(i)+' '+y(b.western)).join(' ');svg+='<path d="'+wp+'" fill="none" stroke="#946644" stroke-width="2.4" stroke-dasharray="6 4"/>';}
- bins.forEach((b,i)=>{if(b.rank!==null)svg+='<circle cx="'+x(i)+'" cy="'+y(b.rank)+'" r="'+(focal===i?4.7:2.1)+'" fill="'+C+'"/>'});
- svg+=txt(14,207,joint?'Domain counts':'Timing agreement & joint screen','font-weight="700" fill="#253746" font-size="15"');
+ bins.forEach((b,i)=>{if(b.rank!==null&&(actual>=9||i===focal))svg+='<circle cx="'+x(i)+'" cy="'+y(b.rank)+'" r="'+(focal===i?4.7:2.1)+'" fill="'+C+'"/>'});
+ svg+=txt(2,207,joint?'Domain counts':'Timing agreement and overlap','font-weight="700" fill="#253746" font-size="15"');
  for(let val of joint?[0,5,10]:[0,50,100]){svg+=line(L,y2(val),W-R,y2(val));svg+=txt(L-8,y2(val)+4,joint?val:val+'%','text-anchor="end" font-size="12" fill="#52645e"')}
  bins.forEach((b,i)=>{
-  let w=Math.max(1,actual*.62),xx=x(i)-w/2;
+  let w=actual*.7,xx=x(i)-w/2;
   if(b.agree===null)svg+='<rect x="'+xx+'" y="'+botTop+'" width="'+w+'" height="'+botH+'" fill="#e8ece8" opacity=".85"/>';
   else {let h=botTop+botH-y2(b.agree);if(h)svg+='<rect x="'+xx+'" y="'+y2(b.agree)+'" width="'+w+'" height="'+h+'" fill="#91c8b5" rx="2"/>';let sh=botTop+botH-y2(b.strict??0);if(sh)svg+='<rect x="'+(x(i)-w*.23)+'" y="'+y2(b.strict)+'" width="'+w*.46+'" height="'+sh+'" fill="'+purple+'" rx="1"/>'}
  });
  // Independent topical lanes below; unavailable gray; agreement isn't a directional score.
  const lanes=joint?[]:[['Parashari',0],['Jaimini (both)',3],['Hellenistic',4],['BaZi',5],['Modern Western',15],['Western transit',16],['Western progress.',17],['Western solar arc',18],['Western intensity',14],['KP stable cusp',6],['V11 weighted timing',19]];
- const laneTop=350, laneH=22;
- lanes.forEach(([name,col],j)=>{let yy=laneTop+j*laneH;svg+=txt(L-8,yy+14,name,'text-anchor="end" font-size="12" fill="#43564f"');bins.forEach((b,i)=>{let p=getRate(b.ks,d,col);svg+='<rect x="'+(x(i)-actual/2+1)+'" y="'+yy+'" width="'+Math.max(1,actual-2)+'" height="17" rx="2" fill="'+actColor(p)+'"/>'})});
- const labelY=joint?H-33:H-31;
- let labelSkip=Math.max(1,Math.ceil(62/actual));bins.forEach((b,i)=>{if(i%labelSkip===0||i===bins.length-1)svg+=txt(x(i),labelY,isYear?b.key:b.key.slice(2),'text-anchor="middle" font-size="11" fill="#52645e"')});
+ $8('signal-detail').hidden=joint;
+ const signals=$8('v9-lanes');signals.replaceChildren();
+ signals.style.setProperty('--left',focal*100/bins.length+'%');
+ signals.style.setProperty('--size',100/bins.length+'%');
+ for(const [name,col] of lanes){
+  const values=bins.map(b=>getRate(b.ks,d,col));
+  const button=elt('button','signal',name+' · '+([14,19].includes(col)?fnum(values[focal]):fpct(values[focal])));
+  const track=elt('i');
+  track.style.background='linear-gradient(to right,'+values.map((v,i)=>actColor(v)+' '+i*100/bins.length+'% '+(i+1)*100/bins.length+'%').join(',')+')';
+  button.append(track);signals.append(button);
+  button.onclick=e=>{
+   const box=track.getBoundingClientRect();
+   const i=e.detail?Math.floor((e.clientX-box.left)/box.width*bins.length):focal;
+   chooseBin(Math.max(0,Math.min(bins.length-1,i)));
+  };
+ }
+ const ticks=Math.min(bins.length,Math.max(2,Math.floor((W-L-R)/(annual?52:74))));
+ for(let t=0;t<ticks;t++){
+  const i=Math.round(t*(bins.length-1)/Math.max(1,ticks-1));
+  const anchor=ticks===1?'middle':t===0?'start':t===ticks-1?'end':'middle';
+  svg+=txt(x(i),345,bins[i].key,'text-anchor="'+anchor+'" font-size="11" fill="#52645e"');
+ }
+ svg+=line(x(focal),top,x(focal),bottom,'#254f41','3 3')+line(x(focal),botTop,x(focal),botTop+botH,'#254f41','3 3');
+ svg+=txt(W/2,369,annual?'Tap a year to inspect it':'Tap a month to inspect it','text-anchor="middle" font-size="12" fill="#52645e"');
+ function chooseBin(i){
+  const ks=bins[i].ks;
+  selectMonth(ks.find(k=>monthKeys[k].endsWith('-07'))??ks[0],false);
+ }
  // background highlight plus transparent click target, with exact monthly or annual values in title.
- bins.forEach((b,i)=>{let title=binLabel(b.ks)+' · '+(joint?'High-rank domains '+compact(b.rank)+' · agreement '+compact(b.agree)+' · joint '+compact(b.strict):modelName()+' '+fnum(b.rank)+' · Western '+fnum(b.western)+' · intensity '+fnum(b.intensity)+' · agreement '+fpct(b.agree)+' · joint '+fpct(b.strict));svg+='<rect class="v9-point" data-bin="'+i+'" tabindex="0" role="button" aria-label="'+title+'" x="'+(x(i)-actual/2)+'" y="28" width="'+actual+'" height="'+(H-62)+'" fill="transparent"><title>'+title+'</title></rect>'});
+ bins.forEach((b,i)=>{let title=binLabel(b.ks)+' · '+(joint?'High-rank domains '+compact(b.rank)+' · agreement '+compact(b.agree)+' · joint '+compact(b.strict):modelName()+' '+fnum(b.rank)+' · Western '+fnum(b.western)+' · intensity '+fnum(b.intensity)+' · agreement '+fpct(b.agree)+' · joint '+fpct(b.strict));svg+='<rect class="v9-point" data-bin="'+i+'" tabindex="0" role="button" aria-label="'+title+'" x="'+(x(i)-actual/2)+'" y="28" width="'+actual+'" height="'+(H-28)+'" fill="transparent"><title>'+title+'</title></rect>'});
  svg+='</svg>';
  $8('v9plot').innerHTML=svg;
- $8('v9plot').querySelectorAll('[data-bin]').forEach(p=>{const f=()=>{let b=bins[+p.dataset.bin];let k=b.ks.length===1?b.ks[0]:b.ks.find(k=>monthKeys[k].endsWith('-07'))??b.ks[0];selectMonth(k,false)};p.onclick=f;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
- $8('v9-plot-legend').innerHTML='<span class="v9swatch" style="--sw:'+C+'"></span> '+(joint?'Domains above high-direction gate':modelName()+' (0–100) · dashed brown = Western rank')+' &nbsp; <span class="v9swatch" style="--sw:#91c8b5"></span> '+(joint?'Domains with agreement':'Timing agreement')+' &nbsp; <span class="v9swatch" style="--sw:'+purple+'"></span> '+(joint?'Domains meeting both':'High rank + agreement')+' &nbsp; <span class="v9swatch" style="--sw:#e8ece8"></span> Not available. '+(joint?'Counts are averages per month; the periods screen requires 3+ domains within the same month.':'Activation lanes are darker when topics are active in more sampled months. Select a time bin to inspect its month.');
+ $8('v9plot').querySelectorAll('[data-bin]').forEach(p=>{const f=()=>chooseBin(+p.dataset.bin);p.onclick=f;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ $8('v9-plot-legend').innerHTML='<span class="v9swatch" style="--sw:'+C+'"></span> '+(joint?'Domains above high-direction gate':modelName()+' (0–100) · dashed brown = Western rank')+' &nbsp; <span class="v9swatch" style="--sw:#91c8b5"></span> '+(joint?'Domains with agreement':'Timing agreement')+' &nbsp; <span class="v9swatch" style="--sw:'+purple+'"></span> '+(joint?'Domains meeting both':'High rank + agreement')+' &nbsp; <span class="v9swatch" style="--sw:#e8ece8"></span> Not available. '+(joint?'Counts are averages per month; the periods screen requires 3+ domains within the same month.':'Darker strips indicate more activity. Annual points open July or the first available month.');
 }
 function selectMonth(k,scroll=false){
  if(k<0||k>=D.times.length)return;
@@ -754,17 +845,26 @@ function selectMonth(k,scroll=false){
  if(scroll)$8('v8evidence').scrollIntoView({block:'start',behavior:'smooth'});
 }
 function renderTimeline(){
- let s=Math.max(start,selected-11),e=Math.min(end,s+23);s=Math.max(start,e-23);let ks=seq(s,e);
+ const count=Math.max(3,Math.min(24,Math.floor(($8('v9plot').clientWidth||320)*.56/46)));
+ const s=Math.max(start,Math.min(selected-Math.floor(count/2),end-count+1)),ks=seq(s,Math.min(end,s+count-1));
+ const picker=$8('sample-month');
+ if(picker.dataset.range!==start+'-'+end){
+  picker.replaceChildren(...seq(start,end).map(k=>new Option(month(D.times[k]),k)));
+  picker.dataset.range=start+'-'+end;
+ }
+ picker.value=selected;
+ $8('sample-prev').disabled=selected===start;$8('sample-next').disabled=selected===end;
  const ctxNames=['Vimshottari MD','Vimshottari AD','Chara MD','Chara AD SJC','Chara AD Raman','Annual profection','Spirit L1','Spirit L2','BaZi decade','BaZi year'],ids=[0,1,3,4,5,7,9,10,15,16];
  const b=(k,t,extra='',bg='#f0f3ef',fg='#43554c')=>'<button data-k="'+k+'" class="'+(k===selected?'picked':'')+'" style="background:'+bg+';color:'+fg+'" title="'+extra+'">'+t+'</button>';
  const strip=ids.map((id,j)=>[ctxNames[j],...ks.map(k=>{let z=D.context[k][id];return b(k,z?z.slice(0,3):'—',display(z),'#e9eae5')})]);
  let act;
  if(joint){act=nm.map((name,j)=>[name,...ks.map(k=>{let r=baseValue(k,j,11);return b(k,r===null?'—':r?'✓':'·','Joint screen: '+truth(r),actColor(r===null?null:r*100),r?'white':'#43554c')})]);}
  else {const rowNames=['Parashari topic','Jaimini SJC/PVR','Jaimini Raman','Jaimini both','Hellenistic topic','BaZi topic','KP (reference)','Timing agreement','High Jyotish rank','Joint screen','Selected direction','Western rank','Western intensity','Western topical','Western transit','Western progression','Western solar arc','V11 weighted timing'];const colIds=[0,1,2,3,4,5,6,9,10,11,12,13,14,15,16,17,18,19];act=colIds.map((id,j)=>[rowNames[j],...ks.map(k=>{let a=baseValue(k,d,id),numeric=[12,13,14,19].includes(id),bg=numeric?([14,19].includes(id)?actColor(a):pal(a)):actColor(a===null?null:a*100);return b(k,numeric?display(a):a===null?'—':a?'✓':'·',rowNames[j]+': '+(numeric?display(a):truth(a)),bg,!numeric&&a===1?'white':'#43554c')})])}
- $8('v8timeline').innerHTML=tbl(['Monthly sample',...ks.map(k=>at(k).slice(2))],strip.concat(act),'v8month');
+ $8('v8timeline').innerHTML=tbl(['Monthly sample',...ks.map(k=>at(k).slice(5)+' / '+at(k).slice(0,4))],strip.concat(act),'v8month');
+ $8('v8timeline').querySelectorAll('th')[1+ks.indexOf(selected)].classList.add('current');
  $8('v8timeline').querySelectorAll('button').forEach(b=>b.onclick=()=>selectMonth(+b.dataset.k,false));
 }
-function renderJointEvidence(){let rows=D.rows[selected];$8('v8evidence').innerHTML='<h3>'+month(D.times[selected])+' · 3+ domain screen</h3><p>'+jointCount(selected,11)+' domains meet the joint screen; '+(jointCount(selected,11)>=3?'multi-domain criterion met':'multi-domain criterion not met')+'. Select any domain to see its reasoning.</p><div class="v8scroll">'+tbl(['Domain','Selected direction','Western rank','Agreement','Joint screen'],nm.map((n,i)=>['<button class="v9domainlink" data-d="'+i+'">'+n+'</button>',fnum(baseValue(selected,i,12)),fnum(baseValue(selected,i,13)),truth(baseValue(selected,i,9)),truth(baseValue(selected,i,11))]))+'</div>';$8('v8evidence').querySelectorAll('[data-d]').forEach(btn=>btn.onclick=()=>{pickDomain(+btn.dataset.d);renderPlot();renderTimeline();renderEvidence()})}
+function renderJointEvidence(){let rows=D.rows[selected];$8('v8evidence').innerHTML='<h3>'+month(D.times[selected])+' · 3+ domain screen</h3><p>'+jointCount(selected,11)+' domains meet the joint screen; '+(jointCount(selected,11)>=3?'multi-domain criterion met':'multi-domain criterion not met')+'. Select any domain to see its reasoning.</p><div class="v8scroll">'+tbl(['Domain','Selected direction','Western rank','Agreement','Joint screen'],nm.map((n,i)=>['<button class="v9domainlink" data-d="'+i+'">'+n+'</button>',fnum(baseValue(selected,i,12)),fnum(baseValue(selected,i,13)),truth(baseValue(selected,i,9)),truth(baseValue(selected,i,11))]))+'</div>';for(const td of $8('v8evidence').querySelectorAll('td'))td.dataset.label=td.closest('table').querySelectorAll('th')[td.cellIndex].textContent;$8('v8evidence').querySelectorAll('[data-d]').forEach(btn=>btn.onclick=()=>{pickDomain(+btn.dataset.d);renderPlot();renderTimeline();renderEvidence()})}
 function renderEvidence(){
  if(joint){renderJointEvidence();return;}
  let c=D.context[selected],r=D.rows[selected][d],s=D.subs[selected],p=D.par[d],n=nm[d],m=month(D.times[selected]),str=D.strength[c[1]];
@@ -793,6 +893,14 @@ $8('v8bench').innerHTML='<div class="v8alert">Career result: '+careerBench.filte
 $8('v8events').innerHTML=tbl(['Month','Event','Domain','Vedic + other','Strict gate','Direction'],D.eventAudit.map(z=>[z[0],z[2],nm[dim.indexOf(z[1])],truth(z[3][9]),truth(z[3][11]),z[4]==null?'Not coded':z[4]>0?'Positive':'Negative']));
 $8('v8rules').innerHTML=tbl(['Domain','BPHS domain + division','Hellenistic topical','BaZi role'],nm.map((n,i)=>[n,'D1: '+D.par[i][0].join(', ')+' · '+vargas[i]+'; corroborated: '+(D.par[i][1].join(', ')||'none'),west[i],bz[i]]),'v8rules');
 
+$8('sample-month').onchange=e=>selectMonth(+e.target.value);
+$8('sample-prev').onclick=()=>selectMonth(selected-1);
+$8('sample-next').onclick=()=>selectMonth(selected+1);
+let lastPlotWidth=0;
+new ResizeObserver(()=>{
+ const width=$8('v9plot').clientWidth;
+ if(width&&width!==lastPlotWidth){lastPlotWidth=width;renderPlot();renderTimeline()}
+}).observe($8('v9plot'));
 // One set of data and measurement definitions drives the two main views.
 $8('v8-detail-domain').innerHTML=opts+'<option value="joint">Multiple domains (3+)</option>';
 $8('v8-range').onchange=renderMap;$8('v8-metric').onchange=renderMap;$8('v8-domain').onchange=renderCards;$8('v8-duration').onchange=renderCards;

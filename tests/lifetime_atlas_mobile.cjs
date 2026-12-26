@@ -30,6 +30,32 @@ const {pathToFileURL} = require('node:url');
         await page.locator('#year-overview .year-score button').first().click();
         assert(await page.isVisible('#page-timeline'));
         await fits();
+        await page.evaluate(()=>document.querySelectorAll('#page-timeline details').forEach(d=>d.open=true));
+        const checkTrends = async () => {
+          await fits();
+          const overflow=await page.locator('#page-timeline, #page-timeline *').evaluateAll(nodes=>nodes
+            .filter(e=>e.clientWidth && e.scrollWidth>e.clientWidth+1 && !e.matches('option') && getComputedStyle(e).clipPath==='none')
+            .map(e=>e.id||e.className||e.tagName).slice(0,10));
+          assert.deepEqual(overflow,[],engine.name()+' Trends overflow at '+width+' '+overflow.join(','));
+          assert(await page.locator('#v9plot svg').isVisible());
+          assert.equal(await page.locator('#v8timeline th.current').count(),1);
+        };
+        await checkTrends();
+        await page.selectOption('#v9-trend-range','1982:2082');
+        assert.equal(await page.locator('#v9plot [data-bin]').count(),100);
+        await checkTrends();
+        await page.locator('#v9plot [data-bin="44"]').tap();
+        assert.equal(await page.inputValue('#v8-month'),'2026-07');
+        await page.tap('#v9-next');
+        assert.equal(await page.inputValue('#v8-month'),'2026-08');
+        await page.tap('#sample-prev');
+        assert.equal(await page.inputValue('#v8-month'),'2026-07');
+        await page.selectOption('#v9-trend-range','2026:2030');
+        await page.selectOption('#v9-granularity','month');
+        assert.equal(await page.locator('#v9plot [data-bin]').count(),48);
+        await checkTrends();
+        await page.selectOption('#v8-detail-domain','joint');
+        await checkTrends();
         for(const name of ['periods','feedback','evidence']){
           await page.click('[data-tab="'+name+'"]');
           assert(await page.isVisible('#page-'+name));
