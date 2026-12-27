@@ -189,6 +189,58 @@
  #v8evidence td:first-child{grid-column:1/-1}
  #v8evidence td:not(:first-child):before{display:block;content:attr(data-label);font-size:12px;color:var(--muted)}
 }
+
+.table-measure,#map-row-picker,.section-jump{display:none}
+#page-feedback .v12panel,#page-evidence .v8panel,#v10-validation,#v8summary,#v12-window{scroll-margin-top:78px}
+@media(max-width:1100px){
+ #page-evidence .v8scroll,#v12-performance,#v8map{border:0;overflow:visible}
+ .table-measure,#map-row-picker,.section-jump{display:grid;gap:5px;margin:14px 0 8px;font-size:13px;font-weight:650;color:var(--muted)}
+ .table-measure select,#map-row-picker select,.section-jump select{min-width:0;width:100%;font-size:16px}
+ .phone-data,.phone-data tbody,#v8map table,#v8map tbody{display:block;width:100%;min-width:0;white-space:normal}
+ .phone-data thead,#v8map thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ .phone-data tbody tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,115px),1fr));gap:1px;background:#dfe7e1;border:1px solid #dfe7e1;border-radius:10px;margin:0 0 10px;overflow:hidden}
+ .phone-data tbody td{display:block;min-width:0;background:white;padding:9px;border:0;white-space:normal;overflow-wrap:anywhere;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+ .phone-data td:first-child{grid-column:1/-1;background:#edf3ef;color:#21483c;font-weight:700}
+ .phone-data td:before{content:attr(data-label);display:block;font-size:12px;font-weight:550;color:#53695f;margin-bottom:3px}
+ .phone-data td.long-value{grid-column:1/-1}
+ @media(max-width:440px){
+  .phone-data tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phone-data:not(.compact) td:last-child:nth-child(even){grid-column:1/-1}
+ }
+ .phone-data.compact tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:5px}
+ .phone-data.compact td:first-child{grid-column:auto}
+ .phone-data.compact td:not(:first-child):not(.chosen){display:none}
+ .phone-data.compact td:before{display:none}
+ .phone-data.compact td.chosen{grid-column:auto;align-content:center}
+ #v8map tbody tr{display:none}
+ #v8map tbody tr.chosen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(74px,100%),1fr));gap:6px}
+ #v8map tbody td:first-child{display:none}
+ #v8map tbody td{min-width:0;max-width:none;white-space:normal}
+ #v8map tbody td:before{content:attr(data-label);display:block;font-size:12px;font-weight:650;margin:4px 0}
+ #v8map .v9strip{max-width:none;white-space:normal;overflow-wrap:anywhere}
+ #v8map .v9heatcell{min-width:0}
+}
+@media(max-width:780px){
+ #page-evidence .v9details,#page-evidence .v8panel,#page-feedback .v12panel{padding:11px}
+ #page-evidence summary,#page-feedback summary{padding:10px 0;min-height:44px;cursor:pointer}
+ #page-evidence .v11bars>div{grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center}
+ #page-evidence .v11bar{grid-area:2/1/3/-1;height:10px}
+ #page-evidence .v11bars strong{font-variant-numeric:tabular-nums}
+ #page-evidence .v11bars{gap:11px}
+ #page-feedback .v12actions button,#page-periods .v8controls label{width:100%;flex-basis:100%}
+ #page-feedback .v12rate button,#page-feedback .v12events button{min-height:46px;font-size:14px;padding:6px 4px}
+ #page-feedback .v12filter-row label{display:flex;align-items:center;gap:6px;min-height:44px}
+ #page-feedback .v12filter-row input{flex-shrink:0}
+ #page-feedback textarea,#page-evidence textarea,#page-evidence select,#page-evidence input{font-size:16px}
+ #page-feedback .v12modelrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #page-feedback .v12delta{text-align:right}
+ .v12titleline{flex-wrap:wrap}
+ #page-evidence .v11stats strong,#page-feedback .v12stat strong{font-size:21px}
+}
+@media(max-width:380px){
+ #page-feedback .v12rate{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .phone-data tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head><body><main><h1>Lifetime Jyotish Atlas</h1><p class="app-subtitle">1982–2081 · V12 · prospective forecast feedback</p>
 <p class="hint">Offline personal copy · export feedback to import into the private hosted Atlas.</p><nav class="app-nav v9nav" aria-label="Atlas sections">
 <button data-tab="overview" class="selected" aria-current="page">Heatmap</button>
@@ -209,7 +261,8 @@
 <p class="v9note">Tap a color strip to select a year. Tap a score to open monthly trends.</p>
 <div id="year-overview"></div><div id="year-context"></div>
 <details><summary>Full comparison table</summary>
-<div id="v8map" class="v8scroll v9heat-scroll" tabindex="0" aria-label="Integrated annual heatmap; scroll horizontally"></div></details>
+<label id="map-row-picker">Compare across years<select id="map-row"></select></label>
+<div id="v8map" class="v8scroll v9heat-scroll" aria-label="Integrated annual heatmap"></div></details>
 <p class="v9note">Tap a year and domain to open its monthly trends. Timing bands show the July sample (or first available month), not exact transition dates. Gray or “—” means unavailable, not an adverse forecast.</p>
 </div>
 <details class="v9details"><summary>What the systems contribute</summary><div class="v9systems">
@@ -697,6 +750,14 @@ function renderMap(){
  })]);
  $8('v8map').innerHTML=tbl(['Life domain',...yrs.map(y=>String(y))],strips.concat(body),'v9heat');
  $8('v8map').querySelectorAll('button[data-y]').forEach(b=>b.onclick=()=>{let ks=byYear.get(+b.dataset.y),k=ks.find(k=>monthKeys[k].endsWith('-07'))??ks[0];openWindow(ks[0],ks.at(-1),k,+b.dataset.i,false,'linked');});
+ const rowPicker=$8('map-row'),matrix=$8('v8map').querySelector('table');
+ const mapRows=Array.from(matrix.tBodies[0].rows);
+ const previousRow=rowPicker.value||'4';
+ rowPicker.replaceChildren(...mapRows.map((row,index)=>new Option(row.cells[0].textContent,index)));
+ rowPicker.value=previousRow;
+ for(const row of mapRows)for(const td of row.cells)td.dataset.label=matrix.tHead.rows[0].cells[td.cellIndex].textContent;
+ rowPicker.onchange=()=>mapRows.forEach((row,i)=>row.classList.toggle('chosen',i===rowPicker.selectedIndex));
+ rowPicker.onchange();
  // Use the same computed cells as the full comparison so both views agree.
  const picker=$8('year-inspect'),overview=$8('year-overview');
  const previous=Number(picker.value)||2027;
@@ -1103,5 +1164,65 @@ el('v12-import-btn').onclick=()=>el('v12-import').click();
 el('v12-import').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(d.freeze!==P.freeze||!Array.isArray(d.ratings))throw Error('Wrong forecast vintage');let count=0;for(let r of d.ratings){const x=byId.get(r.id);if(!x||!eligible(x)||![-2,-1,0,1,2,'unknown',null].includes(r.direction)||![true,false,null].includes(r.event)||typeof r.note!=='string'||r.note.length>1000||!Number.isFinite(Date.parse(r.updated_at)))continue;if(!local[r.id]||r.updated_at>local[r.id].updated_at){local[r.id]={...r,pending:!offline};count++}}saveLocal();setStatus(count+' observations imported; new versions only.');renderAll();sync()}catch(err){setStatus('Import failed: '+err.message)}finally{e.target.value=''}};
 showGroupOptions();renderAll();storeText();sync();window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
 if(offline)el('v12-storage-copy').textContent='This is an offline copy. Ratings stay in this browser only, not synced. Export the JSON backup and import in the private hosted app to contribute to model validation.';
+})();
+</script><script>
+// Tables can be regenerated by model, domain and feedback changes.
+(()=>{
+ function sectionJump(page,targets){
+  const label=document.createElement('label'),picker=document.createElement('select');
+  label.className='section-jump';
+  label.append(picker);picker.setAttribute('aria-label','Jump to section');
+  picker.add(new Option('Jump to section…',''));
+  targets.forEach(([name],i)=>picker.add(new Option(name,i)));
+  picker.onchange=()=>{
+   if(!picker.value)return;
+   const target=targets[Number(picker.value)][1];
+   if(target.matches('details'))target.open=true;
+   picker.value='';
+   target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+  };
+  page.firstElementChild.after(label);
+ }
+ const evidence=document.getElementById('page-evidence');
+ sectionJump(evidence,Array.from(evidence.children).slice(1).map(panel=>{
+  const title=panel.querySelector('h2,summary');
+  return [panel.id==='v8summary'?'System summary':title?.textContent,panel];
+ }).filter(([name])=>name));
+ const feedback=document.getElementById('page-feedback');
+ sectionJump(feedback,[['Forecast window',document.getElementById('v12-window')],
+  ...Array.from(feedback.querySelectorAll('.v12panel'),panel=>[panel.querySelector('h3').textContent,panel])]);
+ function prepare(table){
+  if(table.closest('#v8rules')||table.classList.contains('phone-data'))return;
+  const headers=Array.from(table.tHead.rows[0].cells,th=>th.textContent);
+  table.classList.add('phone-data');
+  const rows=Array.from(table.tBodies[0].rows);
+  for(const row of rows)for(const cell of row.cells){
+   cell.dataset.label=headers[cell.cellIndex];
+   if(cell.textContent.length>35)cell.classList.add('long-value');
+  }
+  if(rows.length<2||headers.length<3)return;
+  const label=document.createElement('label'),select=document.createElement('select');
+  label.className='table-measure';
+  label.append('Compare rows',select);
+  select.add(new Option('All measures','0'));
+  headers.slice(1).forEach((name,i)=>select.add(new Option(name,i+1)));
+  select.onchange=()=>{
+   const index=Number(select.value);
+   table.classList.toggle('compact',index!==0);
+   for(const row of rows)for(const cell of row.cells)cell.classList.toggle('chosen',cell.cellIndex===index);
+  };
+  table.before(label);
+ }
+ const observer=new MutationObserver(changes=>{
+  for(const change of changes)for(const node of change.addedNodes){
+   if(node.nodeType!==1)continue;
+   if(node.matches('table'))prepare(node);
+   else node.querySelectorAll('table').forEach(prepare);
+  }
+ });
+ for(const root of [document.getElementById('page-evidence'),document.getElementById('v12-performance')]){
+  root.querySelectorAll('table').forEach(prepare);
+  observer.observe(root,{childList:true,subtree:true});
+ }
 })();
 </script></body></html>

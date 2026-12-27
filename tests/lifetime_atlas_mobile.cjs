@@ -27,6 +27,21 @@ const {pathToFileURL} = require('node:url');
         assert.equal(await page.locator('#year-overview .strip span').count(),450);
         assert.equal(await page.locator('#year-overview button[data-y="2004"]').count(),10);
         await fits();
+        const checkExpanded = async name=>{
+          await page.evaluate(name=>document.querySelectorAll('#page-'+name+' details').forEach(d=>d.open=true),name);
+          await fits();
+          if(width>1100)return;
+          const issues=await page.locator('#page-'+name+' *').evaluateAll(nodes=>nodes.filter(e=>
+            e.clientWidth && e.scrollWidth>e.clientWidth+1 && !e.matches('option,textarea') &&
+            !e.closest('thead') && getComputedStyle(e).clipPath==='none'
+          ).map(e=>e.id||e.className||e.tagName).slice(0,10));
+          assert.deepEqual(issues,[],engine.name()+' '+name+' overflow at '+width+' '+issues);
+        };
+        await checkExpanded('overview');
+        if(width<=1100){
+          await page.selectOption('#map-row','6');
+          assert.equal(await page.locator('#v8map tr.chosen button').count(),45);
+        }
         await page.locator('#year-overview .year-score button').first().click();
         assert(await page.isVisible('#page-timeline'));
         await fits();
@@ -64,7 +79,19 @@ const {pathToFileURL} = require('node:url');
             await page.click('#v12-reveal');
             assert.equal(await page.getAttribute('#v12-reveal','aria-pressed'),'true');
           }
-          await fits();
+          await checkExpanded(name);
+          if(name==='evidence')await page.selectOption('#v11-domain','5');
+          if(width<=1100 && name!=='periods'){
+            const root=name==='feedback'?'#v12-performance':'#v11-audit';
+            const picker=page.locator(root+' .table-measure select').first();
+            const table=page.locator(root+' .phone-data').first();
+            await picker.selectOption('2');
+            assert.equal(await table.locator('tbody tr:first-child td:visible').count(),2);
+            await picker.selectOption('0');
+            assert(await table.locator('tbody tr:first-child td:visible').count()>2);
+            await page.selectOption('#page-'+name+' .section-jump select','1');
+            await checkExpanded(name);
+          }
         }
         const research = async name=>{
           await page.click('[data-tab="evidence"]');
