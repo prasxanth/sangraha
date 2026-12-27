@@ -40,6 +40,36 @@ const {pathToFileURL} = require('node:url');
           await page.selectOption('#v13-model',model);
           assert.equal(await page.locator('#v13-pair-detail tbody tr').count(),10);
         }
+        const bands=page.locator('#v13-chart rect');
+        assert.equal(await page.locator('#v13-band option').count(),await bands.count()+1);
+        await page.selectOption('#v13-band','0');
+        assert(await page.isVisible('#v13-restore'));
+        await page.click('#v13-restore');
+        assert.equal(await page.inputValue('#v13-range'),'life');
+        assert.equal(await page.locator('#v13-heat .strip span').count(),500);
+        if(width===320){
+          const checked=await page.evaluate(async()=>{
+            const panel=document.querySelector('#v13-pair-panel');
+            const combos=[...panel.querySelectorAll('button[data-m]')].map(b=>[b.dataset.m,b.dataset.a]);
+            for(const [md,ad] of combos){
+              const select=panel.querySelector('#v13-md');
+              if(select.value!==md){select.value=md;select.dispatchEvent(new Event('change'))}
+              const buttons=[...panel.querySelectorAll('button[data-m]')].filter(b=>b.offsetWidth);
+              if(buttons.length!==9)throw Error('Expected nine visible Antardashas for '+md);
+              buttons.find(b=>b.dataset.a===ad).click();
+              await Promise.resolve();
+              const pair=md+' / '+ad;
+              if(panel.querySelectorAll('.v13domain tbody tr').length!==10)throw Error(pair);
+              for(const el of panel.querySelectorAll('*')){
+                if(!el.clientWidth||el.closest('thead')||el.matches('option'))continue;
+                if(el.scrollWidth>el.clientWidth+1||el.getBoundingClientRect().right>innerWidth+1)
+                  throw Error(pair+' overflow in '+(el.id||el.className||el.tagName));
+              }
+            }
+            return combos.length;
+          });
+          assert.equal(checked,81);
+        }
         await page.selectOption('#v13-inspect',{label:'2027'});
         await page.locator('#v13-heat button.map-current').nth(1).click();
         assert.equal(await page.inputValue('#v13-start'),'2027-01');

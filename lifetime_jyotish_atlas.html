@@ -247,18 +247,24 @@
 .v13controls{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:12px 0}.v13controls label{flex:1 1 130px;min-width:0;display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}.v13controls label:first-child{flex:1.5 1 220px}.v13 select,.v13 input{font-size:16px;width:100%;min-height:42px;padding:8px 10px;border:1px solid #bfcfc4;border-radius:9px;background:white;color:#23362d;box-sizing:border-box}.v13 button{font-size:14px;cursor:pointer;min-height:34px;box-sizing:border-box;border:1px solid #b8cdc0;border-radius:9px;background:#f2f7f3;color:#234c3d;padding:7px 12px;font-weight:600}.v13 button:hover,.v13 button:focus-visible{outline:2px solid #548877;outline-offset:2px}.v13 button[aria-pressed=true]{outline:2px solid #1d6852;outline-offset:-2px;background:#d3e9df}
 .v13kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.v13kpi{border:1px solid var(--v13line);border-radius:12px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:5px;min-height:105px}.v13kpi strong{font-size:1.75rem;font-variant-numeric:tabular-nums;color:#194c40}.v13kpi span{font-size:14px;font-weight:650}.v13kpi small{font-size:12px;color:#5b7065;line-height:1.35}
 .v13panel{background:#fff;border:1px solid var(--v13line);border-radius:13px;padding:16px;margin:12px 0;min-width:0}.v13sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;flex-wrap:wrap}.v13sectionhead label{display:flex;gap:6px;align-items:center;color:#516459;font-size:14px}.v13sectionhead select{width:auto;max-width:100%;min-height:36px}
-.v13small{font-size:13px;color:#52635a;margin:8px 0!important}.v13scroll{overflow-x:auto;max-width:100%;padding-bottom:5px;scrollbar-color:#abc6b8 #f3f6f3}.v13 table{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px;text-align:left;line-height:1.4}.v13 table th{font-weight:650;color:#3d5045;padding:6px;vertical-align:middle}.v13 table td{padding:6px;border-bottom:1px solid #e6ece7;vertical-align:top;font-variant-numeric:tabular-nums}.v13heat{table-layout:fixed;width:max-content!important;min-width:100%}.v13heat th:first-child{width:128px;position:sticky;left:0;background:#fff;z-index:3}.v13heat td{padding:0!important;border:0!important;width:44px}.v13heat button{display:block;width:44px;min-height:33px;min-width:44px;border:0;padding:5px 2px;border-radius:5px;font-size:13px;font-weight:700}.v13heat .v13planet{padding:5px 3px;border-radius:5px;text-align:center;white-space:nowrap;font-size:12px;border:1px solid #d9e0d6;color:#26392e;overflow:hidden;max-width:54px}.v13legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#465c50;margin-top:8px}.v13gradient{width:148px;height:13px;background:linear-gradient(90deg,#ad6549,#f2e9d5,#4b9881);border-radius:5px}.v13legend small{flex-basis:100%;font-size:12px}
-.v13compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.v13window{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;margin:7px 0;min-height:56px!important;background:#f8fbf8!important}.v13window strong{display:block;font-size:15px}.v13window span{font-size:12px;color:#52665b}.v13window b{font-size:20px;color:#235e4a}.v13matrix{width:max-content!important;min-width:100%;text-align:center!important}.v13matrix th{white-space:nowrap}.v13matrix td{padding:0!important;border:0!important}.v13matrix button{min-width:42px;width:100%;min-height:36px;padding:4px 7px;border-radius:7px}.v13matrix button[data-state=matched]{background:#d8eee1}.v13matrix button[data-state=mixed]{background:#f4e5c7}.v13matrix button[data-state=caution]{background:#f2d6d0}.v13matrix button[data-state=partial],.v13matrix button[data-state=unresolved]{background:#e8e9ec}.v13basis{border-left:4px solid #598c7e;padding:10px 12px;background:#f3f8f4;border-radius:7px;margin:12px 0}.v13basis p+p{margin-top:7px}.v13pill{display:inline-block;background:#ecf1ed;padding:3px 7px;border-radius:7px;font-weight:600;font-size:12px;white-space:nowrap}.v13domain td:nth-child(2),.v13domain td:nth-child(3),.v13domain td:nth-child(4),.v13domain td:nth-child(5){white-space:nowrap}.v13details summary{cursor:pointer}.v13 summary{font-size:16px;font-weight:650;cursor:pointer}.v13 ul{padding-left:20px;line-height:1.47}.v13 a{color:#225d4b;text-decoration:underline}.v13valcards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.v13valcards div{background:#f1f5ef;border-radius:9px;padding:10px}.v13valcards b{display:block;font-size:1.4rem}.v13 svg text{font-family:system-ui,sans-serif}.v13chart-svg{display:block;min-width:560px}.v13verdict{border-radius:9px;background:#fff3de;color:#624b24;padding:10px;margin:12px 0}.v13 select:focus-visible,.v13 input:focus-visible{outline:2px solid #428573}
-@media(max-width:760px){.v13kpis{grid-template-columns:repeat(2,1fr);gap:7px}.v13kpi:last-child{grid-column:span 2}.v13head{flex-direction:column}.v13head .v13tag{white-space:normal}.v13controls label{flex:1 1 42%}.v13controls label:first-child{flex:1 1 45%}.v13panel{padding:11px}.v13compare{grid-template-columns:1fr}.v13valcards{grid-template-columns:repeat(2,1fr)}.v13heat th:first-child{width:103px;font-size:12px}.v13heat button{width:38px;min-width:38px}.v13heat td{width:38px}.v13chart-svg{min-width:510px}.v13sectionhead label{flex-wrap:wrap}.v13domain{min-width:780px}}
+.v13small{font-size:13px;color:#52635a;margin:8px 0!important}.v13scroll{min-width:0;max-width:100%;padding-bottom:5px}.v13 table{border-collapse:separate;border-spacing:3px;width:100%;font-size:14px;text-align:left;line-height:1.4}.v13 table th{font-weight:650;color:#3d5045;padding:6px;vertical-align:middle}.v13 table td{padding:6px;border-bottom:1px solid #e6ece7;vertical-align:top;font-variant-numeric:tabular-nums}.v13heat{table-layout:fixed;width:max-content!important;min-width:100%}.v13heat th:first-child{width:128px;position:sticky;left:0;background:#fff;z-index:3}.v13heat td{padding:0!important;border:0!important;width:44px}.v13heat button{display:block;width:44px;min-height:33px;min-width:44px;border:0;padding:5px 2px;border-radius:5px;font-size:13px;font-weight:700}.v13heat .v13planet{padding:5px 3px;border-radius:5px;text-align:center;white-space:nowrap;font-size:12px;border:1px solid #d9e0d6;color:#26392e;overflow:hidden;max-width:54px}.v13legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#465c50;margin-top:8px}.v13gradient{width:148px;height:13px;background:linear-gradient(90deg,#ad6549,#f2e9d5,#4b9881);border-radius:5px}.v13legend small{flex-basis:100%;font-size:12px}
+.v13compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}.v13window{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%;margin:7px 0;min-height:56px!important;background:#f8fbf8!important}.v13window strong{display:block;font-size:15px}.v13window span{font-size:12px;color:#52665b}.v13window b{font-size:20px;color:#235e4a}.v13matrix{width:max-content!important;min-width:100%;text-align:center!important}.v13matrix th{white-space:nowrap}.v13matrix td{padding:0!important;border:0!important}.v13matrix button{min-width:42px;width:100%;min-height:36px;padding:4px 7px;border-radius:7px}.v13matrix button[data-state=matched]{background:#d8eee1}.v13matrix button[data-state=mixed]{background:#f4e5c7}.v13matrix button[data-state=caution]{background:#f2d6d0}.v13matrix button[data-state=partial],.v13matrix button[data-state=unresolved]{background:#e8e9ec}.v13basis{border-left:4px solid #598c7e;padding:10px 12px;background:#f3f8f4;border-radius:7px;margin:12px 0}.v13basis p+p{margin-top:7px}.v13pill{display:inline-block;background:#ecf1ed;padding:3px 7px;border-radius:7px;font-weight:600;font-size:12px;white-space:nowrap}.v13domain td:nth-child(2),.v13domain td:nth-child(3),.v13domain td:nth-child(4),.v13domain td:nth-child(5){white-space:nowrap}.v13details summary{cursor:pointer}.v13 summary{font-size:16px;font-weight:650;cursor:pointer}.v13 ul{padding-left:20px;line-height:1.47}.v13 a{color:#225d4b;text-decoration:underline}.v13valcards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.v13valcards div{background:#f1f5ef;border-radius:9px;padding:10px}.v13valcards b{display:block;font-size:1.4rem}.v13 svg text{font-family:system-ui,sans-serif}.v13chart-svg{display:block;width:100%;height:auto}.v13verdict{border-radius:9px;background:#fff3de;color:#624b24;padding:10px;margin:12px 0}.v13 select:focus-visible,.v13 input:focus-visible{outline:2px solid #428573}
+@media(max-width:760px){.v13kpis{grid-template-columns:repeat(2,1fr);gap:7px}.v13kpi:last-child{grid-column:span 2}.v13head{flex-direction:column}.v13head .v13tag{white-space:normal}.v13controls label{flex:1 1 42%}.v13controls label:first-child{flex:1 1 45%}.v13panel{padding:11px}.v13compare{grid-template-columns:1fr}.v13valcards{grid-template-columns:repeat(2,1fr)}.v13heat th:first-child{width:103px;font-size:12px}.v13heat button{width:38px;min-width:38px}.v13heat td{width:38px}.v13sectionhead label{flex-wrap:wrap}}
 .app-nav.v9nav button[data-tab="dimensions"]{min-width:132px;white-space:nowrap;flex:0 0 auto}
-.app-nav.v9nav{max-width:100%;overflow-x:auto}
+.app-nav.v9nav{max-width:100%}
 .v13kpi .v13benchmark{font-size:12px;color:#52675b;border-top:1px solid #e8eee9;padding-top:5px;margin-top:auto}
 
 .v13panel,#v13-kpis,#page-timeline #v8-detail,#v12-window,#v10-validation,#v8summary,#page-evidence .v8panel,#page-feedback .v12panel{scroll-margin-top:110px}
-.v13 .v13chart-svg{min-width:0}.v13chart-svg text{pointer-events:none}
+.v13 .v13chart-svg{touch-action:pan-y pinch-zoom}.v13chart-svg text{pointer-events:none}
 .v13 .v13sectionhead label,.v13 input,.v13 select{min-width:0;max-width:100%}
 .v13 .v13pill{white-space:normal}
-.v13 .v13scroll{overflow:visible}
+.v13 .v13panel,.v13 .v13scroll,.v13 .map-line{min-width:0;max-width:100%}
+.v13 .v13scroll{overflow-wrap:anywhere}
+.v13 .v13controls select,.v13 .v13sectionhead select,.v13inspect select{min-height:44px}
+.v13 .band-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:14px;font-weight:650}
+.v13 .band-picker select,.v13 .band-picker button{min-height:44px;width:100%}
+.v13 .band-picker button[hidden]{display:none}
+.v13 .matrix-caption{display:none}
 .v13 .v13window{min-width:0}
 .v13 .v13compare>*{min-width:0}
 #v13-heat{--label:clamp(76px,19vw,130px);--value:44px}
@@ -274,8 +280,10 @@
  .v13 table.phone-data tbody td{white-space:normal;padding:8px}
  .v13 .v13matrix,.v13matrix tbody{display:block;width:100%!important}
  .v13matrix thead,.v13matrix tbody tr,.v13matrix tbody th{display:none}
- .v13matrix tbody tr:has([aria-pressed=true]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
- .v13matrix button{min-height:48px}
+ .v13matrix tbody tr.current-md{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .v13 .matrix-caption{display:block;margin:10px 0 6px;font-size:14px;font-weight:650}
+ .v13matrix button{min-height:48px;min-width:0;padding:4px}
+ .v13matrix td{min-width:0}
  .v13matrix button:before{content:attr(data-a);display:block;font-size:12px}
  .v13 .v13sectionhead label{flex-wrap:wrap}
 }
@@ -323,7 +331,12 @@
   <div class="v13panel" id="v13-discover">
     <div class="v13sectionhead"><h3>Trends and dasha strips</h3><label>Dimension <select id="v13-trend"></select></label></div>
     <div id="v13-chart" class="v13scroll" tabindex="0" aria-label="Trend plot"></div>
-    <p class="v13small">Select a heatmap cell or dasha period to inspect the underlying months. MD strips use separate pastel labels.</p>
+    <div class="band-picker">
+      <label for="v13-band">Inspect a Mahadasha band</label>
+      <select id="v13-band"></select>
+      <button type="button" id="v13-restore" hidden>Back to full window</button>
+    </div>
+    <p class="v13small">Tap a pastel band or choose it above. Annual bands use the middle month of each sample.</p>
   </div>
   <div class="v13panel">
     <div class="v13sectionhead"><h3>Sustained windows</h3><label>Horizon<select id="v13-window"><option value="6">6 months</option><option value="12" selected>12 months</option><option value="24">24 months</option></select></label></div>
@@ -1341,7 +1354,10 @@ const intAt=i=>X.intervals.find(a=>a.first<=i&&i<=a.last);
 const pair=(m,a)=>X.pairings.find(x=>x.md===m&&x.ad===a);
 const opts=(xs,sel)=>xs.map(x=>'<option '+(x===sel?'selected':'')+' value="'+esc(x)+'">'+esc(x)+'</option>').join('');
 function monthLabel(k){return new Intl.DateTimeFormat('en-US',{month:'short',year:'2-digit',timeZone:'UTC'}).format(new Date(t[k]));}
-function setWindow(a,b,custom=true){lo=Math.max(0,Math.min(a,b));hi=Math.min(last,Math.max(a,b));E('start').value=ym(lo);E('end').value=ym(hi);if(custom)E('range').value='custom';renderTimeline()}
+let bandOrigin=null;
+function setWindow(a,b,custom=true){
+ bandOrigin=null;E('restore').hidden=true;
+ lo=Math.max(0,Math.min(a,b));hi=Math.min(last,Math.max(a,b));E('start').value=ym(lo);E('end').value=ym(hi);if(custom)E('range').value='custom';renderTimeline()}
 const periodRef=(m,a)=>X.intervals.find(x=>x.md===m&&x.ad===a&&x.from>Date.UTC(2026,11,20));
 function pickWindow(){let w=E('range').value;let a=0,b=idx('2081-12');
  if(w==='lived'){b=idx('2026-12')}else if(w==='adult'){a=idx('2011-01');b=idx('2026-12')}else if(w==='future'){a=idx('2027-01')}
@@ -1414,12 +1430,27 @@ function drawPlot(){const Z=X.metrics[model()],j=+E('trend').value,{a,b}=bins();
  const ticks=Math.min(b.length,Math.max(2,Math.floor(plotW/70)));
  for(let n=0;n<ticks;n++){const k=Math.round(n*(b.length-1)/Math.max(1,ticks-1));svg+='<text x="'+x(k)+'" y="218" font-size="11" text-anchor="'+(ticks===1?'middle':n===0?'start':n===ticks-1?'end':'middle')+'" fill="#637367">'+esc(a?b[k].key:monthLabel(b[k].I[0]))+'</text>';}
  E('chart').innerHTML=svg+'</svg>';
+ const picker=E('band');
+ const runLabel=r=>r.m+' · '+b[r.a].key+(r.a===r.b?'':' – '+b[r.b].key);
+ picker.replaceChildren(new Option('Choose a band…',''),...runs.map((r,i)=>new Option(runLabel(r),i)));
+ function inspectBand(run){
+  const origin=bandOrigin||{lo,hi,range:E('range').value,gran:E('gran').value,inspectIndex};
+  setWindow(b[run.a].I[0],b[run.b].I.at(-1));
+  bandOrigin=origin;E('restore').hidden=false;focusTimeline();
+ }
+ picker.onchange=()=>{if(picker.value!=='')inspectBand(runs[+picker.value])};
+ E('restore').onclick=()=>{
+  if(!bandOrigin)return;
+  const original=bandOrigin;
+  E('range').value=original.range;E('gran').value=original.gran;inspectIndex=original.inspectIndex;
+  setWindow(original.lo,original.hi,false);focusTimeline();
+ };
  for(const [i,rect] of Array.from(E('chart').querySelectorAll('rect')).entries()){
   const run=runs[i];
   if(!run)continue;
   rect.setAttribute('role','button');rect.setAttribute('tabindex','0');rect.style.cursor='pointer';
   rect.setAttribute('aria-label','Inspect '+run.m+' '+b[run.a].key+' to '+b[run.b].key);
-  rect.onclick=()=>{setWindow(b[run.a].I[0],b[run.b].I.at(-1));focusTimeline()};
+  rect.onclick=()=>inspectBand(run);
   rect.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();rect.onclick()}};
  }
 }
@@ -1427,8 +1458,8 @@ function renderCards(){let j=+E('card-dim').value,n=+E('window').value,mode=E('c
  E('cards').innerHTML=scopes.map(scope=>'<div><strong>'+ (scope==='future'?'2027–2081':'2011–2026')+'</strong>'+m[scope+n][j].map(c=>'<button class="v13window" type="button" data-a="'+c.start+'" data-b="'+c.end+'"><div><strong>'+esc(ym(c.start)+' – '+ym(c.end))+'</strong><span>'+esc(mAt(c.start)+' / '+mAt(c.end))+'</span></div><b>'+fmt(c.score)+'</b></button>').join('')+'</div>').join('');
  E('cards').querySelectorAll('button').forEach(bt=>bt.onclick=()=>{if(j<5)E('trend').value=String(j);setWindow(+bt.dataset.a,+bt.dataset.b);focusTimeline()})}
 function renderGrid(){let h='<table class="v13matrix"><thead><tr><th>MD / AD</th>'+planets.map(x=>'<th style="background:'+colors[x]+';border-radius:6px">'+x.slice(0,3)+'</th>').join('')+'</tr></thead><tbody>';
- for(let m of planets){h+='<tr><th style="background:'+colors[m]+';border-radius:6px">'+m+'</th>';for(let a of planets){let p=pair(m,a),flag={matched:'+',mixed:'±',caution:'−',partial:'?',unresolved:'?'}[p.status]||'?';h+='<td><button type="button" data-m="'+m+'" data-a="'+a+'" data-state="'+esc(p.status)+'" aria-pressed="'+(E('md').value===m&&E('ad').value===a)+'" aria-label="'+esc(m+' '+a+', '+p.status)+'">'+flag+'</button></td>'}h+='</tr>'}
- E('pair-grid').innerHTML=h+'</tbody></table><p class="v13small">+ matched · ± mixed · − caution · ? partial / unresolved. A matched condition is not a guarantee.</p>';E('pair-grid').querySelectorAll('button').forEach(bt=>bt.onclick=()=>selectPair(bt.dataset.m,bt.dataset.a));}
+ for(let m of planets){h+='<tr class="'+(m===E('md').value?'current-md':'')+'"><th style="background:'+colors[m]+';border-radius:6px">'+m+'</th>';for(let a of planets){let p=pair(m,a),flag={matched:'+',mixed:'±',caution:'−',partial:'?',unresolved:'?'}[p.status]||'?';h+='<td><button type="button" data-m="'+m+'" data-a="'+a+'" data-state="'+esc(p.status)+'" aria-pressed="'+(E('md').value===m&&E('ad').value===a)+'" aria-label="'+esc(m+' '+a+', '+p.status)+'">'+flag+'</button></td>'}h+='</tr>'}
+ E('pair-grid').innerHTML='<p class="matrix-caption">'+esc(E('md').value)+' Mahadasha · choose an Antardasha</p>'+h+'</tbody></table><p class="v13small">+ matched · ± mixed · − caution · ? partial / unresolved. A matched condition is not a guarantee.</p>';E('pair-grid').querySelectorAll('button').forEach(bt=>bt.onclick=()=>selectPair(bt.dataset.m,bt.dataset.a));}
 function selectPair(m,a,first){E('md').value=m;E('ad').value=a;let os=X.intervals.filter(q=>q.md===m&&q.ad===a);let q=os.find(z=>z.first===first)||os.find(z=>z.from>=Date.UTC(2026,11,20))||os.at(-1);E('occ').innerHTML=os.map(z=>'<option value="'+z.first+'" '+(q===z?'selected':'')+'>'+new Date(z.from).toISOString().slice(0,10)+' – '+new Date(z.to).toISOString().slice(0,10)+'</option>').join('');chosen=q;renderGrid();renderPair()}
 function renderPair(){const m=E('md').value,a=E('ad').value,p=pair(m,a), q=X.intervals.find(z=>z.first===+E('occ').value)||chosen,k=model();if(!q)return;chosen=q;
  let h='<div class="v13basis"><h3>'+m+'–'+a+' · '+esc(p.status)+'</h3><p>AD lord is <b>H'+p.relative+'</b> from MD lord. <a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">BPHS '+esc(p.verse)+'</a>.</p><p>'+esc(p.basis)+'</p><p class="v13small">D1: '+esc(p.natal[0])+' '+esc(p.natal[1])+'</p></div>';
