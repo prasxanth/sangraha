@@ -21,12 +21,6 @@ const {pathToFileURL} = require('node:url');
           if(overflow.length) errors.push([width,label,overflow]);
         };
         const fits = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),engine.name()+' '+width+' '+await page.url());
-        assert(await page.isVisible('#page-overview'));
-        await page.selectOption('#v8-range','1982:2027');
-        await page.selectOption('#year-inspect','2004');
-        assert.equal(await page.locator('#year-overview .strip span').count(),450);
-        assert.equal(await page.locator('#year-overview button[data-y="2004"]').count(),10);
-        await fits();
         const checkExpanded = async name=>{
           await page.evaluate(name=>document.querySelectorAll('#page-'+name+' details').forEach(d=>d.open=true),name);
           await fits();
@@ -37,6 +31,33 @@ const {pathToFileURL} = require('node:url');
           ).map(e=>e.id||e.className||e.tagName).slice(0,10));
           assert.deepEqual(issues,[],engine.name()+' '+name+' overflow at '+width+' '+issues);
         };
+        assert(await page.isVisible('#page-dimensions'));
+        assert.equal(await page.locator('#v13-pair-grid button').count(),81);
+        assert.equal(await page.locator('#v13-kpis .v13kpi').count(),5);
+        assert.equal(await page.locator('#v13-heat .strip span').count(),500);
+        await checkExpanded('dimensions');
+        for(const model of ['rubric','dignity','v12','reference']){
+          await page.selectOption('#v13-model',model);
+          assert.equal(await page.locator('#v13-pair-detail tbody tr').count(),10);
+        }
+        await page.selectOption('#v13-inspect',{label:'2027'});
+        await page.locator('#v13-heat button.map-current').nth(1).click();
+        assert.equal(await page.inputValue('#v13-start'),'2027-01');
+        assert.equal(await page.inputValue('#v13-end'),'2027-12');
+        assert.equal(await page.inputValue('#v13-trend'),'1');
+        assert.equal(await page.locator('#v13-heat .strip span').count(),60);
+        await page.selectOption('#v13-md','Venus');
+        await page.locator('#v13-pair-grid [data-m="Venus"][data-a="Sun"]').click();
+        assert.equal(await page.inputValue('#v13-ad'),'Sun');
+        await page.click('#v13-link');
+        await checkExpanded('dimensions');
+        await page.click('[data-tab="overview"]');
+        assert(await page.isVisible('#page-overview'));
+        await page.selectOption('#v8-range','1982:2027');
+        await page.selectOption('#year-inspect','2004');
+        assert.equal(await page.locator('#year-overview .strip span').count(),450);
+        assert.equal(await page.locator('#year-overview button[data-y="2004"]').count(),10);
+        await fits();
         await checkExpanded('overview');
         if(width<=1100){
           await page.selectOption('#map-row','6');
