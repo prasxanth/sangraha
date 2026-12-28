@@ -16,7 +16,7 @@ for(const engine of [chromium,webkit]){
  await homeTotal(0);
  if(process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/sadhana-'+engine.name()+'.png'});
  await p.evaluate(()=>{
-  const old=Array(27).fill(0);old[5]=3;old[24]=7;old[25]=1;old[26]=2;
+  const old=Array(27).fill(0);old[3]=12;old[9]=17;old[5]=3;old[24]=7;old[25]=1;old[26]=2;
   localStorage.setItem('sadhana.v1.'+day,JSON.stringify(old));
   localStorage.setItem('sadhana.targets.v2','{"5":27}');
  });
@@ -40,7 +40,47 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(0);
  assert.deepEqual(await p.evaluate(()=>[counts[24],counts[35],target(5)]),[7,1,27]);
  const names=await p.evaluate(()=>families.flatMap(inFamily));
- assert.deepEqual(names.slice().sort((a,b)=>a-b),Array.from({length:37},(_,i)=>i));
+ assert.equal(new Set(names).size,34);
+ assert.equal(names.length,34);
+ const expected=[
+  ['Sun','அம் ஹீம்','Am Heem'],
+  ['Moon','ஹீம் உறீம்','Heem Ureem'],
+  ['Mars','ஸ்ரீம் றீங் நசி மசி','Sreem Reeng Nasi Masi'],
+  ['Mercury','வங் யங் நசி மசி','Vang Yang Nasi Masi'],
+  ['Jupiter','ஸ்ரீம் றீம் நசி மசி','Sreem Reem Nasi Masi'],
+  ['Venus','இறீம் றீம் நசி மசி','Ireem Reem Nasi Masi'],
+  ['Saturn','ஸ்ரீம் றூம் றூம்','Sreem Room Room'],
+  ['Rahu','அரீம் ஸ்ரீம் நசி மசி','Areem Sreem Nasi Masi'],
+  ['Ketu','அங் சிங் நசி மசி','Ang Sing Nasi Masi'],
+  ['Gulika','ஓம் ஐயும் ஐயும்','Om Aiyum Aiyum']
+ ];
+ assert.deepEqual(await p.evaluate(()=>[counts[3],counts[9],counts[G.Sun[0]],counts[G.Mercury[0]]]),[12,17,0,0]);
+ await p.locator('.familyCard').first().click();
+ assert.equal(await p.locator('#pick optgroup').first().locator('option').count(),9);
+ for(const [planet,ta,en] of expected){
+  await p.locator('.list .item').filter({hasText:planet}).first().click();
+  assert.equal(await p.innerText('.readingBody .tamilVerse'),ta);
+  assert.equal(await p.innerText('.readingBody .roman'),en);
+  assert.doesNotMatch(await p.innerText('.readingBody'),/earlier|for review|tentative|handwrit/i);
+ }
+ await p.evaluate(()=>{
+  mode='manual';tab=1;
+  for(const m of ORDER)for(const a of ORDER){
+   manual=[m,a,'Mercury','Ketu'];timing();
+   document.querySelectorAll('.tile button').forEach((button,i)=>{
+    if(bySlot.get(+button.dataset.p)?.planet!==manual[i])throw Error('Planet mismatch '+manual);
+   });
+   if(document.querySelector('#view').textContent.includes('undefined'))throw Error('Missing text '+manual);
+  }
+  mode='date';
+ });
+ await page(3);
+ for(const [index,planet] of [[6,3],[7,8]]){
+  await p.click('#open'+index);
+  assert.equal(await p.innerText('#reading .tamilVerse'),expected[planet][1]);
+  assert.equal(await p.innerText('#reading .roman'),expected[planet][2]);
+  assert.equal(await p.innerText('#roundCount'),'0 / 11');
+ }
  for(const width of [320,390,768,1100]){
   await p.setViewportSize({width,height:844});await page(4);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Home '+width);

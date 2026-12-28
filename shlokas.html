@@ -600,23 +600,18 @@ ${repeat(44,i=>`<circle cx="${644+i*19%68}" cy="${90+i*23%50}" r="${6+i%9}"/>`)}
 </script>
 <script>
 const practices=[
-['Brihaspati','Wisdom & prosperity',11,'Rigveda 2.23.15','बृहस्पते अति यदर्यो अर्हाद्द्युमद्विभाति क्रतुमज्जनेषु ।<br>यद्दीदयच्छवस ऋतप्रजात तदस्मासु द्रविणं धेहि चित्रम् ॥','Bṛhaspate ati yad aryo arhād dyumad vibhāti kratumaj janeṣu,<br>yad dīdayac chavasa ṛtaprajāta tad asmāsu draviṇaṃ dhehi citram.','The verse asks Bṛhaspati for radiant abundance. For Scorpio rising, Jupiter rules both the second house of speech and resources and the fifth of learning and judgment. That pairing makes this a natural anchor for your daily practice.','At the start of the day, bring to mind one decision where good judgment matters more than a quick answer.','Daily · long term','#f9e7c4','#9c5c14'],
+null,
 ['Saraswati','Learning & clarity',27,'Traditional nāma mantra','ॐ सरस्वत्यै नमः','Om Sarasvatyai Namaḥ','A salutation to Saraswati, goddess of learning and speech. A lifelong practice for study and expression. BPHS 72.25 names Vāgīśvarī in a specific calculation. Its condition has not been established for your chart.','Before reading, writing or studying, frame the question you want to understand. Return to it after reciting.','Daily · before study','#e2ece7','#356c5a'],
 ['Durga','Peace & protection',27,'Traditional nāma mantra','ॐ दुर्गायै नमः','Om Durgāyai Namaḥ','A salutation to Durga. BPHS names Durgā japa for several conditional MD–AD remedies, including 58.19. The exact context matters; it does not specify the syllables or daily count of this invocation. You can include it in your Angala Parameswari practice.','When unease arises, name the feeling and separate it from what you know. A feeling alone does not predict a setback.','Period-specific · as relevant','#fae1d9','#a23c2d'],
-['Surya','Work & leadership',11,'Rigveda 1.35.2','आ कृष्णेन रजसा वर्तमानो निवेशयन्नमृतं मर्त्यं च ।<br>हिरण्ययेन सविता रथेना देवो याति भुवनानि पश्यन् ॥','Ā kṛṣṇena rajasā vartamāno niveśayann amṛtaṃ martyaṃ ca,<br>hiraṇyayena savitā rathenā devo yāti bhuvanāni paśyan.','The verse pictures Savitṛ surveying the worlds from a golden chariot. The Sun rules Leo, your tenth house of work and public responsibility. Use this image to reflect on how your decisions affect others.','In the morning or before leading a meeting, choose one responsibility you will own and one question you will ask.','Daily · morning','#fce8d1','#ac541c'],
+null,
 ['Ganesha','New beginnings',11,'Traditional nāma mantra','ॐ गणपतये नमः','Om Gaṇapataye Namaḥ','A salutation to Gaṇapati. This customary opening supports study and new tasks. It is a personal choice for starting demanding work.','Before a significant intellectual task, set aside distractions and identify the first concrete step.','As needed · before work','#eae4f1','#77568c']
 ];
-// Additional devotional texts. Existing five indexes are unchanged to retain legacy counts.
+// Additional devotional texts. Keep slot numbers stable for saved counts.
 const add=(name,theme,n,source,dev,roman,why,when,schedule='Period-specific')=>practices.push([name,theme,n,source,dev,roman,why,when,schedule,'#eae4f1','#77568c']);
 add('Gayatri','Discernment & illumination',11,'Rigveda 3.62.10','ॐ भूर्भुवः स्वः ।<br>तत्सवितुर्वरेण्यं भर्गो देवस्य धीमहि ।<br>धियो यो नः प्रचोदयात् ॥','Oṃ bhūr bhuvaḥ svaḥ.<br>Tat savitur vareṇyaṃ bhargo devasya dhīmahi,<br>dhiyo yo naḥ pracodayāt.','A prayer to Savitṛ for rightly directed understanding. BPHS 83.48 mentions 100,000 recitations in a specific ritual, not a universal daily prescription. Om and the vyāhṛtis are customary prefatory words.','Before study or contemplation, ask for clarity.','Lifelong · daily');
 add('Mahamrityunjaya','Equanimity & release',11,'Rigveda 7.59.12','ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् ।<br>उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥','Oṃ tryambakaṃ yajāmahe sugandhiṃ puṣṭivardhanam,<br>urvārukam iva bandhanān mṛtyor mukṣīya māmṛtāt.','A prayer to Tryambaka for nourishment and release from bondage, like ripe fruit from its stem. BPHS names Mṛtyuñjaya in several conditional remedies, including 58.46 and 58.72.','During uncertainty, cultivate steadiness rather than recite out of fear.','Lifelong or period-specific');
-add('Chandra','Mind & steadiness',11,'Traditional nāma mantra','ॐ सोमाय नमः','Oṃ Somāya Namaḥ','BPHS 84 identifies the Moon’s Vedic formula by “Imaṃ devā” (VS 10.18), a consecration verse with ritual name placeholders. This simple Soma invocation is a customary alternative, not that verse. Your 9th lord Moon conjoins Jupiter.','Quiet reflection or evening practice.');
-add('Mangala','Courage & disciplined action',11,'Rigveda 8.44.16 · BPHS 84.17','अग्निर्मूर्धा दिवः ककुत्पतिः पृथिव्या अयम् ।<br>अपां रेतांसि जिन्वति ॥','Agnir mūrdhā divaḥ kakut patiḥ pṛthivyā ayam,<br>apāṃ retāṃsi jinvati.','A Vedic prayer to Agni, assigned to Mars in BPHS. Your Mars rules the ascendant and sixth house.','Before practical action; pause before replying to conflict.');
-add('Budha','Communication & inquiry',11,'Vājasaneyi Saṃhitā 15.54 · BPHS 84.17','उद्बुध्यस्वाग्ने प्रति जागृहि त्वमिष्टापूर्ते सं सृजेथामयं च ।<br>अस्मिन्त्सधस्थे अध्युत्तरस्मिन् विश्वे देवा यजमानश्च सीदत ॥','Udbudhyasvāgne prati jāgṛhi tvam iṣṭāpūrte saṃ sṛjethām ayaṃ ca,<br>asmin sadhasthe adhy uttarasmin viśve devā yajamānaś ca sīdata.','Calls on Agni to awaken and bring offerings and beneficial actions together. BPHS identifies it by “Udbudhyasva”; recensions differ. Mercury rules your 8th and 11th houses.','Before analytical or communication tasks.');
-add('Shukra','Harmony & values',11,'Vājasaneyi Saṃhitā 19.75 · BPHS 84.18','अन्नात् परिस्रुतो रसं ब्रह्मणा व्यपिबत् क्षत्रं पयः सोमं प्रजापतिः ।<br>ऋतेन सत्यमिन्द्रियं विपानं शुक्रमन्धस इन्द्रस्येन्द्रियमिदं पयोऽमृतं मधु ॥','Annāt parisruto rasaṃ brahmaṇā vyapibat kṣatraṃ payaḥ somaṃ prajāpatiḥ,<br>ṛtena satyam indriyaṃ vipānaṃ śukram andhasa indrasyendriyam idaṃ payo amṛtaṃ madhu.','A ritual verse about vital essence, nourishment and truth. BPHS assigns it to Venus, your 7th and 12th lord. The customary shorter Oṃ Śukrāya Namaḥ may be used separately.','Reflect on values, relationships and obligations.');
-add('Shani','Patience & steadiness',11,'Rigveda 10.9.4 · BPHS 84.18','शं नो देवीरभिष्टय आपो भवन्तु पीतये ।<br>शं योरभि स्रवन्तु नः ॥','Śaṃ no devīr abhiṣṭaya āpo bhavantu pītaye,<br>śaṃ yor abhi sravantu naḥ.','A prayer to the divine Waters for well-being. Assigned to Saturn by BPHS. Saturn rules your 3rd and 4th; structure, patience and service are constructive expressions.','For tasks requiring sustained effort.');
-add('Rahu','Discernment amid complexity',11,'Rigveda 4.31.1 · BPHS 84.18','कया नश्चित्र आ भुवदूती सदावृधः सखा ।<br>कया शचिष्ठया वृता ॥','Kayā naś citra ā bhuvad ūtī sadāvṛdhaḥ sakhā,<br>kayā śaciṣṭhayā vṛtā.','A Vedic verse asking about support from an ever-growing ally, addressed to Indra. BPHS assigns it to Rahu in your 8th house.','Check assumptions before acting on ambition or uncertainty.');
-add('Ketu','Detachment & insight',11,'Rigveda 1.6.3 · BPHS 84.18','केतुं कृण्वन्नकेतवे पेशो मर्या अपेशसे ।<br>समुषद्भिरजायथाः ॥','Ketuṃ kṛṇvann aketave peśo maryā apeśase,<br>samuṣadbhir ajāyathāḥ.','Invokes the arising of sign and form where they were not discerned. BPHS assigns it to Ketu. Your Ketu occupies Jupiter’s sign Sagittarius.','Contemplate what is essential rather than fear loss.');
+// Reserve slots 7–13 for saved counts from the former planetary cards.
+practices.push(...Array(7).fill(null));
 add('Shiva Sahasranama','Devotion & composure',1,'BPHS 58.66 and other pairs','शिवसहस्रनाम','Śiva Sahasranāma','BPHS specifies the thousand names of Śiva in several conditional remedies. This is a tracker, not the full stotra.','Read the version learned in your tradition. Count one completed reading.','Conditional reading');
 add('Vishnu Sahasranama','Devotion & steadiness',1,'BPHS 58.5 and other pairs','विष्णुसहस्रनाम','Viṣṇu Sahasranāma','BPHS names the thousand names of Viṣṇu in several remedies. This is a reading tracker, not the full stotra.','Count completed readings of your trusted recension.','Conditional reading');
 add('Lakshmi','Gratitude & prosperity',11,'Traditional nāma mantra','ॐ महालक्ष्म्यै नमः','Oṃ Mahālakṣmyai Namaḥ','BPHS names Lakṣmī japa alongside Durgā in certain conditions (e.g. 58.54). This wording and count are customary practice choices.','Reflect on resources, gratitude and generosity.');
@@ -624,16 +619,50 @@ add('Aditya Hridaya','Purpose & responsibility',1,'BPHS 56.57','आदित्�
 add('Rudra japa','Reverence & surrender',1,'BPHS 56.7; 52.73','रुद्रजप','Rudra japa','BPHS names Rudra japa separately from Mṛtyuñjaya in some remedies. A teacher can guide the specific liturgical form.','Track a completed session of the form you have learned.','Conditional session');
 add('Chandi','Devotion & inner strength',1,'BPHS 60.58','चण्डीपाठ','Caṇḍī pāṭha','BPHS 60.58 mentions Caṇḍī reading as an alternative in a conditional Venus–Saturn remedy. This is a tracker, not the full text.','Track a completed reading of your trusted recension.','Conditional reading');
 const ORDER=['Sun','Moon','Mars','Rahu','Jupiter','Saturn','Mercury','Ketu','Venus'], YEARS=[6,10,7,18,16,19,17,7,20];
+// Slot numbers are persistent. The retired planetary slots stay untouched on disk.
+const siddhar=[
+ [37,'Sun','Surya','அம் ஹீம்','Am Heem','Before taking responsibility, consider how your decision will affect those who depend on it.'],
+ [38,'Moon','Chandra','ஹீம் உறீம்','Heem Ureem','Let a moment of stillness separate what you feel from what you know.'],
+ [39,'Mars','Mangala','ஸ்ரீம் றீங் நசி மசி','Sreem Reeng Nasi Masi','Choose one constructive action before responding to a disagreement.'],
+ [26,'Mercury','Budha','வங் யங் நசி மசி','Vang Yang Nasi Masi','Before making a promise, put it into precise words. What can you actually offer?'],
+ [40,'Jupiter','Brihaspati','ஸ்ரீம் றீம் நசி மசி','Sreem Reem Nasi Masi','On Thursday, recall a teaching you can put into practice. Offer jasmine and a ghee lamp to Guru Bhagavan if you wish.'],
+ [36,'Venus','Shukra','இறீம் றீம் நசி மசி','Ireem Reem Nasi Masi','Before a shared commitment, agree on what each person can give.'],
+ [41,'Saturn','Shani','ஸ்ரீம் றூம் றூம்','Sreem Room Room','Choose a steady pace that leaves time for the people at home.'],
+ [24,'Rahu','Rahu','அரீம் ஸ்ரீம் நசி மசி','Areem Sreem Nasi Masi','When a possibility feels compelling, identify one assumption you can test.'],
+ [25,'Ketu','Ketu','அங் சிங் நசி மசி','Ang Sing Nasi Masi','After considering what you can promise, ask what you can release. Let the rest wait.'],
+ [42,'Gulika','Gulika','ஓம் ஐயும் ஐயும்','Om Aiyum Aiyum','Take a quiet pause before beginning the next task.']
+].map(([slot,planet,key,tamil,roman,reflection])=>({slot,planet,key,tamil,roman,reflection,name:key===planet?planet:key+' ('+planet+')'}));
+const bySlot=new Map(siddhar.map(x=>[x.slot,x]));
+const navagrahas=siddhar.filter(x=>x.planet!=='Gulika');
+const siddharMeaning='Udal Kattu contemplation centers on release from binding influences and protection. Take a moment to notice what is holding your attention.';
+function siddharNotes(x){
+ const nasi=x.tamil.endsWith('நசி மசி');
+ return {
+  ...x, goal:11, source:'Siddhar · உடல் கட்டு',
+  meaning:nasi?'A devotional intention for Nasi Masi is “May what binds and obstructs me dissolve.” This is a reflection on the sounds.':siddharMeaning,
+  words:nasi?[[x.roman.replace(' Nasi Masi',''),'The opening sounds distinguish this invocation of '+x.planet+'.'],['நசி · Nasi','Contemplate the loosening of a bond.'],['மசி · Masi','Contemplate an obstacle losing its hold.']]:[[x.roman,'Let the sounds form one continuous invocation.']],
+  get chart(){return x.planet==='Gulika'?'Gulika is listed separately from the nine planets. No natal placement is assumed here.':chartReadings[x.key][0]},
+  basis:x.slot===26?'Eleven repetitions daily. Mercury leads your planetary practice during Mercury Mahadasha.':'Eleven repetitions daily. Ketu complements Budha in your daily practice.'
+ };
+}
+function siddharPanel(x,lords,context){
+ const j=siddharNotes(x),levels=lords.flatMap((n,k)=>n===x.planet?[LAB[k]]:[]);
+ return `<section class="natal"><div class="kicker">${context} · ${lords.join(' → ')}</div>
+ <h3>${x.planet==='Gulika'?'Gulika':'Your chart'}</h3><p>${j.chart}</p>
+ ${levels.length?`<p><b>${x.planet}</b> · ${levels.join(' · ')}</p>`:''}
+ <p><b>Reflection</b> · ${j.reflection}</p></section>`;
+}
+const byPlanet=Object.fromEntries(navagrahas.map(x=>[x.planet,x]));
 const G={
- Sun:[3,4,'Aquarius','10th · career and authority','Responsibility, visibility and leadership','Career lord; Jupiter aspects Aquarius.'],
- Moon:[7,12,'Libra','9th · dharma and fortune','Steadiness, devotion and discernment','Closely conjunct Jupiter, linking fortune and inward reflection.'],
- Mars:[8,11,'Virgo','1st and 6th · agency and effort','Courage and disciplined action','Shares the gains house with Saturn.'],
- Rahu:[12,8,'Gemini','Node · research and complexity','Discernment amid uncertainty','In Mercury’s sign. Check evidence and avoid overextension.'],
- Jupiter:[0,12,'Libra','2nd and 5th · wealth, wisdom and mantra','Wisdom, prosperity and higher knowledge','Functional benefic with Moon (BPHS 34.35); argala on 9th and 11th, aspect on Sun and Mercury.'],
- Saturn:[11,11,'Virgo','3rd and 4th · effort and foundation','Patience, service and perseverance','Exchanges signs with Mercury; functional malefic but occupies gains house.'],
- Mercury:[9,4,'Aquarius','8th and 11th · inquiry and gains','Learning, judgment and communication','Receives Jupiter’s aspect; exchanges signs with Saturn.'],
- Ketu:[13,2,'Sagittarius','Node · detachment and insight','Essential knowledge and nonattachment','In Jupiter’s sign, opposite Rahu.'],
- Venus:[10,3,'Capricorn','7th and 12th · relationships and expenditure','Harmony, values and boundaries','Twelfth from Mercury; disposits Jupiter and Moon.']
+ Sun:[byPlanet.Sun.slot,4,'Aquarius','10th · career and authority','Responsibility, visibility and leadership','Career lord; Jupiter aspects Aquarius.'],
+ Moon:[byPlanet.Moon.slot,12,'Libra','9th · dharma and fortune','Steadiness, devotion and discernment','Closely conjunct Jupiter, linking fortune and inward reflection.'],
+ Mars:[byPlanet.Mars.slot,11,'Virgo','1st and 6th · agency and effort','Courage and disciplined action','Shares the gains house with Saturn.'],
+ Rahu:[byPlanet.Rahu.slot,8,'Gemini','Node · research and complexity','Discernment amid uncertainty','In Mercury’s sign. Check evidence and avoid overextension.'],
+ Jupiter:[byPlanet.Jupiter.slot,12,'Libra','2nd and 5th · wealth, wisdom and mantra','Wisdom, prosperity and higher knowledge','Functional benefic with Moon (BPHS 34.35); argala on 9th and 11th, aspect on Sun and Mercury.'],
+ Saturn:[byPlanet.Saturn.slot,11,'Virgo','3rd and 4th · effort and foundation','Patience, service and perseverance','Exchanges signs with Mercury; functional malefic but occupies gains house.'],
+ Mercury:[byPlanet.Mercury.slot,4,'Aquarius','8th and 11th · inquiry and gains','Learning, judgment and communication','Receives Jupiter’s aspect; exchanges signs with Saturn.'],
+ Ketu:[byPlanet.Ketu.slot,2,'Sagittarius','Node · detachment and insight','Essential knowledge and nonattachment','In Jupiter’s sign, opposite Rahu.'],
+ Venus:[byPlanet.Venus.slot,3,'Capricorn','7th and 12th · relationships and expenditure','Harmony, values and boundaries','Twelfth from Mercury; disposits Jupiter and Moon.']
 };
 const chapter=p=>52+ORDER.indexOf(p), src='https://nithinpalal.com/granthalaya/horashastra/', link=(c,label)=>`<a href="${src+c}" target="_blank" rel="noopener">${label||'BPHS '+c} ↗</a>`;
 const offset=(a,b)=>(ORDER.indexOf(b)-ORDER.indexOf(a)+9)%9;
@@ -709,7 +738,7 @@ const locate=(l,t)=>l.find(x=>t>=x.s&&t<x.e)||l[l.length-1];
 function path(t){const m=locate(mdList(t),t),a=locate(split(m.s,m.e,m.p),t),p=locate(split(a.s,a.e,a.p),t),s=locate(split(p.s,p.e,p.p),t);return [m,a,p,s]}
 function noon(d){let n=Date.parse(d+'T12:00:00Z');if(!Number.isFinite(n))return Date.now();let off=fmt(n,{timeZoneName:'shortOffset'}).match(/GMT([+-]\d+)/);return n-(off?+off[1]:-8)*3600000}
 const AB=['MD','AD','PD','SD'],LAB=['Mahadasha','Antardasha','Pratyantardasha','Sookshma'];
-// The first 20 counter slots belong to the original library. Never reorder them.
+// Counter positions are stable across all three families.
 const dailyJapa = [
  {slot:20,goal:3,name:'Yoga Narasimhar',source:'Nāma mantra · Personal invocation',
  dev:'ॐ श्री योगनृसिंहाय नमः',roman:'Om Śrī Yoga Nṛsiṃhāya Namaḥ',
@@ -752,36 +781,21 @@ const dailyJapa = [
  words:[['Bhadrakālyai vidmahe','May we know Bhadrakali. Bhadra carries the sense of auspiciousness or welfare. The opening names the form of the Mother you seek to know.'],['Mahākālyai dhīmahi','We meditate upon Mahakali, the great Kali. Having named the Mother, the devotee rests attention on her.'],['Tanno Kālī pracodayāt','May Kali inspire us. “Illuminate our intellect” expresses the devotional sense of that request. The word for intellect is explicit in the Vedic Gayatri and understood here by analogy.']],
  reflection:'Your devotion to Kodungallur Bhagavathy gives the prayer its personal address. The first phrase asks to know her, the second dwells on her, and the last asks to be guided. When you turn to the Mother for protection, consider also asking for the clarity to recognize what actually needs protecting.',
  chart:'The Moon rules your 9th house of devotion and joins your 5th lord Jupiter in Libra. Venus rules Libra and aspects Cancer, your 9th house. This is a personal way to connect your devotion to the Mother with the cultivation of discernment.',
- basis:'This is the Bhadrakali form you supplied. Its status as an official Kodungallur temple prescription is unconfirmed. BPHS 58.19 mentions Durga japa without specifying this Gayatri. Keep both Gayatris in your round.',ref:58},
- // Slot 24 remains reserved for the earlier Rahu formula.
- {slot:26,goal:11,name:'Budha (Mercury)',source:'புதன் · Tamil astrologer’s notes',
- tamil:'வங் யங் நசி மசி',roman:'Vang Yang Nasi Masi',
- meaning:'The handwritten note associates this sound sequence with Budha and describes the recitation as auspicious. Its individual syllables have no verified literal translation here.',
- words:[['Vang · Yang','The opening pair identifies the Budha sequence in the supplied transcription.'],['Nasi · Masi','Ketu shares this closing pair. Listen for the change in the opening sounds when moving between the two rounds.']],
- reflection:'Before making a promise, pause and put the commitment into precise words. What do you know, what still needs checking, and what can you actually offer? This reflection draws on the caution about promises in your notes.',
- chart:'Mercury rules Gemini and Virgo, your 8th and 11th houses, and sits with the Sun in Aquarius in the 4th. Mercury and Saturn occupy each other’s signs. One way to use this connection during Mercury Mahadasha is to check an assumption privately before making a commitment to a group.',
- basis:'You set 11 repetitions. The Tamil wording comes from the handwritten-note transcription. BPHS 84.17 gives Udbudhyasva as Mercury’s separate Vedic opening. Its formal total does not apply to this round.',ref:84},
- {slot:25,goal:11,name:'Ketu',source:'கேது · Tamil astrologer’s notes',
- tamil:'அங் சிங் நசி மசி',dev:'अङ् सिङ् नसि मसि',roman:'Ang Sing Nasi Masi',
- meaning:'The note pairs this recitation with Budha and describes both as auspicious. The sounds are preserved without assigning them an unverified literal meaning.',
- words:[['Ang · Sing','This opening distinguishes Ketu from Budha’s Vang Yang.'],['Nasi · Masi','The same closing sounds complete both rounds. Use the pronunciation and pauses taught by your astrologer.']],
- reflection:'After reflecting on what you can responsibly promise, ask what can be laid down. Before the closing peace invocation, try reducing a complicated concern to one clear sentence and letting the rest wait.',
- chart:'Ketu occupies Sagittarius in your 2nd house of speech and resources. Its ruler Jupiter joins the Moon in Libra in the 12th. The connection between speech and solitude gives you a way to reflect on what deserves to be said and what can be released.',
- basis:'You set 11 repetitions for the Tamil formula. BPHS 84.18 lists Ketuṃ kṛṇvan as a separate Vedic opening. Its formal total does not apply here.',ref:84}
+ basis:'This Bhadrakali prayer is a personal devotional choice. BPHS 58.19 mentions Durga japa without specifying this Gayatri. Keep both Gayatris in your round.',ref:58},
+ siddharNotes(byPlanet.Mercury),siddharNotes(byPlanet.Ketu)
 ];
 let tab=4,selected=26,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
-const countSlots=37;
+const countSlots=1+Math.max(...bySlot.keys());
 function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||'[]');counts=Array.from({length:countSlots},(_,i)=>Number.isSafeInteger(a[i])&&a[i]>=0?a[i]:0);targets=JSON.parse(localStorage.getItem('sadhana.targets.v2')||'{}')||{}}catch{counts=Array(countSlots).fill(0);saved=false}}
 read();
 const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??(i===35?1:0);
-const btn=(i,label)=>`<button data-p="${i}">${label||practices[i][0]} →</button>`;
+const btn=(i,label)=>`<button data-p="${i}">${label||titleFor(i)} →</button>`;
 function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference','Daily japa','My sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources','Eight mantras · 72 repetitions','Three families · 72 repetitions · One stotra'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
 // Existing storage positions 0–26 are shared with Daily Japa. New readings
 // have fixed positions so changing display order never moves a saved count.
 const families=[
  {title:'Planetary Mantras',icon:3,groups:[
- ['Siddhar · Daily',[26,25]],['Siddhar · For review',[36,24]],
- ['Navagraha · Vedic and nāma forms',[3,7,8,9,0,10,11,12,13]]]},
+ ['Navagraha · Siddhar',navagrahas.map(x=>x.slot)],['Gulika',[42]]]},
  {title:'Gayatri Mantras',icon:1,groups:[
  ['Daily',[5,23]],['Deity Gayatris',[27,28,29,30,31,32,33,34]]]},
  {title:'Deity Mantras & Stotras',icon:4,groups:[
@@ -802,12 +816,10 @@ const gayatriStudy={
 const roundFor=slot=>dailyJapa.find(j=>j.slot===slot);
 const inFamily=f=>f.groups.flatMap(([,ids])=>ids);
 function titleFor(id){
- if(id===24)return 'Rahu · Earlier notes';
+ if(bySlot.has(id))return bySlot.get(id).name;
  if(id===35)return 'Ucchishta Ganapathi Stotra';
- if(id===36)return 'Shukra (Venus) · Siddhar';
  if(id===5)return 'Vedic Gayatri (Savitri)';
  if(id===23)return 'Bhagavathy Gayatri';
- if(id===26||id===25)return roundFor(id).name+' · Tamil';
  if(gayatriIDs[id])return $('gayatriTexts').content.querySelector('#'+gayatriIDs[id]+' h2').textContent+' Gayatri';
  return roundFor(id)?.name||practices[id][0];
 }
@@ -833,7 +845,7 @@ function home(){
  <p><b>Venus · 2045–2065</b><br>Discuss the ${btn(36,'Venus formula')} before changing your routine.</p>
  <p>These approximate periods follow your saved chart. This is a personal way of combining two traditions. BPHS does not prescribe changing Nasi Masi formulas automatically. No extra Rahu round has been added.</p></details></section>
  <section class="box guidance"><div class="kicker">From your astrologer’s notes</div><h3>Worship reminders</h3>
- <p><b>Thursday · Guru Bhagavan</b><br>Offer jasmine and light a cow-ghee lamp for Jupiter. ${btn(0,'Brihaspati')}</p>
+ <p><b>Thursday · Guru Bhagavan</b><br>Offer jasmine and light a cow-ghee lamp for Jupiter. ${btn(G.Jupiter[0],'Brihaspati')}</p>
  <p><b>Before work</b><br>Pause for ${btn(22,'Dakshinamurti')} before starting the first task.</p>
  <details><summary>Family and temple practice</summary><p>Your notes suggest photographs for home worship, archana for Madurai Meenakshi on Swati, and a visit to Sri Kalahasti for milk abhishekam. The second deity at Madurai and the exact wording about Rahu puja are uncertain.</p><p>For Sarpa worship, follow the temple’s offering practice. Your notes also mention offering green gram at a temple and bowing as you leave.</p></details></section></aside></div>`;
  updateHome();
@@ -882,9 +894,7 @@ function progress(){
 }
 function extraText(id){
  const j=roundFor(id);
- if(j)return `<div class="reason"><h3>${j.tamil?'About the syllables':'Meaning'}</h3><p>${j.meaning}</p><dl>${j.words.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl><h3>Commentary</h3><p>${j.reflection}</p><div class="natal"><h3>How this applies to your chart</h3><p>${j.chart}</p><p>${j.basis} ${j.ref?link(j.ref):''}</p></div></div>`;
- if(id===24)return '<div class="reason"><h3>Earlier Rahu entry</h3><p>This earlier reading is preserved separately. The later Tamil notes identify Budha and Ketu for the daily pair. Rahu in Gemini in your 8th house does not by itself establish a need for additional repetitions.</p></div>';
- if(id===36)return '<div class="reason"><h3>For review in Venus Mahadasha</h3><p>Venus rules your 7th and 12th houses. Revisit the emphasis on partnership and expenditure with your teacher around 2045. The Tamil formula follows your supplied notes. Its pronunciation, meaning and daily count remain unconfirmed.</p><p>BPHS 84.18 identifies a separate Vedic opening for Venus. This Siddhar formula stays outside the 72-count sequence.</p></div>';
+ if(j)return `<div class="reason"><h3>${j.tamil?'Contemplation':'Meaning'}</h3><p>${j.meaning}</p><dl>${j.words.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl><h3>Commentary</h3><p>${j.reflection}</p><div class="natal"><h3>How this applies to your chart</h3><p>${j.chart}</p><p>${j.basis} ${j.ref?link(j.ref):''}</p></div></div>`;
  return '';
 }
 const studyWords=JSON.parse($('word-definitions').textContent);
@@ -923,14 +933,20 @@ function hymnReader(){
  <button class="primary" id="logHymn">Mark reading complete</button> <button data-tab="4">Return home</button></div>`;
 }
 function familyArticle(){
+ const x=bySlot.get(selected);
+ if(x){
+  const j=siddharNotes(x);
+  return {title:x.name,source:j.source,
+   text:`<div class="tamilVerse" lang="ta">${x.tamil}</div><div class="roman" lang="ta-Latn">${x.roman}</div>`,
+   dailyInfo:roundFor(selected)?'<small>Daily japa · 11 repetitions</small>':'',
+   additional:`<div class="reason"><h3>Contemplation</h3><p>${j.meaning}</p></div>${siddharPanel(x,path(Date.now()).map(d=>d.p),'Today')}`};
+ }
  const id=selected,j=roundFor(id),g=gayatriIDs[id],p=practices[id];
  const title=titleFor(id);
  const source=g?(id===23?j.source:$('gayatriTexts').content.getElementById(g).querySelector('.category').textContent):
- id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'Siddhar · Personal notes';
+ id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'';
  const text=g?study(id):id===35?'<div class="sanskrit" lang="sa">उच्छिष्टगणेशस्तवराजः</div>':
- id===36?'<div class="tamilVerse" lang="ta">இறீம் றீம் நசி மசி</div>':
- j?.tamil?`<div class="tamilVerse" lang="ta">${j.tamil}</div><div class="roman">${j.roman}</div><small>Confirm the handwritten syllables with your teacher.</small>`:
- `<div class="sanskrit" lang="sa">${j?.dev||p?.[4]||'अरीं श्रीं नसि मसि'}</div><div class="roman" lang="sa-Latn">${j?.roman||p?.[5]||'Areem Sreem Nasi Masi'}</div>`;
+ `<div class="sanskrit" lang="sa">${j?.dev||p?.[4]||''}</div><div class="roman" lang="sa-Latn">${j?.roman||p?.[5]||''}</div>`;
  const dailyInfo=j?`<small>Daily japa · ${j.goal} repetitions count toward the 72.</small>`:'';
  const additional=id===35?hymnReader():g?studyNotes(id):id>=20?extraText(id):'';
  return {title,source,text,dailyInfo,additional};
@@ -1072,11 +1088,7 @@ const sourceExamples={
  'Rudra japa':'Jupiter/Jupiter',Chandi:'Venus/Saturn'
 };
 function sourceNote(i,key){
- const name=practices[i][0],graha=ORDER.find(n=>G[n][0]===i);
- if(graha){
-  const v=ORDER.indexOf(graha)<3||['Mercury','Jupiter'].includes(graha)?17:18;
-  return link(84,'BPHS 84.'+v)+' gives the opening for '+graha+'. '+(graha==='Moon'?'The text points to Imaṃ Devā. This card uses a customary Soma invocation instead.':'The full verse comes from the Vedic source above.')+' Verses 19–20 give formal totals. The daily target is personal.';
- }
+ const name=practices[i][0];
  if(name==='Saraswati'||name==='Ganesha'){
   const sar=name==='Saraswati';
   return link(72,sar?'BPHS 72.25':'BPHS 72.21')+' names '+(sar?'Vāgīśvarī at 25':'Gaṇeśa at 20')+' in a combined Aṣṭakavarga calculation. This app has not established that condition. The short invocation is customary.';
@@ -1089,6 +1101,8 @@ function sourceNote(i,key){
 }
 
 function chartPanel(i, lords, context) {
+ if(bySlot.has(i))return siddharPanel(bySlot.get(i),lords,context);
+ if(i===22)return extraText(i);
  const [placement,meaning,example]=chartReadings[practices[i][0]];
  const [md,ad]=lords, pair=R[md+'/'+ad];
  const levels=lords.flatMap((lord,j)=>G[lord][0]===i?[lord+' '+LAB[j]]:[]);
@@ -1111,7 +1125,7 @@ function chartPanel(i, lords, context) {
 function practice(){
  const [,theme,,,,,why,when,schedule]=practices[selected]||[],n=path(Date.now()).map(x=>x.p),r=R[n.slice(0,2).join('/')];
  const {title,source,text,dailyInfo,additional}=familyArticle();
- $('view').innerHTML=`${familyMenu()}<div class="box context"><div class="kicker">Current timing</div><p><b>${n.join(' · ')}</b></p><p>AD focus: ${G[n[1]][4]}</p>${r?`<p>BPHS reference · ${r[1].map(i=>practices[i][0]).join(' / ')}<br>${clause(n.slice(0,2).join('/'))}</p>`:''}<button data-tab="1">Explore timing →</button></div></aside><article class="box chant readingBody"><div class="kicker">${source}</div><h2>${title}</h2><div class="sub">${theme||''}</div>${text}${selected===2?'<details><summary>Alternative with bīja</summary><div class="sanskrit">ॐ दुं दुर्गायै नमः</div><i>Om Duṃ Durgāyai Namaḥ</i><p>Use this form if taught in your tradition.</p></details>':''}<div class="orn" aria-hidden="true">✦</div><div class="meter"><div class="row"><span id="caption"></span><b aria-live="polite" id="count"></b></div><progress id="meter" aria-label="Recitations"></progress><div class="controls"><button id="minus" class="minus" aria-label="Subtract one recitation">−</button><button id="plus" class="primary"></button></div><small>${schedule||''}</small>${dailyInfo}<div style="margin-top:9px"><label for="target" class="sub">Personal daily target </label><input id="target" class="targetinput" type="number" min="1" max="100000" placeholder="Optional" value="${target(selected)||''}"></div><small>Personal target, not BPHS formal japa.</small></div>
+ $('view').innerHTML=`${familyMenu()}<div class="box context"><div class="kicker">Current timing</div><p><b>${n.join(' · ')}</b></p><p>AD focus: ${G[n[1]][4]}</p>${r&&!bySlot.has(selected)?`<p>BPHS reference · ${r[1].map(i=>practices[i][0]).join(' / ')}<br>${clause(n.slice(0,2).join('/'))}</p>`:''}<button data-tab="1">Explore timing →</button></div></aside><article class="box chant readingBody"><div class="kicker">${source}</div><h2>${title}</h2><div class="sub">${theme||''}</div>${text}${selected===2?'<details><summary>Alternative with bīja</summary><div class="sanskrit">ॐ दुं दुर्गायै नमः</div><i>Om Duṃ Durgāyai Namaḥ</i><p>Use this form if taught in your tradition.</p></details>':''}<div class="orn" aria-hidden="true">✦</div><div class="meter"><div class="row"><span id="caption"></span><b aria-live="polite" id="count"></b></div><progress id="meter" aria-label="Recitations"></progress><div class="controls"><button id="minus" class="minus" aria-label="Subtract one recitation">−</button><button id="plus" class="primary"></button></div><small>${schedule||''}</small>${dailyInfo}<div style="margin-top:9px"><label for="target" class="sub">Personal daily target </label><input id="target" class="targetinput" type="number" min="1" max="100000" placeholder="Optional" value="${target(selected)||''}"></div><small>Personal target</small></div>
  ${additional}
  ${selected<20?`${chartPanel(selected,n,'Today')}<div class="reason"><h3>Text and tradition</h3><p>${why}</p><p><b>When to recite</b> · ${when}</p>${selected===0?'<p><b>Meaning:</b> Ṛtaprajāta — born of truth and order; kratu — purposeful intelligence; draviṇa — valuable prosperity, including spiritual radiance in Sāyaṇa’s explanation. A prayer for wisdom and its fruitful expression.</p>':''}</div>`:''}</article></div>`;
  $('minus').onclick=()=>change(-1);$('plus').onclick=()=>change(1);$('pick').onchange=e=>{selected=+e.target.value;practice();$('pick').focus()};$('target').onchange=e=>{let n=Number(e.target.value);if(Number.isSafeInteger(n)&&n>0&&n<=100000){targets[selected]=n;try{localStorage.setItem('sadhana.targets.v2',JSON.stringify(targets))}catch{saved=false}}else e.target.value=target(selected)||'';progress()};
@@ -1128,16 +1142,18 @@ function practice(){
 function timeline(arr,t,year=false){return `<div class="timeline">${arr.map(x=>`<button data-jump="${Math.ceil(x.s+1000)}" aria-current="${t>=x.s&&t<x.e}">${x.p}<small>${year?fmt(x.s,{year:'numeric'})+'–'+fmt(x.e,{year:'numeric'}):short(x.s)}</small></button>`).join('')}</div>`}
 function timing(){const isdate=mode==='date',t=live?Date.now():focusTime,paths=isdate?path(t):manual.map(p=>({p})),N=paths.map(x=>x.p),[m,a,p,s]=N,r=R[m+'/'+a],ch=chapter(m);
 const plan=[];function add(i,tag,why){let q=plan.find(x=>x.i===i);if(q){q.tags.push(tag);q.why.push(why)}else plan.push({i,tags:[tag],why:[why]})}
-add(0,'Lifelong','Wisdom and auspiciousness in your chart');add(5,'Lifelong','Right direction of intelligence');add(6,'Lifelong · optional','Equanimity and surrender');if(r)r[1].forEach(i=>add(i,'Textual reference',clause(m+'/'+a)));N.forEach((n,i)=>add(G[n][0],AB[i]+' graha',G[n][4]));
+add(22,'Lifelong','Dakshinamurti before work');add(5,'Lifelong','Right direction of intelligence');add(6,'Lifelong · optional','Equanimity and surrender');if(r)r[1].forEach(i=>add(i,'Textual reference',clause(m+'/'+a)));N.forEach((n,i)=>add(G[n][0],AB[i]+' graha',G[n][4]));
 const md=[...mdList(t-CYCLE),...mdList(t),...mdList(t+CYCLE)].filter(x=>x.e>=Date.parse('1982-03-13')&&x.s<Date.parse('2103-01-01'));
 $('view').innerHTML=`<div class="stack"><article class="box copy"><div class="sectionhead"><h2>Lifetime timing</h2><div class="mode"><button data-mode="date" aria-pressed="${isdate}">By date</button><button data-mode="manual" aria-pressed="${!isdate}">By combination</button></div></div>${isdate?`<div class="datebar"><label for="datepick">Pacific date</label><input id="datepick" type="date" value="${daystr(t)}" min="1900-01-01" max="2200-12-31"><button data-now="1">Today</button><button data-step="-1">← Previous SD</button><button data-step="1">Next SD →</button></div><p><small>${live?'Live · automatically updated':'Selected time'} · ${full(t)} PT</small></p>`:'<p>Select any four lords independently of dates. The live chart is unchanged.</p>'}<div class="dashgrid">${paths.map((x,i)=>`<div class="tile"><div class="kicker">${AB[i]} · ${LAB[i]}</div>${isdate?`<h3>${x.p}</h3><div class="range">${full(x.s)}<br>→ ${full(x.e)} PT</div>`:`<select aria-label="${LAB[i]}" data-level="${i}">${ORDER.map(n=>`<option ${n===x.p?'selected':''}>${n}</option>`).join('')}</select>`}<p>${G[x.p][4]}</p>${btn(G[x.p][0],'Open mantra')}</div>`).join('')}</div>${isdate?`<h3>Mahadasha timeline · lifetime</h3>${timeline(md,t,true)}<h3>Antardashas in ${m}</h3>${timeline(split(paths[0].s,paths[0].e,m),t)}<details><summary>Choose a PD or SD boundary</summary><h3>Pratyantardasha</h3>${timeline(split(paths[1].s,paths[1].e,a),t)}<h3>Sookshma</h3>${timeline(split(paths[2].s,paths[2].e,p),t)}</details>`:''}</article>
-<article class="box copy"><h2>Recommended practice</h2><p>Keep a small lifelong foundation. Use MD/AD for the longer emphasis, PD/SD as shorter optional accents. Repeated practices are merged; you do not need to perform four extra rites.</p>${plan.map(q=>`<div class="recrow"><div>${q.tags.map(x=>`<span class="chip">${x}</span>`).join('')}<br><b>${practices[q.i][0]}</b><small>${[...new Set(q.why)].join(' · ')}</small></div>${btn(q.i,'Practice')}</div><details class="chart-note"><summary>Why ${practices[q.i][0]} for my chart?</summary>${chartPanel(q.i,N,isdate?(live?'Today':short(t)):'Selected combination')}</details>`).join('')}</article>
-<article class="box copy"><h2>BPHS textual layer</h2><h3>${m} → ${a} · MD/AD</h3><p>${a} occupies house ${relative(m,a)} counted from ${m} in your natal whole-sign chart. ${G[a][5]} See ${link(ch,"BPHS "+adRange(m,a))}. ${r?`<b>Conditional recitation:</b> ${r[1].map(i=>practices[i][0]).join(' / ')} <br>${clause(m+'/'+a)}`:(O[m+'/'+a]?'<b>Textual remedy/context:</b> '+O[m+'/'+a]+' Use the Chapter 84 graha mantra only as a separate optional practice.':'No pair-specific mantra is verified in this local index; consult this section. The general graha practice remains available.')}</p>${pairNotes[m+'/'+a]?`<p class="subdued">${pairNotes[m+'/'+a]}</p>`:''}<h3>${a} → ${p} · AD/PD</h3><p>${link(61,'BPHS '+verse(61,a,p))} identifies the corresponding PD verse. ${a==='Venus'&&p==='Mercury'?'Its theme includes knowledge, resources and authority. ':''}Optional graha practice: ${btn(G[p][0])}. This applies Chapter 84, not a specific japa count given in Chapter 61.</p><h3>${p} → ${s} · PD/SD</h3><p>${link(62,'BPHS '+verse(62,p,s))} identifies the finer-period verse. ${p==='Mercury'&&s==='Moon'?'Its theme includes steadiness of understanding, fortune and supportive company. ':''}Optional graha practice: ${btn(G[s][0])}.</p><p class="subdued">Placement, dignity, strength, divisional charts and other factors affect interpretation. A remedy is not automatically required simply because its two planets are active. These are devotional traditions, not guarantees of events, health, or fortune.</p></article></div>`;
+<article class="box copy"><h2>Recommended practice</h2><p>Keep a small lifelong foundation. Use MD/AD for the longer emphasis, PD/SD as shorter optional accents. Repeated practices are merged; you do not need to perform four extra rites.</p>${plan.map(q=>`<div class="recrow"><div>${q.tags.map(x=>`<span class="chip">${x}</span>`).join('')}<br><b>${titleFor(q.i)}</b><small>${[...new Set(q.why)].join(' · ')}</small></div>${btn(q.i,'Practice')}</div><details class="chart-note"><summary>Why ${titleFor(q.i)} for my chart?</summary>${chartPanel(q.i,N,isdate?(live?'Today':short(t)):'Selected combination')}</details>`).join('')}</article>
+<article class="box copy"><h2>BPHS textual layer</h2><h3>${m} → ${a} · MD/AD</h3><p>${a} occupies house ${relative(m,a)} counted from ${m} in your natal whole-sign chart. ${G[a][5]} See ${link(ch,"BPHS "+adRange(m,a))}. ${r?`<b>Conditional recitation:</b> ${r[1].map(i=>practices[i][0]).join(' / ')} <br>${clause(m+'/'+a)}`:(O[m+'/'+a]?'<b>Textual remedy/context:</b> '+O[m+'/'+a]+'':'No pair-specific mantra is verified in this local index; consult this section.')}</p>${pairNotes[m+'/'+a]?`<p class="subdued">${pairNotes[m+'/'+a]}</p>`:''}<h3>${a} → ${p} · AD/PD</h3><p>${link(61,'BPHS '+verse(61,a,p))} identifies the corresponding PD verse. ${a==='Venus'&&p==='Mercury'?'Its theme includes knowledge, resources and authority. ':''}Siddhar mantra · ${btn(G[p][0])}.</p><h3>${p} → ${s} · PD/SD</h3><p>${link(62,'BPHS '+verse(62,p,s))} identifies the finer-period verse. ${p==='Mercury'&&s==='Moon'?'Its theme includes steadiness of understanding, fortune and supportive company. ':''}Siddhar mantra · ${btn(G[s][0])}.</p><p class="subdued">Placement, dignity, strength, divisional charts and other factors affect interpretation. A remedy is not automatically required simply because its two planets are active. These are devotional traditions, not guarantees of events, health, or fortune.</p></article></div>`;
  $('view').querySelectorAll('[data-level]').forEach(el=>el.onchange=()=>{manual[+el.dataset.level]=el.value;timing()});if($('datepick'))$('datepick').onchange=e=>{if(e.target.value){live=false;focusTime=noon(e.target.value);timing()}}
 }
-function reference(){const rows=[['Sun','Ā Kṛṣṇena','RV 1.35.2',7],['Moon','Imaṃ Devā','VS 10.18',11],['Mars','Agnir Mūrdhā','RV 8.44.16',10],['Mercury','Udbudhyasva','VS 15.54',9],['Jupiter','Bṛhaspate','RV 2.23.15',19],['Venus','Annāt Pariśrutaḥ','VS 19.75',16],['Saturn','Śaṃ No Devīḥ','RV 10.9.4',23],['Rahu','Kayā Naś Citra','RV 4.31.1',18],['Ketu','Ketuṃ Kṛṇvan','RV 1.6.3',17]];
-$('view').innerHTML=`<div class="stack"><article class="box copy"><h2>Bṛhat Parāśara Horā Śāstra</h2><p>BPHS references follow the Sanskrit text and English interpretation in Nithin Pālāl’s Granthālayaḥ. Links open the chapter. Find the displayed verse number there. Other editions may number verses differently.</p><p>${link(34,'BPHS 34.35–36')} discusses Scorpio rising. ${link(58,'BPHS 58.16–19')} illustrates a condition tied to a particular subperiod. ${link(84,'BPHS 84.17–20')} identifies general planetary formulas and formal counts.</p><p>The app checks the nearby remedy clause using your whole-sign chart. A nonmatch concerns only that clause. Unqualified houses are counted from the ascendant. No health or lifespan judgment is made. The personal interpretations, examples and daily targets are editorial choices.</p><h3>Use throughout life</h3><p>MD is the enduring theme; AD receives the main period-specific focus; PD and SD may refine it. Chapter 84 supplies general graha mantras, not a separate prescription for every PD or SD. Keep formal, conditional rites distinct from optional daily worship.</p><h3>Personal chart (whole sign)</h3><div class="scrolltable"><table><thead><tr><th>Graha</th><th>Sign / house</th><th>Lordship</th></tr></thead><tbody>${ORDER.map(n=>`<tr><td>${n}</td><td>${G[n][2]} · H${G[n][1]}</td><td>${G[n][3]}</td></tr>`).join('')}</tbody></table></div><p>Scorpio Lagna. Placements are carried over from prior chart analysis, not freshly calculated. Divisional strengths are not assessed here.</p></article>
-<article class="box copy"><h2>Formal graha japa</h2><p>${link(84,'BPHS 84.17–20')} identifies the Vedic openings and formal totals. Daily targets in Practice are editable and optional, not BPHS mandates. Learn Vedic pitch accents and ritual recitation with a teacher.</p><div class="scrolltable"><table><thead><tr><th>Graha</th><th>Opening words</th><th>Vedic source</th><th>Formal total</th></tr></thead><tbody>${rows.map(([n,v,ref,c])=>`<tr><td>${btn(G[n][0],n)}</td><td>${v}</td><td>${ref}</td><td>${c},000</td></tr>`).join('')}</tbody></table></div><p>Chandra card is a customary invocation, not the Vedic consecration formula containing name placeholders. See <a href="https://www.livepanditji.com/blog/navagraha-vedic-mantras-bphs-rigveda-yajurveda-meaning/" target="_blank" rel="noopener">full Vedic references and variants ↗</a>. BPHS 84.21–22 separately mentions 28 or 108 fire offerings per graha.</p><h3>Other recitations</h3><p>Gayatri is Rigveda 3.62.10; BPHS 83.48 mentions one lakh in a specific ritual only. Saraswati and Ganesha are customary devotional invocations. Sahasranama, Aditya Hridaya, Rudra and Chandi cards are trackers of complete readings or sessions, not full texts.</p><h3>MD/AD source index</h3><div class="scrolltable"><table><thead><tr><th>Mahadasha</th><th>Text</th><th>Named recitation pairs</th></tr></thead><tbody>${ORDER.map(n=>`<tr><td>${n}</td><td>${link(chapter(n))}</td><td>${Object.keys(R).filter(k=>k.startsWith(n+'/')).length} of 9</td></tr>`).join('')}</tbody></table></div><p>The local index gives MD/AD section ranges and calculates PD and SD verse numbers from the planetary sequence. Where a closing rule names a non-japa remedy (such as worship or a rite), it is distinguished from an optional general graha recitation. Edition numbering may differ. The historical descriptions are not instructions to make costly gifts.</p></article>
+function reference(){
+$('view').innerHTML=`<div class="stack"><article class="box copy"><h2>Bṛhat Parāśara Horā Śāstra</h2><p>BPHS references follow the Sanskrit text and English interpretation in Nithin Pālāl’s Granthālayaḥ. Links open the chapter. Find the displayed verse number there. Other editions may number verses differently.</p><p>${link(34,'BPHS 34.35–36')} discusses Scorpio rising. ${link(58,'BPHS 58.16–19')} illustrates a condition tied to a particular subperiod. The planetary recitations in this app follow the Tamil Siddhar tradition.</p><p>The app checks the nearby remedy clause using your whole-sign chart. A nonmatch concerns only that clause. Unqualified houses are counted from the ascendant. No health or lifespan judgment is made. The personal interpretations, examples and daily targets are editorial choices.</p><h3>Use throughout life</h3><p>MD is the enduring theme; AD receives the main period-specific focus; PD and SD may refine it. The Siddhar sequence stays the same when the period changes. Review priorities with your teacher.</p><h3>Personal chart (whole sign)</h3><div class="scrolltable"><table><thead><tr><th>Graha</th><th>Sign / house</th><th>Lordship</th></tr></thead><tbody>${ORDER.map(n=>`<tr><td>${n}</td><td>${G[n][2]} · H${G[n][1]}</td><td>${G[n][3]}</td></tr>`).join('')}</tbody></table></div><p>Scorpio Lagna. Placements are carried over from prior chart analysis, not freshly calculated. Divisional strengths are not assessed here.</p></article>
+<article class="box copy"><h2>Navagraha · Siddhar mantras</h2><p>The Udal Kattu tradition attributed to Agathiyar pairs release from binding influences (Kattu Nivarthi) with protection (Udal Kappu). Six of the nine invocations close with <span lang="ta">நசி மசி</span>. One way to contemplate those sounds is “May what binds and obstructs me dissolve.”</p>
+ <div class="scrolltable"><table><thead><tr><th>Graha</th><th>Tamil</th><th>Transliteration</th></tr></thead><tbody>${navagrahas.map(x=>`<tr><td>${btn(x.slot,x.planet)}</td><td lang="ta">${x.tamil}</td><td>${x.roman}</td></tr>`).join('')}</tbody></table></div>
+ <p>${btn(42,'Gulika')} <span lang="ta">${bySlot.get(42).tamil}</span> · ${bySlot.get(42).roman}</p><h3>Other recitations</h3><p>Gayatri is Rigveda 3.62.10; BPHS 83.48 mentions one lakh in a specific ritual only. Saraswati and Ganesha are customary devotional invocations. Sahasranama, Aditya Hridaya, Rudra and Chandi cards are trackers of complete readings or sessions, not full texts.</p><h3>MD/AD source index</h3><div class="scrolltable"><table><thead><tr><th>Mahadasha</th><th>Text</th><th>Named recitation pairs</th></tr></thead><tbody>${ORDER.map(n=>`<tr><td>${n}</td><td>${link(chapter(n))}</td><td>${Object.keys(R).filter(k=>k.startsWith(n+'/')).length} of 9</td></tr>`).join('')}</tbody></table></div><p>The local index gives MD/AD section ranges and calculates PD and SD verse numbers from the planetary sequence. Where a closing rule names a non-japa remedy (such as worship or a rite), it is distinguished from an optional general graha recitation. Edition numbering may differ. The historical descriptions are not instructions to make costly gifts.</p></article>
 <article class="box copy"><h2>Timing method</h2><p>Your original Mercury–Venus AD end is 2027-05-06 13:29:40.352 UTC. The PD and SD durations independently imply a 365.2425-day year. Inverting the Vimshottari proportions gives Mercury MD start 2021-02-09 21:12:59.552 UTC. The engine partitions the complete 120-year cycle recursively, starting each child sequence at its parent lord, with durations proportional to years ÷ 120. Start is inclusive and end exclusive; displayed in Pacific time. This extrapolates the stored Atlas epoch, not a fresh ephemeris calculation.</p><p>${link(51,'BPHS 51 · AD')} · ${link(61,'BPHS 61 · PD')} · ${link(62,'BPHS 62 · SD')} · ${link(31,'BPHS 31 · Argala')} · ${link(34,'BPHS 34 · Scorpio benefics')} · ${link(83,'BPHS 83 · Gayatri')}</p><p><a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc831315.html" target="_blank" rel="noopener">Rigveda 2.23.15 and Sāyaṇa</a> · <a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html" target="_blank" rel="noopener">Rigveda 3.62.10</a> · <a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc835080.html" target="_blank" rel="noopener">Rigveda 7.59.12</a></p><p>Calculations and counters work offline; links require internet. Do not intensify recitation out of fear or use it as a substitute for practical decisions.</p></article></div>`}
 let activeJapa=0;
 const japaTotal=dailyJapa.reduce((sum,j)=>sum+j.goal,0);
@@ -1149,7 +1165,6 @@ function updateJapa(){
   $('check'+i).checked=done;
   $('qty'+i).textContent=n+' / '+goal;
  });
- $('oldRahu').textContent=counts[24];
  $('dailyHymn').textContent=Math.min(1,counts[35])+' / 1 reading';
  $('dailyTotal').textContent=total+' / '+japaTotal;
  $('dailyBar').value=total;
@@ -1186,15 +1201,14 @@ function showJapa(i){
  $('reading').innerHTML=`<div class="row stepper"><button id="prevJapa" ${i===0?'disabled':''}>← Back</button><small>Mantra ${i+1} of 8</small><button id="nextJapa"></button></div>
  <div class="kicker">${j.source}</div><h2 tabindex="-1" id="mantraName">${j.name}</h2>
  ${j.tamil?`<div class="tamilVerse" lang="ta">${j.tamil}</div><div class="roman" lang="ta-Latn">${j.roman}</div>
- <p class="sub transcription">Tentative reading of the handwriting. Confirm the sounds with your astrologer before regular japa.</p>`:`<div class="sanskrit" lang="sa">${j.dev}</div><div class="roman" lang="sa-Latn">${j.roman}</div>`}
+`:`<div class="sanskrit" lang="sa">${j.dev}</div><div class="roman" lang="sa-Latn">${j.roman}</div>`}
  <div class="controls"><button class="minus" id="less" aria-label="Subtract one repetition">−</button><button id="once" class="primary"></button><b id="roundCount" aria-live="polite"></b></div>
  <button id="finish">Mark all ${j.goal} complete</button>
  <div class="reason"><h3>${i>=6?'About the syllables':'Meaning'}</h3><p class="translation">${j.meaning}</p>
  <dl>${j.words.map(([word,meaning])=>`<dt>${word}</dt><dd>${meaning}</dd>`).join('')}</dl>
- ${j.tamil&&j.dev?`<details><summary>Earlier Devanagari rendering</summary><div class="sanskrit" lang="ta-Deva">${j.dev}</div></details>`:''}
  <h3>Commentary</h3><p>${j.reflection}</p>
  <div class="natal"><div class="kicker">Scorpio rising · Personal interpretation</div><h3>How this applies to your chart</h3><p>${j.chart}</p>
- <p><b>Source and count</b> · ${j.basis} ${j.ref?link(j.ref):''}</p>
+ <p><b>${j.tamil?'Daily practice':'Source and count'}</b> · ${j.basis} ${j.ref?link(j.ref):''}</p>
  ${[5,6].includes(j.slot)?btn(j.slot,'View timing and library notes'):''}</div></div>`;
  $('prevJapa').onclick=()=>selectJapa(i-1);
  $('nextJapa').onclick=()=>i===7?$('peace').scrollIntoView({block:'center'}):selectJapa(i+1);
@@ -1214,10 +1228,8 @@ function daily(){
  <progress id="dailyBar" max="${japaTotal}" aria-label="Total japa completed"></progress>
  <small>Choose a name to read. Tick a box to finish a round.</small>
  ${dailyJapa.map((j,i)=>`<div class="japaRow"><input type="checkbox" id="check${i}" aria-label="Complete ${j.name}"><button id="open${i}">${j.name}<small id="qty${i}"></small></button></div>`).join('')}
- <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. You specified 11 each for the Tamil Budha and Ketu formulas. The other counts are personal suggestions.</p><p>Gayatri and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. The Vedic Mercury, Rahu and Ketu counters stay separate.</p></details><div class="row"><button data-p="35">Ucchishta Ganapathi →</button><small id="dailyHymn"></small></div>
- <details><summary>Earlier Rahu entry</summary><p>The Tamil notes identify Budha as the first of the two formulas. The earlier Rahu entry stays outside the 72 repetitions.</p>
- <p class="sanskrit" lang="sa">अरीं श्रीं नसि मसि</p><i>Areem Sreem Nasi Masi</i>
- <p>Previous Rahu count today · <span id="oldRahu"></span></p></details></aside>
+ <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. You specified 11 each for the Tamil Budha and Ketu formulas. The other counts are personal suggestions.</p><p>Gayatri and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. </p></details><div class="row"><button data-p="35">Ucchishta Ganapathi →</button><small id="dailyHymn"></small></div>
+ </aside>
  <article class="box chant" id="reading"></article>
  <section class="box chant" id="peace"><div class="kicker">Closing prayer · Outside the 72</div><div class="sanskrit" lang="sa">ॐ शान्तिः शान्तिः शान्तिः ॥</div><div class="roman">Om Śāntiḥ Śāntiḥ Śāntiḥ</div>
  <p>Om. Peace, peace, peace.</p><p class="sub">Let the first wish for peace settle within you, the second extend to those around you, and the third embrace what lies beyond your control. Rest quietly before returning to your day.</p></section></div>`;
