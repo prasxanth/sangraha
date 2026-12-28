@@ -305,7 +305,7 @@
 .guide-head,.guide-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .guide-head h1{font-size:clamp(18px,4.8vw,25px);line-height:1.2;letter-spacing:-.035em;margin:0}
 .guide-head button,.guide-line button{background:none;color:var(--teal);font-size:14px;border:0;padding:6px 0;white-space:nowrap}
-.guide-nav{display:grid;grid-template-columns:1fr 1.15fr 1fr 1.35fr;gap:3px;position:sticky;top:0;z-index:45;background:var(--paper);padding:8px 0;margin-bottom:10px}
+.guide-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;position:sticky;top:0;z-index:45;background:var(--paper);padding:8px 0;margin-bottom:10px}
 .guide-nav button{padding:6px 1px;font-size:14px;background:#e7eee7;border:0;border-radius:9px;min-width:0}
 .guide-nav button[aria-pressed=true],.guide-head button[aria-pressed=true]{color:white;background:#205a49}
 .guide-head button[aria-pressed=true]{padding-inline:10px}
@@ -345,15 +345,34 @@
 .guide-months button[aria-current=true]{outline:2px solid var(--teal);outline-offset:-2px}
 .guide-months b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
 .guide-months i{display:block;height:4px;background:#38745e;border-radius:4px;margin:5px 0 0 6%}
+#guide-scale:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+#guide-scale button{background:white;border:1px solid var(--line)}
+#guide-scale [aria-pressed=true]{background:#dcece3;border-color:#38745e}
+#guide-back{grid-column:1/-1;background:white;color:#205a49;text-align:left;padding-left:12px}
+.guide-nav [hidden]{display:none}
+#page-guide .guide-action{display:block;background:none;color:var(--teal);font-size:14px;text-align:left;padding:8px 0 0;border:0}
+#page-guide .guide-hero .guide-action{color:#def6d8}
+.guide-ahead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.guide-ahead button{background:#ffffff14;color:white;border:1px solid #ffffff44;padding:7px 0;font-size:13px;min-width:0}
+.guide-ahead b{display:block;font-size:19px}
+.guide-ahead button[aria-current=true]{background:#eff8eb;color:#174a3e}
+#page-guide .guide-rank{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 22% 26px;gap:8px;align-items:center;border:none;border-top:1px solid var(--line);padding:9px 0;background:none;border-radius:0;color:var(--ink);text-align:left;font-size:14px;font-weight:500}
+.guide-rank span{background:#edf1eb;border-radius:5px}
+.guide-rank i{display:block;height:7px;background:#38745e;border-radius:5px}
+.guide-rank b{text-align:right}
+.guide-card summary{color:var(--teal);cursor:pointer;padding:12px 0 4px;font-size:14px;font-weight:600}
+#v13-pair-detail,#v13-discover,#v13-val,#v13-method,.v13panel{scroll-margin-top:120px}
 #page-appendix>h3{margin-top:20px}
 @media(max-width:780px){main{padding-top:8px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}#v8timeline thead th{top:60px}}
 </style></head><body><main>
 <header class="guide-head"><h1>Lifetime Jyotish Atlas</h1><button data-tab="feedback">Check-ins</button></header>
 <nav class="guide-nav" aria-label="Consult the Atlas">
-<button data-view="day" aria-pressed="true">Day</button><button data-view="month">Month</button>
-<button data-view="year">Year</button><button data-tab="appendix">Appendix</button>
+<button data-view="day" aria-pressed="true">Reading</button><button id="guide-plan">Plan</button>
+<button data-tab="appendix">Explore</button>
+<button id="guide-back" hidden></button>
 </nav>
 <section id="page-guide" class="app-page">
+<div id="guide-scale" hidden><button data-view="month">Month</button><button data-view="year">Year</button></div>
 <div class="guide-line"><h2 id="guide-title"></h2><button id="guide-now">Today</button></div>
 <div class="guide-dates"><button id="guide-prev">‹</button>
 <input type="date" id="guide-date" aria-label="Choose date">
@@ -365,20 +384,23 @@
 <p class="guide-muted">These are symbolic model readings. They don’t measure your experiences or predict outcomes.</p>
 </section>
 <section id="page-appendix" class="app-page" hidden>
-<h2>Appendix</h2>
-<p>Explore the underlying models and compare periods.</p>
+<h2>Explore the Atlas</h2>
+<p>Compare periods, investigate a reading or review your check-ins.</p>
 <div class="appendix-list">
 <button data-tab="dimensions"><span>Five dimensions<small>Dasha pairings, change, agency and resilience</small></span></button>
 <button data-tab="overview"><span>Heatmap<small>Compare all ten life areas across years</small></span></button>
 <button data-tab="timeline"><span>Trends<small>Monthly charts, timing and model comparisons</small></span></button>
 <button data-tab="periods"><span>Periods<small>Compare sustained windows of 12, 24 or 36 months</small></span></button>
+</div>
+<h3>Appendix</h3>
+<div class="appendix-list">
 <button data-tab="evidence"><span>Evidence &amp; methods<small>Historical tests, scoring rules and source register</small></span></button>
 <button data-tab="performance"><span>Check-in results<small>Reviewed outcomes and model performance</small></span></button>
 </div>
-<details><summary>How to read Day, Month and Year</summary>
+<details><summary>How to read the Atlas</summary>
 <p>The daily view uses the major, sub-period and inner period active at noon in your device’s time zone. A transition can occur at a different time on the same date. The next change is measured from noon. Monthly date ranges use the period active at noon each day.</p>
 <p>The guide uses the V13 corrected reference. Monthly ranks compare each area with its own January 2011 to December 2026 history. A rank of 50 is the middle of that history. The overview averages career, wealth, partnership, family and children. Yearly values average available monthly ranks. Ranks are not probabilities.</p>
-<p>Reflection questions are prompts for your own judgment. The detailed views retain their own model controls. The 410 original check-ins remain frozen.</p>
+<p>The detailed views retain their own model controls. The 410 original check-ins remain frozen.</p>
 <p>V13 · Offline copy. Check-ins are saved in this browser. Use Feedback data in Check-ins to export a backup.</p>
 </details>
 </section>
@@ -726,6 +748,8 @@ let tab='heatmap',startedTrends=false;
 function switchTab(next){
  if(!$('page-'+next))return;
  tab=next;
+ $('guide-back').hidden=true;
+ $('guide-plan').setAttribute('aria-pressed',String(next==='guide'&&!$('guide-scale').hidden));
  document.querySelectorAll('main > .app-page').forEach(page=>page.hidden=page.id!=='page-'+next);
  document.querySelector('.v10mode').hidden=!['overview','timeline','periods','evidence'].includes(next);
  document.querySelectorAll('[data-view]').forEach(btn=>btn.setAttribute('aria-pressed',String(next==='guide'&&!$('guide-'+({day:'date',month:'month',year:'year'})[btn.dataset.view]).hidden)));
@@ -1564,6 +1588,20 @@ E('link').onclick=()=>{if(chosen){setWindow(chosen.first,chosen.last);focusTimel
 E('start').min=E('end').min=ym(0);E('start').max=E('end').max=ym(last);E('start').onchange=E('end').onchange=()=>{if(E('start').value&&E('end').value)setWindow(idx(E('start').value),idx(E('end').value))};
 E('range').onchange=pickWindow;E('gran').onchange=renderTimeline;E('trend').onchange=drawPlot;
 E('model').onchange=()=>{renderTimeline();renderCards();renderPair()};E('card-dim').onchange=E('window').onchange=E('card-mode').onchange=renderCards;
+// Open the exact occurrence or calendar year behind the reading.
+$('page-dimensions').addEventListener('consult',({detail:{date,section}})=>{
+ const q=X.intervals.find(r=>r.from<=+date&&+date<r.to);
+ E('model').value='reference';
+ renderCards();
+ if(q)selectPair(q.md,q.ad,q.first);
+ E('gran').value='monthly';E('trend').value='0';
+ const year=date.getFullYear();
+ inspectIndex=idx(year+'-'+String(date.getMonth()+1).padStart(2,'0'));
+ setWindow(idx(year+'-01'),idx(year+'-12'));
+ const target=section==='pair'?E('pair-detail'):section==='method'?E('method').parentElement:E('heat').closest('.v13panel');
+ if(section==='method')target.open=true;
+ target.scrollIntoView({block:'start',behavior:'instant'});
+});
 let plotWidth=0;
 new ResizeObserver(()=>{const w=E('chart').clientWidth;if(w&&w!==plotWidth){plotWidth=w;requestAnimationFrame(()=>{if(E('chart').clientWidth===w)drawPlot()})}}).observe(E('chart'));
 setWindow(0,idx('2081-12'),false);selectPair('Mercury','Rahu');renderCards();validation();method();
@@ -1585,8 +1623,6 @@ setWindow(0,idx('2081-12'),false);selectPair('Mercury','Rahu');renderCards();val
  const monthIndex=new Map(X.dates.map((v,i)=>[v.slice(0,7),i]));
  const area=$('guide-area'),picker=$('guide-date'),monthly=$('guide-month'),yearly=$('guide-year');
  const topics=['Overview',...X.domainNames];
- const dailyPrompts=['What deserves one uninterrupted hour today?','Which decision could you simplify today?','Who would benefit from a conversation today?','What could you finish before starting something new?','Which commitment needs a clearer boundary?','What would make tomorrow easier?','What went well this week that you want to repeat?'];
- const questions=[null,'Which conversation would help move your work forward?','Which expense or commitment deserves a closer look?','What could you ask your partner instead of assuming?','What small task would make home feel calmer?','Who could benefit from your undivided attention?','What can you set aside until tomorrow?','Where could you leave a little more time to rest?','What would you like to understand better by tonight?','Which practice would you like to make time for?','Which decision feels like yours to make?'];
  topics.forEach((title,i)=>area.add(new Option(title,i)));
  picker.min=key(min);picker.max=key(max);monthly.min=picker.min.slice(0,7);monthly.max=picker.max.slice(0,7);
  for(let y=min.getFullYear();y<=max.getFullYear();y++)yearly.add(new Option(y,y));
@@ -1609,6 +1645,7 @@ setWindow(0,idx('2081-12'),false);selectPair('Mercury','Rahu');renderCards();val
  function renderGuide(){
   const y=date.getFullYear(),m=date.getMonth(),day=mode==='day',month=mode==='month';
   const now=today(),current=day?key(now)===key(date):month?sameMonth(now,date):y===now.getFullYear();
+  $('guide-scale').hidden=day;
   picker.hidden=!day;monthly.hidden=!month;yearly.hidden=mode!=='year';
   picker.value=key(date);monthly.value=key(date).slice(0,7);yearly.value=y;
   $('guide-title').textContent=day?dateLabel(date,{weekday:'long',month:'short',day:'numeric'}):month?monthYear(date):String(y);
@@ -1622,22 +1659,28 @@ setWindow(0,idx('2081-12'),false);selectPair('Mercury','Rahu');renderCards();val
   const value=day||month?rate(date):valid.reduce((a,b)=>a+b,0)/valid.length;
   const topic=Number(area.value),name=topic?topics[topic]:'Outer life';
   const score=Number.isFinite(value)?Math.round(value):'—';
-  const context=topic?'50 marks the middle of this area’s 2011–2026 history.':'Average of career, wealth, partnership, family and children.';
-  const previous=rate(local(y,m-1,1));
-  const delta=score-Math.round(previous);
-  const comparison=month&&Number.isFinite(previous)?'<p>'+(delta===0?'Same rank as ':Math.abs(delta)+' point'+(Math.abs(delta)===1?'':'s')+(delta>0?' higher than ':' lower than '))+dateLabel(local(y,m-1,1),{month:'long'})+'.</p>':'';
-  const prompt=questions[topic]||dailyPrompts[date.getDay()];
-  let body='';
+  const action=(field,label)=>'<button class="guide-action" data-'+field+'>'+label+' →</button>';
+  const previous=rate(local(y,m-1,1)),delta=score-Math.round(previous);
+  const comparison=Number.isFinite(previous)?(delta===0?'Unchanged from ':Math.abs(delta)+' point'+(Math.abs(delta)===1?'':'s')+(delta>0?' above ':' below '))+dateLabel(local(y,m-1,1),{month:'long'})+'. ':'';
+  const context=topic?'50 is the midpoint of this area’s 2011–26 history.':'Average rank for career, wealth, partnership, family and children.';
+  const months=[-1,0,1].map(n=>shifted(y,m+n)).filter(d=>d>=min&&d<=max);
+  let body='<article class="guide-hero"><div class="guide-eyebrow">'+(day?monthYear(date)+' · Monthly rank':month?'Monthly rank':'Average rank · '+valid.length+' months')+'</div><h3>'+name+' · '+score+' / 100</h3><p>'+((day||month)?comparison:'')+context+'</p>';
+  if(day||month){
+   body+='<div class="guide-ahead">'+months.map(d=>'<button data-plan="'+key(d)+'" aria-label="Plan '+monthYear(d)+'" aria-current="'+sameMonth(d,date)+'">'+dateLabel(d,{month:'short'})+'<b>'+Math.round(rate(d))+'</b></button>').join('')+'</div>';
+  }
+  if(mode==='year'&&valid.length){
+   const label=v=>dateLabel(local(y,values.indexOf(v),1),{month:'long'});
+   const high=Math.max(...valid),low=Math.min(...valid);
+   if(high!==low)body+='<p>Highest in '+label(high)+' ('+Math.round(high)+') · Lowest in '+label(low)+' ('+Math.round(low)+')</p>';
+  }
+  body+=(mode==='year'?'':action('open-year','See '+name.toLowerCase()+' across '+y))+'</article>';
   if(day){
    const periods=['MD','AD','PD'].map(k=>data.strips[k].find(([a,b])=>a<=+date&&+date<b));
    const next=periods[2]&&data.strips.PD[data.strips.PD.indexOf(periods[2])+1];
-   body+='<article class="guide-hero"><div class="guide-eyebrow">Dasha at local noon</div><h3>'+periods.map(r=>r?.[2]||'—').join(' · ')+'</h3><p>Major · Sub-period · Inner period</p>'+
-    (next?'<p>'+dateLabel(new Date(next[0]),{month:'short',day:'numeric',year:'numeric'})+' · '+next[2]+' inner period begins</p>':'')+'</article>';
-  }
-  body+='<article class="'+(day?'guide-card':'guide-hero')+'"><div class="'+(day?'guide-muted':'guide-eyebrow')+'">'+(day?monthYear(date)+' · Monthly context':month?'Monthly rank':'Average rank · '+valid.length+' months')+'</div><h3>'+name+' · '+score+' / 100</h3>'+
-   (day?'':'<div class="guide-track"><i style="width:'+score+'%"></i></div>')+'<p>'+context+'</p>'+comparison+'</article>';
-  if(day){
-   body+='<article class="guide-card"><h3>For reflection</h3><p>'+prompt+'</p></article>';
+   const [major,sub,inner]=periods.map(r=>r?.[2]||'—');
+   body+='<article class="guide-card"><div class="guide-muted">Dasha at local noon</div><h3>'+major+' · '+sub+' · '+inner+'</h3>'+
+    (next?'<p>'+next[2]+' takes over from '+inner+' as the inner period on '+dateLabel(new Date(next[0]),{month:'short',day:'numeric',year:'numeric'})+'.</p>':'')+
+    action('detail="pair"','Why '+major+'–'+sub+'?')+action('plan="'+key(date)+'"','See dates for '+monthYear(date))+'</article>';
   }else if(month){
    const b=+new Date(y,m+1,1);
    const rows=[];
@@ -1653,11 +1696,29 @@ setWindow(0,idx('2081-12'),false);selectPair('Mercury','Rahu');renderCards();val
   }else{
    body+='<article class="guide-card"><h3>Choose a month</h3><div class="guide-months">'+values.map((v,i)=>'<button data-month-index="'+i+'" aria-current="'+(i===m)+'" '+(Number.isFinite(v)?'':'disabled')+'>'+dateLabel(local(y,i,1),{month:'short'})+'<b>'+(Number.isFinite(v)?Math.round(v):'—')+'</b><i style="width:'+(v||0)*.88+'%"></i></button>').join('')+'</div></article>';
   }
+  if(mode!=='year'){
+   const ranks=X.ranks.reference[monthIndex.get(key(date).slice(0,7))];
+   const ordered=ranks.map((rank,i)=>({rank,i})).sort((a,b)=>b.rank-a.rank);
+   const row=({rank,i})=>'<button class="guide-rank" data-focus="'+(i+1)+'">'+topics[i+1]+'<span><i style="width:'+rank+'%"></i></span><b>'+Math.round(rank)+'</b></button>';
+   body+='<article class="guide-card"><h3>Life areas in '+dateLabel(date,{month:'long'})+'</h3><p class="guide-muted">Select an area to follow its monthly rank.</p>'+row(ordered[0])+row(ordered.at(-1))+
+    '<details><summary>Show the other eight areas</summary>'+ordered.slice(1,-1).map(row).join('')+'</details></article>';
+  }
+  body+='<article class="guide-card"><h3>Dig deeper</h3>'+action('detail="chart"','Five dimensions and trends for '+y)+action('detail="method"','How the model works and where it falls short')+'</article>';
   $('guide-body').innerHTML=body;
  }
  $('guide-body').onclick=e=>{
   const target=e.target.closest('button');if(!target)return;
-  if(target.dataset.day){date=clamp(new Date(target.dataset.day+'T12:00'));show('day')}
+  if(target.dataset.detail){
+   const back=$('guide-back'),position=scrollY;
+   switchTab('dimensions');
+   back.hidden=false;back.textContent='‹ Back to '+(mode==='day'?'reading':mode==='month'?monthYear(date):date.getFullYear());
+   back.onclick=()=>{switchTab('guide');target.focus({preventScroll:true});window.scrollTo(0,position)};
+   $('page-dimensions').dispatchEvent(new CustomEvent('consult',{detail:{date,section:target.dataset.detail}}));
+  }
+  else if(target.dataset.focus){area.value=target.dataset.focus;show(mode)}
+  else if(target.hasAttribute('data-open-year'))show('year');
+  else if(target.dataset.plan){date=clamp(new Date(target.dataset.plan+'T12:00'));show('month')}
+  else if(target.dataset.day){date=clamp(new Date(target.dataset.day+'T12:00'));show('day')}
   else if(target.dataset.monthIndex!==undefined){date=clamp(shifted(date.getFullYear(),+target.dataset.monthIndex));show('month')}
  };
  picker.onchange=()=>{if(picker.value)date=clamp(new Date(picker.value+'T12:00'));renderGuide()};
@@ -1667,6 +1728,7 @@ setWindow(0,idx('2081-12'),false);selectPair('Mercury','Rahu');renderCards();val
  $('guide-now').onclick=()=>{date=clamp(today());renderGuide()};
  $('guide-prev').onclick=()=>{date=step(-1);renderGuide()};
  $('guide-next').onclick=()=>{date=step(1);renderGuide()};
+ $('guide-plan').onclick=()=>show(mode==='year'?'year':'month');
  document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>show(btn.dataset.view));
  show('day');
 })();
