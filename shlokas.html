@@ -197,8 +197,39 @@ input.targetinput,select#pick{font-size:16px}
 .verseLine .roman,.verse .iast{font:italic 18px/1.55 Georgia,serif;color:#685040}
 .verseLine p,.verseLine .roman{margin:5px 0;text-align:left;line-height:1.55}
 .verseLine .lineMeaning{margin-top:12px;font-weight:bold}
+@media(max-width:1000px){header nav{gap:2px}header nav button{padding:9px 6px}}
+@media(max-width:760px){header{height:auto;flex-direction:column;gap:8px;padding:12px 0}}
+@media(max-width:460px){header nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%}header nav button{font-size:14px;padding:9px 0}}
+.lifeStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.lifeStats .box{padding:18px;text-align:center}
+.lifeStats b,.ledgerRow b{display:block;font:32px Georgia;color:var(--red);overflow-wrap:anywhere}
+.lifetime h2{font-size:30px;margin:6px 0}
+.lifetime .homeCols{align-items:start;margin:0}
+.lifetime .sub{margin:7px 0}
+.ledgerRow,.actions,.backup{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.ledgerRow{padding:8px 0;overflow-wrap:anywhere}
+.ledgerRow button{text-align:left;padding:6px 0}
+.ledgerRow b{font-size:22px}
+.achievement{border-top:1px solid var(--line);padding:6px 0}
+.achievement progress{margin:0 0 4px}
+.achievement progress::-webkit-progress-value{background:#47725a}
+.actions,.backup{flex-wrap:wrap}
+.actions{justify-content:flex-start;gap:7px}
+.actions button,.syncDialog button,.syncDialog select,.syncDialog input,.lifetime select{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;max-width:100%}
+.lifetime summary b{float:right}
+.lifetime details{margin-top:12px;padding-top:11px}
+#periods,#totals{max-height:65vh;overflow:auto;margin-top:10px;padding:0 5px}
+#historyMessage:empty{display:none}
+.syncDialog{color:inherit;background:#fffdf9;width:min(92vw,530px);padding:22px;border:1px solid var(--line);border-radius:18px}
+.syncDialog::backdrop{background:#2f1d1666}
+.syncDialog a{color:var(--red)}
+.syncDialog label,.syncDialog select{display:block;margin:9px 0}
+.syncDialog .stack>*{min-width:0;overflow-wrap:anywhere}
+.syncDialog #preview{max-height:38vh;overflow:auto}
+.syncDialog #preview p{margin:6px 0}
+@media(max-width:760px){.lifeStats{grid-template-columns:1fr 1fr;gap:8px}.lifeStats .box{padding:10px}.lifeStats .box:first-child{grid-column:1/-1}.actions button{font-size:14px}.lifetime .row{flex-wrap:wrap}}
 </style></head><body>
-<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Home</button><button data-page="3">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button></nav></header>
+<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Home</button><button data-page="3">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button><button data-page="5">Lifetime</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
 <footer id="foot"></footer>
 <template id="gayatriTexts">
@@ -766,14 +797,22 @@ const dakshinaNama = {slot:22,goal:11,name:'Dakshinamurti',source:'Nāma mantra 
  reflection:'Dakshinamurti is contemplated as a teacher through silence. After the eleventh repetition, leave a short space before reading or speaking. In the spirit of Dṛg Dṛśya Viveka, notice a thought and then ask what is aware of that thought. Allow the question to stand for a moment.',
  chart:'Your 5th lord Jupiter and 9th lord Moon share Libra in the 12th. Learning, teachers and time in retreat meet in this placement. Jupiter also aspects Mercury in Aquarius. Try a quiet interval between receiving a teaching and explaining it to someone else.',
  basis:'BPHS 34.35 identifies Jupiter and the Moon as benefic for Scorpio rising. The connection to Dakshinamurti and this elevenfold practice is your devotional interpretation.',ref:34};
-const dailyJapa = [
- {slot:20,goal:3,name:'Yoga Narasimhar',source:'Nāma mantra · Personal invocation',
+const narasimhaNama = {slot:20,goal:3,name:'Yoga Narasimhar',source:'Nāma mantra · Personal invocation',
  dev:'ॐ श्री योगनृसिंहाय नमः',roman:'Om Śrī Yoga Nṛsiṃhāya Namaḥ',
  meaning:'I bow to the revered Narasimha in the stillness of yoga.',
  words:[['Oṃ · Śrī','The opening sound and an honorific expressing reverence and auspiciousness.'],['Yoga Nṛsiṃhāya','Nṛ means human and siṃha means lion. The ending -āya directs the salutation to Narasimha, here contemplated in meditation.'],['Namaḥ','A bow of respect. The gesture can also express a willingness to set pride aside.']],
  reflection:'The name brings two images together. The lion suggests the strength to protect, while the seated yogi can remain still. Begin the round by remembering a situation that needs courage. Let the second and third repetitions give you time to decide whether it calls for action, patience or both.',
  chart:'Mars rules your Scorpio ascendant and your 6th house of conflict and effort. It shares Virgo in the 11th with Saturn. When a group disagreement feels urgent, this pairing offers a personal way to contemplate courage with restraint.',
- basis:'Your choice of Yoga Narasimhar opens this sequence. The chart analogy and three repetitions are personal devotional choices.'},
+ basis:'Your choice of Yoga Narasimhar opens this sequence. The chart analogy and three repetitions are personal devotional choices.'};
+const dailyJapa = [
+ {slot:43,goal:3,name:'Yoga Narasimhar · Ugram Vīram',source:'Nṛsiṃha Mantrarāja · Kuladaivam',
+ dev:'उग्रं वीरं महाविष्णुं<br>ज्वलन्तं सर्वतोमुखम् ।<br>नृसिंहं भीषणं भद्रं<br>मृत्युमृत्युं नमाम्यहम् ॥',
+ roman:'ugraṃ vīraṃ mahāviṣṇuṃ<br>jvalantaṃ sarvatomukham<br>nṛsiṃhaṃ bhīṣaṇaṃ bhadraṃ<br>mṛtyumṛtyuṃ namāmy aham',
+ meaning:'I bow to Narasimha, the fierce and heroic Mahavishnu, blazing and facing every direction, formidable and auspicious, the death of death itself.',
+ words:[['Namāmi aham','“I bow.” The verb comes at the end. All the preceding descriptions tell us to whom the speaker bows.']],
+ reflection:'As you begin your family prayers, picture Yoga Narasimhar seated in stillness. The verse describes his power. The seated form gives you a way to contemplate how to hold that power calmly. With each repetition, recall a moment that calls for courage, consider whom you wish to protect, then pause before acting.',
+ chart:narasimhaNama.chart,
+ basis:'Three repetitions open your Kuladaivam practice. The verse addresses Narasimha. The meditative form and chart connection are personal devotional choices. <a href="https://sanskritdocuments.org/doc_vishhnu/lakShmInRRisiMhasuprabhAtam.html">Sanskrit text · Opening verses of Śrī Lakṣmīnṛsiṃha Suprabhātam</a>.'},
  {slot:21,goal:3,name:'Angala Parameshwari',source:'Nāma mantra · Family devotion',
  dev:'ॐ श्री अङ्गालपरमेश्वर्यै नमः',roman:'Om Śrī Aṅgāla Parameśvaryai Namaḥ',
  meaning:'I bow to the revered Mother Angala Parameshwari, the supreme Goddess.',
@@ -805,16 +844,16 @@ const dailyJapa = [
  words:[['Bhadrakālyai vidmahe','May we know Bhadrakali. Bhadra carries the sense of auspiciousness or welfare. The opening names the form of the Mother you seek to know.'],['Mahākālyai dhīmahi','We meditate upon Mahakali, the great Kali. Having named the Mother, the devotee rests attention on her.'],['Tanno Kālī pracodayāt','May Kali inspire us. “Illuminate our intellect” expresses the devotional sense of that request. The word for intellect is explicit in the Vedic Gayatri and understood here by analogy.']],
  reflection:'Your devotion to Kodungallur Bhagavathy gives the prayer its personal address. The first phrase asks to know her, the second dwells on her, and the last asks to be guided. When you turn to the Mother for protection, consider also asking for the clarity to recognize what actually needs protecting.',
  chart:'The Moon rules your 9th house of devotion and joins your 5th lord Jupiter in Libra. Venus rules Libra and aspects Cancer, your 9th house. This is a personal way to connect your devotion to the Mother with the cultivation of discernment.',
- basis:'This Bhadrakali prayer is a personal devotional choice. BPHS 58.19 mentions Durga japa without specifying this Gayatri. Keep both Gayatris in your round.',ref:58},
+ basis:'This Bhadrakali prayer is a personal devotional choice. BPHS 58.19 mentions Durga japa without specifying this Gayatri. Keep Bhagavathy alongside Savitri and Dakshinamurti in your round.',ref:58},
  siddharNotes(byPlanet.Mercury),siddharNotes(byPlanet.Ketu)
 ];
 let tab=4,selected=26,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
-const countSlots=1+Math.max(...bySlot.keys());
+const countSlots=1+Math.max(...bySlot.keys(),...dailyJapa.map(j=>j.slot));
 function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||'[]');counts=Array.from({length:countSlots},(_,i)=>Number.isSafeInteger(a[i])&&a[i]>=0?a[i]:0);targets=JSON.parse(localStorage.getItem('sadhana.targets.v2')||'{}')||{}}catch{counts=Array(countSlots).fill(0);saved=false}}
 read();
-const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??(i===22?11:i===35?1:0);
+const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??(i===20?3:i===22?11:i===35?1:0);
 const btn=(i,label)=>`<button data-p="${i}">${label||titleFor(i)} →</button>`;
-function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference','Daily japa','My sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources','Eight mantras · 72 repetitions','Three families · 72 repetitions · One stotra'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
+function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference','Daily japa','My sādhanā','Lifetime sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources','Eight mantras · 72 repetitions','Three families · 72 repetitions · One stotra','Practice history · Milestones · Backups'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
 // Existing storage positions 0–26 are shared with Daily Japa. New readings
 // have fixed positions so changing display order never moves a saved count.
 const families=[
@@ -823,7 +862,7 @@ const families=[
  {title:'Gayatri Mantras',icon:1,groups:[
  ['Daily',[32,5,23]],['Deity Gayatris',[27,28,29,30,31,33,34]]]},
  {title:'Deity Mantras & Stotras',icon:4,groups:[
- ['Ganapati',[35,4]],['Vishnu & Narasimha',[20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
+ ['Ganapati',[35,4]],['Vishnu & Narasimha',[43,20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
  ['Devi',[21,2,19,1,16]],['Surya',[17]]]}
 ];
 const gayatriIDs={5:'savitri',23:'bhagavathy',27:'murugan',28:'durga',29:'yoga-narasimha',30:'angala-parameshwari',31:'shiva',32:'dakshinamurti',33:'lakshmi',34:'ganesha'};
@@ -840,6 +879,7 @@ const gayatriStudy={
 const roundFor=slot=>dailyJapa.find(j=>j.slot===slot);
 const inFamily=f=>f.groups.flatMap(([,ids])=>ids);
 function titleFor(id){
+ if(id===20)return 'Yoga Narasimhar · Nāma mantra';
  if(id===22)return 'Dakshinamurti · Nāma mantra';
  if(bySlot.has(id))return bySlot.get(id).name;
  if(id===35)return 'Ucchishta Ganapathi Stotra';
@@ -851,7 +891,7 @@ function titleFor(id){
 function home(){
  const [md,ad]=path(Date.now());
  const lists=[
- ['Kuladaivam','Begin with your family invocations, Yoga Narasimhar and Angala Parameshwari.',[20,21]],
+ ['Kuladaivam','Begin with your family invocations, Yoga Narasimhar and Angala Parameshwari.',[43,21]],
  ['Lifelong foundation','Pray to Dakshinamurti before work. Keep Savitri for discernment and Maha Mrityunjaya for release across every Mahadasha.',[32,5,6]],
  ['Lifelong devotion','Your connection to Kodungallur Bhagavathy gives this prayer to Bhadrakali a permanent place alongside Savitri.',[23]],
  ['Planetary practice',md.p==='Mercury'?'Budha is primary in Mercury Mahadasha. Keep Ketu as the secondary chart-specific practice.':md.p==='Ketu'?'Review Ketu as the primary emphasis with your teacher. Your saved round remains unchanged.':'Review the emphasis with your teacher at this transition. Your two prescribed counts stay in place.',md.p==='Ketu'?[25,26]:[26,25]],
@@ -922,7 +962,7 @@ function progress(){
  }
 }
 function extraText(id){
- const j=id===22?dakshinaNama:roundFor(id);
+ const j=id===20?narasimhaNama:id===22?dakshinaNama:roundFor(id);
  if(j)return `<div class="reason"><h3>${j.tamil?'Contemplation':'Meaning'}</h3><p>${j.meaning}</p><dl>${j.words.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl><h3>Commentary</h3><p>${j.reflection}</p><div class="natal"><h3>How this applies to your chart</h3><p>${j.chart}</p><p>${j.basis} ${j.ref?link(j.ref):''}</p></div></div>`;
  return '';
 }
@@ -932,6 +972,12 @@ studyWords.bhagavathy=[
 ];
 // Each pair follows the Sanskrit and IAST line breaks in the reading template.
 const lineNotes={
+ narasimha:[
+ ['The fierce, heroic Mahavishnu,','Ugraṃ conveys an intensity that commands awe. Vīraṃ describes the valiant one. Mahāviṣṇuṃ identifies this protector as Vishnu himself.'],
+ ['blazing, facing every direction,','Jvalantam evokes a living flame. Sarvato means “on every side” and mukha means “face.” Imagine a guardian attentive to every approach.'],
+ ['Narasimha, formidable and auspicious,','Nṛsiṃham names the man-lion. Bhīṣaṇam describes the awe he inspires, while bhadram speaks of the good he brings. The same strength can frighten a threat and comfort someone seeking shelter.'],
+ ['the death of death itself, to whom I bow.','Mṛtyu appears twice in a compound. Death itself is pictured as meeting its end. Namāmy aham joins namāmi and aham, bringing the verse to a personal act of reverence.']],
+
  savitri:[
  ['Om. Earth, the middle realm and heaven.','These opening utterances place the prayer in the three worlds. The Rigvedic verse itself begins on the next line.'],
  ['That most worthy light of Savitṛ…','Tat points ahead to the radiance named in the next line. Savitṛ is the divine impeller, and vareṇyam describes what is worthy of choosing.'],
@@ -975,10 +1021,11 @@ const lineNotes={
  ['May Kali inspire us.','Pracodayāt asks for inspiration or guidance. “Illuminate our understanding” conveys a devotional reading alongside the Vedic Gayatri.']]
 };
 function lineReading(id){
- const key=gayatriIDs[id];
+ const key=id===43?'narasimha':gayatriIDs[id];
  if(!key)return '';
  const verse=document.createElement('div');
- verse.innerHTML=study(id);
+ const j=roundFor(id);
+ verse.innerHTML=id===43?`<div class="sanskrit">${j.dev}</div><div class="iast">${j.roman}</div>`:study(id);
  const lines=selector=>verse.querySelector(selector).innerHTML.split(/<br\s*\/?>/i).map(s=>s.trim());
  const sa=lines('.sanskrit'),iast=lines('.iast');
  return `<section class="lineStudy"><h3>Line by line</h3>${lineNotes[key].map(([meaning,note],i)=>`
@@ -1027,7 +1074,7 @@ function familyArticle(){
    dailyInfo:roundFor(selected)?'<small>Daily japa · 11 repetitions</small>':'',
    additional:`<div class="reason"><h3>Contemplation</h3><p>${j.meaning}</p></div>${siddharPanel(x,path(Date.now()).map(d=>d.p),'Today')}`};
  }
- const id=selected,j=id===22?dakshinaNama:roundFor(id),g=gayatriIDs[id],p=practices[id];
+ const id=selected,j=id===20?narasimhaNama:id===22?dakshinaNama:roundFor(id),g=gayatriIDs[id],p=practices[id];
  const title=titleFor(id);
  const source=g?(id===23?j.source:$('gayatriTexts').content.getElementById(g).querySelector('.category').textContent):
  id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'';
@@ -1439,11 +1486,274 @@ function daily(){
         }
       });
 
-function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.page===tab));banner();[practice,timing,reference,daily,home][tab]()}
+// Stable slot numbers keep older practices separate from their successors.
+const historyPrefix='sadhana.v1.',syncBase='sadhana.github.base.v1',milestones=[1008,10008,100000];
+const retired={0:'Brihaspati',3:'Surya',7:'Chandra',8:'Mangala',9:'Budha',10:'Shukra',11:'Shani',12:'Rahu',13:'Ketu'};
+const historyName=i=>retired[i]?retired[i]+' · archived':titleFor(i);
+const numberText=n=>n.toLocaleString('en-US');
+const historySum=row=>row.reduce((a,n)=>a+n,0);
+const zeroRow=()=>Array(countSlots).fill(0);
+function checkedDays(data){
+ if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Expected dated count records.');
+ const days={};
+ for(const date of Object.keys(data).sort()){
+  const row=data[date];
+  if(!/^\d{4}-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||
+     !Array.isArray(row)||row.length>countSlots||row.some(n=>!Number.isSafeInteger(n)||n<0||n>1e9))
+   throw Error('Invalid date or count. Check the backup format.');
+  days[date]=Object.assign(zeroRow(),row);
+ }
+ return days;
+}
+function localDays(){
+ const days={};
+ for(const key of Object.keys(localStorage)){
+  if(key.startsWith(historyPrefix))days[key.slice(historyPrefix.length)]=JSON.parse(localStorage.getItem(key));
+ }
+ return checkedDays(days);
+}
+function encodeDays(days){return JSON.stringify({format:'sadhana-counts-v1',days})}
+function decodeDays(text){
+ const data=JSON.parse(text);
+ if(data?.format!=='sadhana-counts-v1'||Object.keys(data).length!==2)throw Error('Use a Sādhanā counts backup.');
+ return checkedDays(data.days);
+}
+const dayIndex=d=>Date.parse(d)/86400000;
+function historyStats(days){
+ const dates=Object.keys(days).filter(d=>d<=day&&historySum(days[d])).sort();
+ const totals=zeroRow();
+ let run=0,best=0,previous=-Infinity,complete=0;
+ for(const date of dates){
+  const row=days[date],index=dayIndex(date);
+  row.forEach((n,i)=>totals[i]+=n);
+  run=index===previous+1?run+1:1;
+  best=Math.max(best,run);previous=index;
+  // Older routines used Rahu and the shorter Dakshinamurti invocation.
+  if(dailyJapa.every(j=>Math.max(row[j.slot],j.slot===43?row[20]:j.slot===32?row[22]:j.slot===26?row[24]:0)>=j.goal))complete++;
+ }
+ return {dates,totals,complete,best,current:dayIndex(day)-previous<=1?run:0};
+}
+function historyRows(row){
+ return row.map((n,i)=>n?`<div class="ledgerRow"><span>${historyName(i)}</span><b>${numberText(n)}</b></div>`:'').join('');
+}
+function periodHistory(days,dates){
+ const length=+$('scale').value,periods={};
+ for(const date of dates){
+  const key=date.slice(0,length),row=periods[key]??=zeroRow();
+  days[date].forEach((n,i)=>row[i]+=n);
+ }
+ $('periods').innerHTML=Object.keys(periods).reverse().map(key=>{
+  const label=length===4?key:new Date(key+(length===7?'-01':'')).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',year:'numeric',day:length===10?'numeric':undefined});
+  const row=periods[key];
+  return `<details><summary>${label} <b>${numberText(historySum(row))}</b></summary>${historyRows(row)}</details>`;
+ }).join('')||'<p>Record a repetition or restore a backup to begin.</p>';
+}
+function lifetime(){
+ let days,issue='';
+ try{days=localDays()}catch{days={};issue='Could not read the full history. Check browser storage before syncing.'}
+ if(!saved){days[day]=counts;issue='Session counts may be unsaved. Download a copy before leaving.'}
+ const {dates,totals,complete,best,current}=historyStats(days);
+ const total=historySum(totals),lastSync=readSyncTime(days);
+ $('view').innerHTML=`<div class="stack lifetime">
+ <div class="lifeStats">${[[total,'Total counts'],[dates.length,'Practice days'],[current,'Current streak'],[best,'Best streak'],[complete,'Full japa days']].map(([n,label])=>`<div class="box"><b>${numberText(n)}</b><small>${label}</small></div>`).join('')}</div>
+ <section class="box backup"><div><h3>Keep your counts safe</h3><p class="sub" id="syncStamp">${issue||lastSync}</p></div>
+ <div class="actions"><button id="download">Download JSON</button><button id="restore">Restore</button><input type="file" hidden id="backupFile" accept=".json,application/json"><button id="cloud" class="primary">Sync with GitHub</button></div>
+ <p id="historyMessage" role="status"></p></section>
+ <div class="homeCols"><section class="box"><div class="kicker">Across all days</div><h2>Mantra milestones</h2>
+ <p class="sub">Each repetition counts, including extras. A complete reading counts once. Milestones are personal markers.</p>
+ <div id="totals">${totals.map((n,i)=>[i,n]).filter(([i,n])=>n||!retired[i]).sort((a,b)=>b[1]-a[1]).map(([i,n])=>{
+ const next=milestones.find(m=>m>n);
+ return `<div class="achievement"><div class="ledgerRow">${retired[i]?historyName(i):btn(i,historyName(i))}<b>${numberText(n)}</b></div>
+ ${n?`<progress max="${next||100000}" value="${Math.min(n,100000)}" aria-label="${historyName(i)} milestone"></progress><small>${milestones.filter(m=>m<=n).map(m=>'✓ '+numberText(m)+' · ').join('')}${next?numberText(next-n)+' to '+numberText(next):'All milestones reached'}</small>`:''}</div>`;
+ }).join('')}</div></section>
+ <section class="box"><div class="row"><h3>History</h3><select id="scale" aria-label="History period"><option value="10">Daily</option><option value="7">Monthly</option><option value="4">Yearly</option></select></div>
+ <p class="sub">Pacific time · Open a period for its breakdown.</p>
+ <details><summary>How days are counted</summary><p>Any recorded practice keeps your streak going. A streak through yesterday stays active until today ends. A full japa day meets all eight daily goals, including the older Narasimhar, Dakshinamurti or Rahu rounds in their respective places. The Ganapathi stotra is separate.</p></details>
+ <div id="periods"></div></section></div></div>`;
+ $('scale').onchange=()=>periodHistory(days,dates);
+ periodHistory(days,dates);
+ $('download').onclick=()=>{
+  try{
+   const copy=localDays();if(!saved)copy[day]=counts;
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([encodeDays(copy)],{type:'application/json'}));
+   a.download='sadhana-'+day+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   $('historyMessage').textContent='Keep this file private. It contains dated counts for every practice.';
+  }catch{$('historyMessage').textContent='Could not export the history. Check browser storage.'}
+ };
+ $('restore').onclick=()=>$('backupFile').click();
+ $('backupFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  try{const incoming=decodeDays(await file.text());if(tab===5)openBackup(incoming)}
+  catch{if(tab===5)$('historyMessage').textContent='Invalid Sādhanā backup. No counts changed.'}
+ };
+ $('cloud').onclick=()=>openBackup();
+}
+// A backup represents dated totals, never increments. Merge each slot independently.
+function planCounts(local,incoming,base,cloud){
+ const days=checkedDays(local),conflicts=[];
+ for(const [date,row] of Object.entries(incoming)){
+  const dest=days[date]??=zeroRow();
+  row.forEach((remote,i)=>{
+   const here=dest[i],before=base[date]?.[i]??0;
+   if(!local[date]){dest[i]=remote;return}
+   if(here===remote||remote===before)return;
+   if(here===before)dest[i]=remote;
+   else conflicts.push({date,i,here,remote});
+  });
+ }
+ if(cloud&&Object.keys(base).some(d=>!incoming[d]))throw Error('A synced date is missing on GitHub. Download a local backup and inspect the remote file before continuing.');
+ return {days:checkedDays(days),conflicts};
+}
+const privateRepo='https://api.github.com/repos/prasxanth/sadhana-private';
+const countsPath='/contents/counts.json';
+function readSyncTime(days){
+ try{
+  const last=JSON.parse(localStorage.getItem(syncBase));
+  if(last?.time){
+   const changed=encodeDays(days)!==encodeDays(checkedDays(last.days));
+   return (changed?'Unsynced changes · ':'')+'Last GitHub sync · '+full(last.time)+' PT';
+  }
+ }catch{}
+ return 'Saved in this browser. Sync or download a backup before switching devices.';
+}
+async function github(token,path='',body=null){
+ const res=await fetch(privateRepo+path,{method:body?'PUT':'GET',cache:'no-store',redirect:'error',credentials:'omit',
+ headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},
+ body:body?JSON.stringify(body):undefined});
+ if(res.status===404&&path===countsPath&&!body)return null;
+ if(!res.ok)throw Error([409,422].includes(res.status)?'GitHub changed. Review again before syncing.':'GitHub request failed ('+res.status+'). Check your connection, repository and token permissions.');
+ return res.json();
+}
+async function fetchPrivate(token){
+ const repo=await github(token);
+ if(repo.private!==true||repo.visibility!=='private'||repo.full_name!=='prasxanth/sadhana-private'||repo.default_branch!=='main')
+  throw Error('Sync requires the private sadhana-private repository on main.');
+ const file=await github(token,countsPath);
+ if(!file)return {sha:null,days:{}};
+ if(!file.sha||file.encoding!=='base64'||!file.content)throw Error('Cannot read the full GitHub backup. Download a local copy.');
+ return {sha:file.sha,days:decodeDays(atob(file.content))};
+}
+function storeHistory(local,days,cloud){
+ const undo=[];
+ try{
+  for(const [d,row] of Object.entries(days)){
+   if(JSON.stringify(local[d])===JSON.stringify(row))continue;
+   const key=historyPrefix+d;
+   undo.push([key,localStorage.getItem(key)]);
+   localStorage.setItem(key,JSON.stringify(row));
+  }
+  if(cloud)localStorage.setItem(syncBase,JSON.stringify({time:Date.now(),days}));
+ }catch{
+  for(const [k,v] of undo.reverse())v===null?localStorage.removeItem(k):localStorage.setItem(k,v);
+  throw Error('Storage is full. Download a backup and review again.');
+ }
+ read();
+}
+function openBackup(imported){
+ const cloud=!imported,dialog=document.createElement('dialog');
+ dialog.className='syncDialog';dialog.setAttribute('aria-labelledby','backupHeading');
+ dialog.innerHTML=`<div class="stack"><h3 id="backupHeading">${cloud?'Private GitHub sync':'Restore counts'}</h3>
+ ${cloud?`<p>Sync dated totals with <b>prasxanth/sadhana-private</b>. Anyone with repository access can read them. Sync before and after practising on another device. Your token is cleared when this dialog closes.</p>
+ <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a fine-grained token</a> for just this repository. Give Contents read and write access.</p>
+ <input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="GitHub token" aria-label="GitHub token">
+ <button class="primary" id="review">Review changes</button>`:'<p>New counts will be added. Entries missing from the file stay on this device.</p>'}
+ <div id="preview"></div><p id="syncStatus" role="status"></p>
+ <div class="actions"><button id="cancelSync">Cancel</button><button hidden id="apply" class="primary">${cloud?'Sync counts':'Restore counts'}</button></div></div>`;
+ document.body.append(dialog);
+ const secret=$('secret'),status=$('syncStatus'),preview=$('preview'),apply=$('apply'),cancel=$('cancelSync'),review=$('review');
+ let busy=false,plan;
+ const clear=()=>{if(secret)secret.value='';plan=null};
+ dialog.onclose=()=>{clear();dialog.remove()};
+ dialog.oncancel=e=>{if(busy)e.preventDefault()};
+ cancel.onclick=()=>dialog.close();
+ dialog.showModal();
+ function resetReview(){
+  plan=null;apply.hidden=true;preview.replaceChildren();status.textContent='';
+ }
+ async function run(task){
+  if(busy)return;
+  busy=true;cancel.disabled=apply.disabled=true;
+  if(cloud)secret.disabled=review.disabled=true;
+  try{await task()}catch(err){
+   resetReview();clear();
+   status.textContent=err instanceof SyntaxError?'Unreadable backup. Check the source file.':err instanceof TypeError?'Could not connect. Review again when online.':err.message;
+  }finally{
+   busy=false;cancel.disabled=apply.disabled=false;
+   if(cloud)secret.disabled=review.disabled=false;
+  }
+ }
+ async function prepare(){
+  resetReview();
+  if(!saved)throw Error('Device storage is unavailable. Download a backup before continuing.');
+  if(cloud&&!secret.value.trim())throw Error('Enter a token to review your private backup.');
+  status.textContent='Reading counts…';
+  const remote=cloud?await fetchPrivate(secret.value.trim()):{days:imported};
+  const local=localDays(),baseline=cloud?localStorage.getItem(syncBase):null;
+  const base=baseline?checkedDays(JSON.parse(baseline).days):{};
+  const {days,conflicts}=planCounts(local,remote.days,base,cloud);
+  plan={days,conflicts,local,baseline,remote};
+  const tally=data=>numberText(Object.values(data).reduce((sum,row)=>sum+historySum(row),0));
+  preview.innerHTML=`<p>Device · ${tally(local)} counts<br>${cloud?'GitHub':'File'} · ${tally(remote.days)} counts</p>
+  ${conflicts.map(({date,i,here,remote},k)=>`<label>${date} · ${historyName(i)}
+  <select id="choice${k}"><option value="">Choose total…</option><option value="${here}">Device · ${here}</option><option value="${remote}">${cloud?'GitHub':'File'} · ${remote}</option><option value="edit">Enter combined total</option></select>
+  <input id="manual${k}" type="number" min="0" max="1000000000" placeholder="Total" aria-label="Combined count" hidden></label>`).join('')}
+  <div id="diffCounts"></div>`;
+  function showDiff(){
+   let pending=false;
+   conflicts.forEach(({date,i},k)=>{
+    const choice=$('choice'+k).value,field=$('manual'+k);
+    field.hidden=choice!=='edit';
+    const value=field.hidden?choice:field.value;
+    if(!value||!Number.isSafeInteger(+value)||+value<0||+value>1e9)pending=true;
+    else days[date][i]=+value;
+   });
+   apply.hidden=pending;
+   const changes=[];
+   for(const [date,row] of Object.entries(days))row.forEach((n,i)=>{
+    const a=local[date]?.[i]||0,b=remote.days[date]?.[i]||0;
+    if(n!==a||cloud&&n!==b)changes.push(`<p>${date} · ${historyName(i)}<br>Device ${a}${cloud?' · GitHub '+b:''} → ${n}</p>`);
+   });
+   $('diffCounts').innerHTML=pending?'':`<details><summary>${changes.length} changes</summary>${changes.join('')}</details>`;
+   status.textContent=pending?'Choose a total for each difference. Count shared repetitions only once.':tally(days)+' counts after '+(cloud?'sync on both sides.':'restore on this device.');
+  }
+  preview.oninput=preview.onchange=showDiff;showDiff();
+ }
+ if(cloud){secret.oninput=resetReview;review.onclick=()=>run(prepare)}else run(prepare);
+ apply.onclick=()=>run(async()=>{
+  const {local,remote,days,baseline}=plan;
+  function assertFresh(){
+   if(encodeDays(localDays())!==encodeDays(local)||cloud&&localStorage.getItem(syncBase)!==baseline)
+    throw Error('Device counts changed. Review again.');
+  }
+  assertFresh();
+  if(cloud){
+   status.textContent='Checking GitHub…';
+   const latest=await fetchPrivate(secret.value.trim());
+   if(latest.sha!==remote.sha)throw Error('GitHub changed. Review again.');
+   assertFresh();
+   const payload=encodeDays(days);
+   if(payload!==encodeDays(remote.days)){
+    if(payload.length>1000000)throw Error('Backup exceeds sync size. Download JSON instead.');
+    const result=await github(secret.value.trim(),countsPath,{message:'Save daily counts',branch:'main',content:btoa(payload),...(latest.sha?{sha:latest.sha}:{})});
+    const verified=await fetchPrivate(secret.value.trim());
+    if(!result.commit?.sha||!verified.sha||verified.sha!==result.content?.sha||encodeDays(verified.days)!==payload)
+     throw Error('Could not verify the GitHub update. Review again before retrying.');
+   }
+   assertFresh();
+  }
+  storeHistory(local,days,cloud);
+  clear();dialog.close();lifetime();banner();
+  $('historyMessage').textContent=cloud?'Private GitHub backup verified.':'Counts restored on this device.';
+ });
+}
+
+function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.page===tab));banner();[practice,timing,reference,daily,home,lifetime][tab]()}
 function go(i){tab=i;render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(+b.dataset.page));
 $('view').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.delta){change(+b.dataset.delta,+b.dataset.slot);return}if(b.dataset.tab!==undefined)go(+b.dataset.tab);if(b.dataset.p!==undefined){selected=+b.dataset.p;if(tab)go(0);else{practice();document.querySelector('.familyTabs').scrollIntoView({block:'start'})}}if(b.dataset.mode){mode=b.dataset.mode;if(mode==='manual')manual=path(live?Date.now():focusTime).map(x=>x.p);timing()}if(b.dataset.now){live=true;focusTime=Date.now();timing()}if(b.dataset.jump!==undefined){live=false;focusTime=+b.dataset.jump;timing()}if(b.dataset.step){let x=path(live?Date.now():focusTime)[3];live=false;focusTime=b.dataset.step==='1'?Math.ceil(x.e+1000):Math.floor(x.s-1000);timing()}};
 let last=path(Date.now()).map(x=>x.p).join('/');function refresh(){let n=path(Date.now()).map(x=>x.p).join('/');if(day!==today()){day=today();activeJapa=0;read();render()}else if(last!==n){last=n;if(tab===4||tab===0||tab===1&&mode==='date'&&live)render();else banner()}}
-window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('sadhana.'))return;read();if(!tab)progress();if(tab===3)updateJapa();if(tab===4)updateHome()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
+window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('sadhana.'))return;read();if(!tab)progress();if(tab===3)updateJapa();if(tab===4)updateHome();if(tab===5)lifetime()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
 
 </script></body></html>

@@ -15,6 +15,92 @@ for(const engine of [chromium,webkit]){
  const homeTotal=async n=>assert.equal(await p.innerText('#homeTotal'),n+' / 72 japa');
  await homeTotal(0);
  if(process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/sadhana-'+engine.name()+'.png'});
+ await p.click('.counterLine [data-p="43"]');
+ assert.equal(await p.locator('.verseLine').count(),4);
+ assert.match(await p.innerText('.readingBody'),/ugraṃ vīraṃ mahāviṣṇuṃ/);
+ await page(3);await p.click('#open0');
+ assert.match(await p.innerText('#reading'),/उग्रं वीरं महाविष्णुं/);
+ assert.equal(await p.innerText('#roundCount'),'0 / 3');
+ await p.click('#finish');await page(4);
+ await p.check('[data-complete="all"]');
+ await p.evaluate(()=>{
+  const prior=Array(27).fill(0);
+  prior[20]=prior[21]=3;
+  for(const i of [22,5,6,23,24,25])prior[i]=11;
+  localStorage.setItem('sadhana.v1.2026-12-27',JSON.stringify(prior));
+  localStorage.setItem('sadhana.v1.2026-12-26','[1008]');
+  localStorage.setItem('sadhana.v1.2025-11-03','[0,7]');
+ });
+ await page(5);
+ const stats=()=>p.locator('.lifeStats b').allTextContents();
+ assert.deepEqual(await stats(),['1,159','4','3','3','2']);
+ assert.match(await p.innerText('#totals'),/✓ 1,008/);
+ assert.equal(await p.locator('#periods details').count(),4);
+ for(const scale of ['7','4']){
+  await p.selectOption('#scale',scale);assert.equal(await p.locator('#periods details').count(),2);
+ }
+ for(const width of [320,390,768,1100]){
+  await p.setViewportSize({width,height:844});
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Lifetime '+width);
+  if(width===390&&process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/lifetime-'+engine.name()+'.png'});
+ }
+ const download=p.waitForEvent('download');
+ await p.click('#download');
+ const backup=await require('node:fs/promises').readFile(await (await download).path());
+ assert.equal(JSON.parse(backup).days['2026-12-28'][43],3);
+ await p.evaluate(()=>localStorage.clear());
+ await p.reload();await page(5);
+ const upload=buffer=>p.setInputFiles('#backupFile',{name:'backup.json',mimeType:'application/json',buffer});
+ await upload(Buffer.from('{"format":"sadhana-counts-v1","days":{"2026-02-30":[-1]}}'));
+ await p.waitForSelector('#historyMessage:not(:empty)');
+ assert.deepEqual(await stats(),['0','0','0','0','0']);
+ await upload(backup);await p.click('#apply');await p.waitForSelector('.syncDialog',{state:'detached'});
+ assert.deepEqual(await stats(),['1,159','4','3','3','2']);
+ let visibility='public',server=null,sha=0,puts=0;
+ await p.route('https://api.github.com/**',async route=>{
+  const req=route.request();
+  const respond=(json,status=200)=>route.fulfill({status,json,headers:{'access-control-allow-origin':'*','access-control-allow-headers':'Authorization, Content-Type','access-control-allow-methods':'PUT, GET'}});
+  if(req.method()==='OPTIONS')return respond({});
+  assert.equal(req.headers().authorization,'Bearer test-only');
+  if(req.url().endsWith('/sadhana-private'))return respond({private:visibility==='private',visibility,default_branch:'main',full_name:'prasxanth/sadhana-private'});
+  assert(req.url().endsWith('/contents/counts.json'));
+  if(req.method()==='PUT'){
+   const data=req.postDataJSON();
+   assert.equal(data.sha,sha?String(sha):undefined);
+   assert.equal(visibility,'private');server=JSON.parse(Buffer.from(data.content,'base64'));
+   puts++;sha++;return respond({commit:{sha:'test'},content:{sha:String(sha)}});
+  }
+  return server?respond({sha:String(sha),encoding:'base64',content:Buffer.from(JSON.stringify(server)).toString('base64')}):respond({},404);
+ });
+ const review=async()=>{await p.fill('#secret','test-only');await p.click('#review')};
+ const finishSync=async()=>{await p.click('#apply');await p.waitForSelector('.syncDialog',{state:'detached'})};
+ await p.click('#cloud');await review();
+ await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('requires the private'));
+ assert.equal(puts,0);assert.equal(await p.inputValue('#secret'),'');
+ visibility='private';await review();await finishSync();assert.equal(puts,1);
+ assert.equal(await p.evaluate(()=>{
+  const synced=localDays();
+  return planCounts({},synced,synced,true).days[day][43];
+ }),3);
+ assert(!await p.evaluate(()=>JSON.stringify(localStorage).includes('test-only')));
+ await page(4);await p.click('[data-slot="43"][data-delta="1"]');await page(5);
+ server.days['2026-12-28'][5]=12;sha++;
+ await p.click('#cloud');await review();await p.waitForSelector('#apply');sha++;
+ await p.click('#apply');
+ await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('GitHub changed'));
+ assert.equal(puts,1);
+ await review();await finishSync();assert.equal(puts,2);
+ assert.deepEqual(await p.evaluate(()=>[counts[43],counts[5]]),[4,12]);
+ assert.equal(server.days['2026-12-28'][43],4);
+ await page(4);await p.click('[data-slot="43"][data-delta="1"]');await page(5);
+ server.days['2026-12-28'][43]=7;sha++;
+ await p.click('#cloud');await review();await p.waitForSelector('#choice0');
+ assert(await p.isHidden('#apply'));
+ await p.selectOption('#choice0','edit');await p.fill('#manual0','8');await finishSync();
+ assert.equal(server.days['2026-12-28'][43],8);
+ await p.click('#cloud');await review();await finishSync();assert.equal(puts,3);
+ assert.deepEqual(errors,[]);
+ await p.evaluate(()=>localStorage.clear());await p.reload();await homeTotal(0);
  await p.tap('.counterLine [data-p="32"]');
  assert.match(await p.innerText('.readingBody .verse'),/ध्यानस्थाय/);
  await p.check('[data-complete="target"]');
@@ -40,7 +126,7 @@ for(const engine of [chromium,webkit]){
   localStorage.setItem('sadhana.targets.v2','{"5":27}');
  });
  await p.reload();await homeTotal(6);
- for(const id of [20,5,26,35])await p.click('[data-slot="'+id+'"][data-delta="1"]');
+ for(const id of [43,5,26,35])await p.click('[data-slot="'+id+'"][data-delta="1"]');
  await homeTotal(9);
  assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 33','1 / 17']);
  await page(3);assert.equal(await p.innerText('#dailyTotal'),'9 / 72');
@@ -59,8 +145,8 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(0);
  assert.deepEqual(await p.evaluate(()=>[counts[24],counts[35],target(5)]),[7,1,27]);
  const names=await p.evaluate(()=>families.flatMap(inFamily));
- assert.equal(new Set(names).size,34);
- assert.equal(names.length,34);
+ assert.equal(new Set(names).size,35);
+ assert.equal(names.length,35);
  const expected=[
   ['Sun','அம் ஹீம்','Am Heem'],
   ['Moon','ஹீம் உறீம்','Heem Ureem'],
