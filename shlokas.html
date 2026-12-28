@@ -117,25 +117,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .relevance p{margin-bottom:0}.chart-note{margin:0 0 14px;padding:0 0 12px;border:0}
 .chart-note summary{font-size:15px;font-weight:600}.chart-note .natal{margin-top:10px}
 @media(max-width:480px){.natal{padding:15px}.natal h3{font-size:22px}}
-.dailyGrid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px;align-items:start}
-.routine{padding:21px}.routine h3{font-size:22px}.routine button,.stepper button,#finish{color:var(--red);font-weight:600;font-size:14px;padding:10px}
-.routine button:disabled,.stepper button:disabled{opacity:.5;cursor:default}
-.tally{justify-content:start;gap:9px}.tally strong{font:32px Georgia;color:var(--red)}
-.routine progress{margin:11px 0}.routine>small{display:block;font-size:13px;margin-bottom:10px}
-.japaRow{display:flex;gap:5px;align-items:center;border-bottom:1px solid var(--line);padding:3px 0}
-.japaRow input{width:21px;height:21px;accent-color:var(--red);flex:none;cursor:pointer}
-.japaRow button{display:flex;align-items:center;justify-content:space-between;gap:6px;flex:1;text-align:left;min-height:46px;font:18px/1.25 Georgia;color:inherit}
-.japaRow button[aria-pressed=true]{background:#f9ead9;color:var(--red)}
-.japaRow small{font:13px system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
-.routine details{border:0;margin:0;font-size:14px}.routine details p{margin-top:9px}
+#dailyBar{margin:12px 0}
+#resetJapa,.stepper button,#finish,#backToRounds{color:var(--red);font-weight:600;font-size:14px;padding:10px}
+#resetJapa:disabled,.stepper button:disabled{opacity:.5;cursor:default}
+#rounds .row{flex-wrap:wrap}
+#rounds summary{font-size:14px}
+#readerHead{gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+#readerHead select{font-size:16px;max-width:100%;padding:10px;border:1px solid var(--line);background:#fffdf9}
+#reading .reason,.closing{max-width:760px;margin:20px auto 0}
+#reading .lineStudy{max-width:760px;margin-inline:auto}
+#reading .sanskrit,#peace .sanskrit{overflow-wrap:anywhere}
+.closing .counterLine{margin-block:14px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.closing h2{text-align:center;font-size:28px;margin:10px 0}
+.closing .kicker,.closing .sub{text-align:center}
 #reading{scroll-margin-top:10px;padding-top:15px}.stepper{margin-bottom:14px}
 #reading .controls{margin:22px auto 4px;gap:12px}#reading .primary{min-width:0;padding:14px 22px}
 #reading .primary:disabled{background:#45614b;cursor:default}#roundCount{font-variant-numeric:tabular-nums;white-space:nowrap}
 #reading .translation{font:20px/1.5 Georgia;color:#663021}#reading dt{font-weight:600;color:var(--red)}
 #reading dd{margin:3px 0 14px;color:#57483d;font-size:15px}
 #peace{grid-column:1/-1;background:#fcf3e6}#peace .sanskrit{margin:10px 0}#peace p{margin:10px auto 0;max-width:620px}
-@media(max-width:920px){.dailyGrid{grid-template-columns:310px minmax(0,1fr);gap:14px}.routine{padding:14px}}
-@media(max-width:840px){.dailyGrid{display:flex;flex-direction:column}.dailyGrid>.box{width:100%}.japaRow button{min-height:42px}.routine h3{font-size:21px}.dailyGrid .sanskrit{overflow-wrap:anywhere}}
 @media(max-width:700px){nav{width:100%;justify-content:center}nav button{padding:9px 8px;font-size:13px}#reading .controls{gap:8px}#reading .primary{padding:13px 14px}.stepper button{padding:10px 4px}}
 .tamilVerse{font:500 clamp(22px,2.3vw,30px)/1.75 'Tamil Sangam MN','Noto Sans Tamil','Nirmala UI',Latha,sans-serif;color:#752e21;margin:22px 0 8px}
 #reading .transcription{margin:12px auto 0;max-width:42ch}
@@ -182,7 +182,7 @@ input.targetinput,select#pick{font-size:16px}
 .tapCheck{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--red);font:600 14px system-ui;cursor:pointer}
 .tapCheck[hidden]{display:none}
 .tapCheck input{margin:0;accent-color:var(--red);width:21px;height:21px;cursor:pointer}
-.counterLine label,.japaRow label{justify-content:center;width:44px}
+.counterLine label{justify-content:center;width:44px}
 .counterLine button{min-height:44px}
 .counterLine span{white-space:nowrap}
 .counterLine .entryName{container-type:inline-size;min-width:0;white-space:nowrap}
@@ -211,7 +211,7 @@ input.targetinput,select#pick{font-size:16px}
 .verseLine .lineMeaning{margin-top:12px;font-weight:bold}
 @media(max-width:1000px){header nav{gap:2px}header nav button{padding:9px 6px}}
 @media(max-width:760px){header{height:auto;flex-direction:column;gap:8px;padding:12px 0}}
-@media(max-width:460px){header nav{display:grid;grid-template-columns:repeat(3,1fr);width:100%}header nav button{font-size:14px;padding:9px 0}}
+@media(max-width:460px){header nav{justify-content:space-evenly;gap:0}header nav button{font-size:clamp(11px,3.3vw,14px);padding:11px 2px;white-space:nowrap}}
 .lifeStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .lifeStats .box{padding:18px;text-align:center}
 .lifeStats b,.ledgerRow b{display:block;font:32px Georgia;color:var(--red);overflow-wrap:anywhere}
@@ -241,7 +241,7 @@ input.targetinput,select#pick{font-size:16px}
 .syncDialog #preview p{margin:6px 0}
 @media(max-width:760px){.lifeStats{grid-template-columns:1fr 1fr;gap:8px}.lifeStats .box{padding:10px}.lifeStats .box:first-child{grid-column:1/-1}.actions button{font-size:14px}.lifetime .row{flex-wrap:wrap}}
 </style></head><body>
-<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Home</button><button data-page="3">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button><button data-page="5">Lifetime</button></nav></header>
+<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button><button data-page="5">Lifetime</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
 <footer id="foot"></footer>
 <template id="gayatriTexts">
@@ -816,6 +816,13 @@ const narasimhaNama = {slot:20,goal:3,name:'Yoga Narasimhar',source:'Nāma mantr
  reflection:'The name brings two images together. The lion suggests the strength to protect, while the seated yogi can remain still. Begin the round by remembering a situation that needs courage. Let the second and third repetitions give you time to decide whether it calls for action, patience or both.',
  chart:'Mars rules your Scorpio ascendant and your 6th house of conflict and effort. It shares Virgo in the 11th with Saturn. When a group disagreement feels urgent, this pairing offers a personal way to contemplate courage with restraint.',
  basis:'Your choice of Yoga Narasimhar opens this sequence. The chart analogy and three repetitions are personal devotional choices.'};
+const angalaNama = {slot:21,goal:3,name:'Angala Parameshwari',source:'Nāma mantra · Family devotion',
+ dev:'ॐ श्री अङ्गालपरमेश्वर्यै नमः',roman:'Om Śrī Aṅgāla Parameśvaryai Namaḥ',
+ meaning:'I bow to the revered Mother Angala Parameshwari, the supreme Goddess.',
+ words:[['Śrī Aṅgāla','Śrī expresses reverence. Aṅgāla is retained as the Mother’s proper name in your invocation.'],['Parameśvaryai','Paramā conveys supremacy and Īśvarī means sovereign Goddess. The ending -yai means “to her.”'],['Namaḥ','I bow. Here the salutation is addressed directly to the Mother.']],
+ reflection:'The invocation asks for no particular outcome. Its center is the act of turning toward a familiar form of the Mother. Before carrying a family concern into the day, bring it to mind, offer the salutation and choose one act of care you can actually carry out.',
+ chart:'Venus governs your 7th and 12th houses and sits in Capricorn in the 3rd, opposite your 9th house of religious tradition. A personal application is to consider how you express care and how much you can promise in a relationship.',
+ basis:'BPHS 58.16–19 discusses Durga japa during Mercury–Venus. Venus rules your 7th and lies 12th from Mercury. The passage does not name this Angala invocation or prescribe three repetitions.',ref:58};
 const dailyJapa = [
  {slot:43,goal:3,name:'Yoga Narasimhar · Ugram Vīram',source:'Nṛsiṃha Mantrarāja · Kuladaivam',
  dev:'उग्रं वीरं महाविष्णुं<br>ज्वलन्तं सर्वतोमुखम् ।<br>नृसिंहं भीषणं भद्रं<br>मृत्युमृत्युं नमाम्यहम् ॥',
@@ -825,13 +832,11 @@ const dailyJapa = [
  reflection:'As you begin your family prayers, picture Yoga Narasimhar seated in stillness. The verse describes his power. The seated form gives you a way to contemplate how to hold that power calmly. With each repetition, recall a moment that calls for courage, consider whom you wish to protect, then pause before acting.',
  chart:narasimhaNama.chart,
  basis:'Three repetitions open your Kuladaivam practice. The verse addresses Narasimha. The meditative form and chart connection are personal devotional choices. <a href="https://sanskritdocuments.org/doc_vishhnu/lakShmInRRisiMhasuprabhAtam.html">Sanskrit text · Opening verses of Śrī Lakṣmīnṛsiṃha Suprabhātam</a>.'},
- {slot:21,goal:3,name:'Angala Parameshwari',source:'Nāma mantra · Family devotion',
- dev:'ॐ श्री अङ्गालपरमेश्वर्यै नमः',roman:'Om Śrī Aṅgāla Parameśvaryai Namaḥ',
- meaning:'I bow to the revered Mother Angala Parameshwari, the supreme Goddess.',
- words:[['Śrī Aṅgāla','Śrī expresses reverence. Aṅgāla is retained as the Mother’s proper name in your invocation.'],['Parameśvaryai','Paramā conveys supremacy and Īśvarī means sovereign Goddess. The ending -yai means “to her.”'],['Namaḥ','I bow. Here the salutation is addressed directly to the Mother.']],
- reflection:'The invocation asks for no particular outcome. Its center is the act of turning toward a familiar form of the Mother. Before carrying a family concern into the day, bring it to mind, offer the salutation and choose one act of care you can actually carry out.',
- chart:'Venus governs your 7th and 12th houses and sits in Capricorn in the 3rd, opposite your 9th house of religious tradition. A personal application is to consider how you express care and how much you can promise in a relationship.',
- basis:'BPHS 58.16–19 discusses Durga japa during Mercury–Venus. Venus rules your 7th and lies 12th from Mercury. The passage does not name this Angala invocation or prescribe three repetitions.',ref:58},
+ {slot:30,goal:3,name:'Angala Parameshwari Gayatri',source:'Deity Gayatri · Kuladaivam',
+ meaning:$('gayatriTexts').content.querySelector('#angala-parameshwari .translation').textContent,
+ words:[['Aṅgāla Parameśvaryai','To the supreme Mother, addressed by your family’s name for her.'],['Śmaśānavāsinyai','To her who dwells in the cremation ground.'],['Devī','The Goddess whose guidance the prayer seeks.']],
+ reflection:'After Yoga Narasimhar, bring a family concern to mind. The cremation ground evokes impermanence. As you ask the Mother for guidance, consider which act of kindness would matter today.',
+ chart:angalaNama.chart,basis:angalaNama.basis,ref:angalaNama.ref},
  {slot:32,goal:11,reflection:dakshinaNama.reflection,chart:dakshinaNama.chart,basis:dakshinaNama.basis,ref:dakshinaNama.ref,
  name:'Dakshinamurti Gayatri',source:'Deity Gayatri · Guru contemplation',
  meaning:'May we know Dakshinamurti. We meditate on him who is established in meditation. May the lord of understanding inspire us.',
@@ -863,16 +868,16 @@ let tab=4,selected=26,day=today(),saved=true,counts,targets={},mode='date',focus
 const countSlots=1+Math.max(...bySlot.keys(),...dailyJapa.map(j=>j.slot));
 function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||'[]');counts=Array.from({length:countSlots},(_,i)=>Number.isSafeInteger(a[i])&&a[i]>=0?a[i]:0);targets=JSON.parse(localStorage.getItem('sadhana.targets.v2')||'{}')||{}}catch{counts=Array(countSlots).fill(0);saved=false}}
 read();
-const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??(i===20?3:i===22?11:i===35?1:0);
+const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??nameInvocations[i]?.goal??(i===35?1:0);
 const btn=(i,label)=>`<button data-p="${i}">${label||titleFor(i)} →</button>`;
-function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference','Daily japa','My sādhanā','Lifetime sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources','Eight mantras · 72 repetitions','Three families · 72 repetitions · One stotra','Practice history · Milestones · Backups'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
+function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference',null,'Daily Japa','Lifetime sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources',null,'Eight mantras · 72 repetitions · One stotra','Practice history · Milestones · Backups'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
 // Existing storage positions 0–26 are shared with Daily Japa. New readings
 // have fixed positions so changing display order never moves a saved count.
 const families=[
  {title:'Planetary Mantras',icon:3,groups:[
  ['Navagraha · Siddhar',navagrahas.map(x=>x.slot)],['Gulika',[42]]]},
  {title:'Gayatri Mantras',icon:1,groups:[
- ['Daily',[32,5,23]],['Deity Gayatris',[27,28,29,30,31,33,34]]]},
+ ['Daily',[30,32,5,23]],['Deity Gayatris',[27,28,29,31,33,34]]]},
  {title:'Deity Mantras & Stotras',icon:4,groups:[
  ['Ganapati',[35,4]],['Vishnu & Narasimha',[43,20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
  ['Devi',[21,2,19,1,16]],['Surya',[17]]]}
@@ -890,7 +895,10 @@ const gayatriStudy={
 };
 const roundFor=slot=>dailyJapa.find(j=>j.slot===slot);
 const inFamily=f=>f.groups.flatMap(([,ids])=>ids);
+const nameInvocations={20:narasimhaNama,21:angalaNama,22:dakshinaNama};
+const prayerFor=id=>nameInvocations[id]||roundFor(id);
 function titleFor(id){
+ if(id===21)return 'Angala Parameshwari · Nāma mantra';
  if(id===20)return 'Yoga Narasimhar · Nāma mantra';
  if(id===22)return 'Dakshinamurti · Nāma mantra';
  if(bySlot.has(id))return bySlot.get(id).name;
@@ -900,22 +908,24 @@ function titleFor(id){
  if(gayatriIDs[id])return $('gayatriTexts').content.querySelector('#'+gayatriIDs[id]+' h2').textContent+' Gayatri';
  return roundFor(id)?.name||practices[id][0];
 }
-const phonePrayer={43:'Ugram Vīram',35:'Ucchishta Ganapathi'};
-const shortPrayer={43:'Ugram Vīram',21:'Angala Devi',32:'Dakshinamurti',5:'Savitri Gayatri',6:'Mrityunjaya',23:'Bhagavathy',25:'Ketu',26:'Budha',35:'Ganapathi'};
+const phonePrayer={30:'Angala Gayatri',43:'Ugram Vīram',35:'Ucchishta Ganapathi'};
+const shortPrayer={43:'Ugram Vīram',30:'Angala Gayatri',32:'Dakshinamurti',5:'Savitri Gayatri',6:'Mrityunjaya',23:'Bhagavathy',25:'Ketu',26:'Budha',35:'Ganapathi'};
+function counterLine(id){return `<div class="counterLine"><label class="tapCheck"><input type="checkbox" data-complete="${id}" aria-label="Complete ${titleFor(id)}"></label><button class="entryName" data-p="${id}" title="${titleFor(id)}" aria-label="${titleFor(id)}"><b class="fullName">${titleFor(id)} ↗</b><b class="phoneName">${phonePrayer[id]||titleFor(id)}</b><b class="compactName">${shortPrayer[id]}</b></button><button data-delta="-1" data-slot="${id}" aria-label="Subtract one from ${titleFor(id)}">−</button><span id="home${id}"></span><button data-delta="1" data-slot="${id}" aria-label="Add one to ${titleFor(id)}">+</button></div>`}
 function home(){
  const [md,ad]=path(Date.now());
  const lists=[
- ['Kuladaivam','Begin with your family invocations, Yoga Narasimhar and Angala Parameshwari.',[43,21]],
+ ['Kuladaivam','Begin with your family invocations, Yoga Narasimhar and the Angala Parameshwari Gayatri.',[43,30]],
  ['Lifelong foundation','Pray to Dakshinamurti before work. Keep Savitri for discernment and Maha Mrityunjaya for release across every Mahadasha.',[32,5,6]],
  ['Lifelong devotion','Your connection to Kodungallur Bhagavathy gives this prayer to Bhadrakali a permanent place alongside Savitri.',[23]],
  ['Planetary practice',md.p==='Mercury'?'Budha is primary in Mercury Mahadasha. Keep Ketu as the secondary chart-specific practice.':md.p==='Ketu'?'Review Ketu as the primary emphasis with your teacher. Your saved round remains unchanged.':'Review the emphasis with your teacher at this transition. Your two prescribed counts stay in place.',md.p==='Ketu'?[25,26]:[26,25]],
- ['Daily stotra','Count one full reading of the 20 verses separately from the 72 repetitions.',[35]]
  ];
  $('view').innerHTML=`<div class="familyCards">${families.map((f,k)=>`<button data-p="${inFamily(f)[0]}" class="box familyCard"><span class="row">${icon(f.icon,28)}<span class="sub">${inFamily(f).length} entries ↗</span></span><strong>${f.title}</strong><span class="row"><b id="fc${k}"></b><small>daily japa</small></span><progress id="fb${k}" aria-label="${f.title} progress"></progress><small id="other${k}"></small></button>`).join('')}</div>
- <div class="homeCols"><article class="box priorities"><div class="kicker">Your daily sequence</div><h2>My recommended mantra hierarchy for you</h2>
- <div class="row summaryRow"><b id="homeTotal" aria-live="polite"></b><button class="primary" data-tab="3">Open daily japa →</button></div>
- ${allCheck}
- ${lists.map(([name,why,ids],k)=>`<section><h3>${k+1}. ${name}</h3><p>${why}</p>${ids.map(id=>`<div class="counterLine"><label class="tapCheck"><input type="checkbox" data-complete="${id}" aria-label="Complete ${titleFor(id)}"></label><button class="entryName" data-p="${id}" title="${titleFor(id)}" aria-label="${titleFor(id)}"><b class="fullName">${titleFor(id)} ↗</b><b class="phoneName">${phonePrayer[id]||titleFor(id)}</b><b class="compactName">${shortPrayer[id]}</b></button><button data-delta="-1" data-slot="${id}" aria-label="Subtract one from ${titleFor(id)}">−</button><span id="home${id}"></span><button data-delta="1" data-slot="${id}" aria-label="Add one to ${titleFor(id)}">+</button></div>`).join('')}</section>`).join('')}</article>
+ <div class="homeCols"><article class="box priorities" id="rounds"><div class="kicker">Your daily sequence</div><h2>Today’s rounds</h2>
+ <div class="row summaryRow"><b id="homeTotal" aria-live="polite"></b><button class="primary" id="startJapa">Read along ↓</button></div>
+ <progress id="dailyBar" max="${japaTotal}" aria-label="Daily japa progress"></progress>
+ <div class="row">${allCheck}<button id="resetJapa">Reset</button></div>
+ <details><summary>About the 72 repetitions</summary><p>Two family prayers of 3 and six rounds of 11. Your astrologer specified 11 each for Budha and Ketu. The other counts are personal choices. Extra repetitions count toward your lifetime totals.</p></details>
+ ${lists.map(([name,why,ids],k)=>`<section><h3>${k+1}. ${name}</h3><p>${why}</p>${ids.map(id=>`${counterLine(id)}`).join('')}</section>`).join('')}</article>
  <aside class="stack"><section class="box guidance"><div class="kicker">Current period</div><h3>${md.p} · ${ad.p}</h3><p>${md.p} Mahadasha until ${short(md.e)}. Review the ${ad.p} Antardasha on ${short(ad.e)}.</p>
  <p>Mercury rules your 8th and 11th houses and the sign occupied by Rahu. Ketu occupies the 2nd opposite Rahu. Both connections remain relevant beyond their planetary periods.</p>
  <button data-tab="1">Explore timing →</button>
@@ -927,7 +937,16 @@ function home(){
  <section class="box guidance"><div class="kicker">From your astrologer’s notes</div><h3>Worship reminders</h3>
  <p><b>Thursday · Guru Bhagavan</b><br>Offer jasmine and light a cow-ghee lamp for Jupiter. ${btn(G.Jupiter[0],'Brihaspati')}</p>
  <p><b>Before work</b><br>Pause for ${btn(32,'Dakshinamurti Gayatri')} before starting the first task.</p>
- <details><summary>Family and temple practice</summary><p>Your notes suggest photographs for home worship, archana for Madurai Meenakshi on Swati, and a visit to Sri Kalahasti for milk abhishekam. The second deity at Madurai and the exact wording about Rahu puja are uncertain.</p><p>For Sarpa worship, follow the temple’s offering practice. Your notes also mention offering green gram at a temple and bowing as you leave.</p></details></section></aside></div>`;
+ <details><summary>Family and temple practice</summary><p>Your notes suggest photographs for home worship, archana for Madurai Meenakshi on Swati, and a visit to Sri Kalahasti for milk abhishekam. The second deity at Madurai and the exact wording about Rahu puja are uncertain.</p><p>For Sarpa worship, follow the temple’s offering practice. Your notes also mention offering green gram at a temple and bowing as you leave.</p></details></section></aside></div>
+ <section aria-labelledby="readTitle"><div class="row" id="readerHead"><h2 id="readTitle">Read along</h2>
+ <select id="readChoice" aria-label="Choose a daily mantra">${dailyJapa.map((j,i)=>`<option value="${i}">${i+1}. ${j.name}</option>`).join('')}</select></div>
+ <article class="box chant" id="reading"></article></section>
+ ${closingPrayers()}`;
+ $('resetJapa').onclick=()=>saveJapa('reset');
+ $('startJapa').onclick=()=>selectJapa(activeJapa);
+ $('readChoice').onchange=e=>selectJapa(+e.target.value);
+ $('backToRounds').onclick=()=>$('rounds').scrollIntoView();
+ showJapa(activeJapa);
  updateHome();
 }
 function updateHome(){
@@ -940,8 +959,11 @@ function updateHome(){
   $('fc'+k).textContent=done+' / '+goal;
   $('fb'+k).max=goal;$('fb'+k).value=done;
   const extra=ids.reduce((a,id)=>a+Math.max(0,counts[id]-(roundFor(id)?.goal??(id===35?1:0))),0);
-  $('other'+k).textContent=(k===2?'Ganapathi stotra '+Math.min(1,counts[35])+'/1 · ':'')+(extra?extra+' additional counts':(k===0?'Budha and Ketu':k===1?'3 daily Gayatris':'3 daily mantras'));
+  $('other'+k).textContent=(k===2?'Ganapathi stotra '+Math.min(1,counts[35])+'/1 · ':'')+(extra?extra+' additional counts':(k===0?'Budha and Ketu':k===1?'4 daily Gayatris':'2 daily mantras'));
  });
+ $('dailyBar').value=sum;
+ $('resetJapa').disabled=!sum;
+ updateJapa();
  $('homeTotal').textContent=sum+' / '+japaTotal+' japa';
  for(const {slot,goal} of [...dailyJapa,{slot:35,goal:1}]){
   const el=$('home'+slot);
@@ -976,7 +998,7 @@ function progress(){
  }
 }
 function extraText(id){
- const j=id===20?narasimhaNama:id===22?dakshinaNama:roundFor(id);
+ const j=prayerFor(id);
  if(j)return `<div class="reason"><h3>${j.tamil?'Contemplation':'Meaning'}</h3><p>${j.meaning}</p><dl>${j.words.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl><h3>Commentary</h3><p>${j.reflection}</p><div class="natal"><h3>How this applies to your chart</h3><p>${j.chart}</p><p>${j.basis} ${j.ref?link(j.ref):''}</p></div></div>`;
  return '';
 }
@@ -1077,7 +1099,7 @@ function hymnReader(){
  ${hymn.map(([lines,words],k)=>`<section class="couplet" id="gan${k+1}"><div class="kicker">Verse ${k+1} of 20</div>${lines.map(([sa,ia,en])=>`<div class="sanskrit" lang="sa-Deva">${sa}</div><div class="roman iastLine" lang="sa-Latn">${ia}</div><p class="englishLine">${en}</p>`).join('')}<details><summary>Key words</summary>${words.map(w=>`<p>${w}</p>`).join('')}</details></section>`).join('')}
  <div class="sanskrit" lang="sa-Deva">इति श्रीरुद्रयामलतन्त्रे हरगौरीसंवादे उच्छिष्टगणेशस्तोत्रं समाप्तम् ।</div><div class="roman" lang="sa-Latn">iti śrīrudrayāmalatantre haragaurīsaṃvāde ucchiṣṭagaṇeśastotraṃ samāptam.</div><p>Here ends the Ucchishta Ganesha hymn in the dialogue of Hara and Gauri in the Śrī Rudrayāmala Tantra.</p>
  <p>The last verse expresses a traditional prayer for relief from want. Read it as a devotional wish.</p>
- <button class="primary" id="logHymn">Mark reading complete</button> <button data-tab="4">Return home</button></div>`;
+ <button class="primary" id="logHymn">Mark reading complete</button> <button data-tab="4">Return to Daily Japa</button></div>`;
 }
 function familyArticle(){
  const x=bySlot.get(selected);
@@ -1088,7 +1110,7 @@ function familyArticle(){
    dailyInfo:roundFor(selected)?'<small>Daily japa · 11 repetitions</small>':'',
    additional:`<div class="reason"><h3>Contemplation</h3><p>${j.meaning}</p></div>${siddharPanel(x,path(Date.now()).map(d=>d.p),'Today')}`};
  }
- const id=selected,j=id===20?narasimhaNama:id===22?dakshinaNama:roundFor(id),g=gayatriIDs[id],p=practices[id];
+ const id=selected,j=prayerFor(id),g=gayatriIDs[id],p=practices[id];
  const title=titleFor(id);
  const source=g?(id===23?j.source:$('gayatriTexts').content.getElementById(g).querySelector('.category').textContent):
  id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'';
@@ -1106,7 +1128,6 @@ function syncAll(){
 }
 function refreshCounters(){
  if(tab===4)updateHome();
- else if(tab===3)updateJapa();
  else progress();
 }
 function persistCounts(){
@@ -1337,36 +1358,20 @@ $('view').innerHTML=`<div class="stack"><article class="box copy"><h2>Bṛhat Pa
 let activeJapa=0;
 const japaTotal=dailyJapa.reduce((sum,j)=>sum+j.goal,0);
 function updateJapa(){
- syncAll();
- let total=0;
- dailyJapa.forEach(({slot,goal},i)=>{
-  const n=counts[slot],done=n>=goal;
-  total+=Math.min(n,goal);
-  $('check'+i).checked=done;
-  $('qty'+i).textContent=n+' / '+goal;
- });
- $('dailyHymn').textContent=Math.min(1,counts[35])+' / 1 reading';
- $('dailyTotal').textContent=total+' / '+japaTotal;
- $('dailyBar').value=total;
- $('resetJapa').disabled=!total;
- $('dailyLabel').textContent=total===japaTotal?'Daily japa complete':'Daily japa progress';
  const {slot,goal}=dailyJapa[activeJapa],n=counts[slot];
  $('roundCount').textContent=n+' / '+goal;
  $('less').disabled=!n;
  $('once').textContent=n>=goal?'Extra +1':'Count +1';
  $('finish').hidden=n>=goal;
- $('nextJapa').textContent=activeJapa===7?'Closing peace ↓':'Next →';
+ $('nextJapa').textContent=activeJapa===7?'Closing ↓':'Next →';
 }
-function saveJapa(action,index=activeJapa){
+function saveJapa(action){
  if(day!==today()){refresh();return}
  if(saved)read();
- const {slot,goal,name}=dailyJapa[index];
+ const {slot,goal}=dailyJapa[activeJapa];
  if(action==='reset'){
-  if(!confirm('Reset all eight counts for today? This includes Gayatri and Maha Mrityunjaya in the library. Your targets and all other practices will stay unchanged.'))return updateJapa();
+  if(!confirm('Reset today’s eight rounds, including extra repetitions? This also clears their counts in Families. The stotra, other practices and targets stay unchanged.'))return updateJapa();
   dailyJapa.forEach(entry=>counts[entry.slot]=0);
- }else if(action==='clear'){
-  if(!confirm('Clear today’s '+name+' count of '+counts[slot]+'?'))return updateJapa();
-  counts[slot]=0;
  }else if(action==='finish')counts[slot]=Math.max(counts[slot],goal);
  else if(action==='less')counts[slot]=Math.max(0,counts[slot]-1);
  else if(action==='once')counts[slot]++;
@@ -1375,7 +1380,7 @@ function saveJapa(action,index=activeJapa){
 function showJapa(i){
  activeJapa=i;
  const j=dailyJapa[i];
- dailyJapa.forEach((_,k)=>$('open'+k).setAttribute('aria-pressed',k===i));
+ $('readChoice').value=i;
  $('reading').innerHTML=`<div class="row stepper"><button id="prevJapa" ${i===0?'disabled':''}>← Back</button><small>Mantra ${i+1} of 8</small><button id="nextJapa"></button></div>
  <div class="kicker">${j.source}</div><h2 tabindex="-1" id="mantraName">${j.name}</h2>
  ${gayatriIDs[j.slot]?study(j.slot):j.tamil?`<div class="tamilVerse" lang="ta">${j.tamil}</div><div class="roman" lang="ta-Latn">${j.roman}</div>
@@ -1388,37 +1393,25 @@ function showJapa(i){
  <h3>Commentary</h3><p>${j.reflection}</p>
  <div class="natal"><div class="kicker">Scorpio rising · Personal interpretation</div><h3>How this applies to your chart</h3><p>${j.chart}</p>
  <p><b>${j.tamil?'Daily practice':'Source and count'}</b> · ${j.basis} ${j.ref?link(j.ref):''}</p>
- ${[32,5,6,23].includes(j.slot)?btn(j.slot,'View timing and library notes'):''}</div></div>`;
+ ${btn(j.slot,'View in Families')}</div></div>`;
  $('prevJapa').onclick=()=>selectJapa(i-1);
- $('nextJapa').onclick=()=>i===7?$('peace').scrollIntoView({block:'center'}):selectJapa(i+1);
+ $('nextJapa').onclick=()=>i===7?$('closing').scrollIntoView({block:'center'}):selectJapa(i+1);
  for(const action of ['less','once','finish'])$(action).onclick=()=>saveJapa(action);
  updateJapa();
 }
 function selectJapa(i){
  showJapa(i);
  $('mantraName').focus({preventScroll:true});
- $('reading').scrollIntoView({block:'nearest'});
- if($('reading').getBoundingClientRect().top<0||innerWidth<=840)$('reading').scrollIntoView({block:'start'});
+ $('readerHead').scrollIntoView({block:'start'});
 }
-function daily(){
- $('view').innerHTML=`<div class="dailyGrid">
- <aside class="box routine"><div class="row"><h3 id="dailyLabel"></h3><button id="resetJapa">Reset</button></div>
- <div class="row tally"><strong id="dailyTotal" aria-live="polite"></strong><small>repetitions</small></div>
- <progress id="dailyBar" max="${japaTotal}" aria-label="Total japa completed"></progress>
- ${allCheck}
- <small>Choose a name to read. Tick a box to finish a round.</small>
- ${dailyJapa.map((j,i)=>`<div class="japaRow"><label class="tapCheck"><input type="checkbox" id="check${i}" aria-label="Complete ${j.name}"></label><button id="open${i}">${j.name}<small id="qty${i}"></small></button></div>`).join('')}
- <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. You specified 11 each for the Tamil Budha and Ketu formulas. The other counts are personal suggestions.</p><p>All three daily Gayatris and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. </p></details><div class="row"><button data-p="35">Ucchishta Ganapathi →</button><small id="dailyHymn"></small></div>
- </aside>
- <article class="box chant" id="reading"></article>
- <section class="box chant" id="peace"><div class="kicker">Closing prayer · Outside the 72</div><div class="sanskrit" lang="sa">ॐ शान्तिः शान्तिः शान्तिः ॥</div><div class="roman">Om Śāntiḥ Śāntiḥ Śāntiḥ</div>
- <p>Om. Peace, peace, peace.</p><p class="sub">Let the first wish for peace settle within you, the second extend to those around you, and the third embrace what lies beyond your control. Rest quietly before returning to your day.</p></section></div>`;
- dailyJapa.forEach((j,i)=>{
-  $('open'+i).onclick=()=>selectJapa(i);
-  $('check'+i).onchange=e=>saveJapa(e.target.checked?'finish':'clear',i);
- });
- $('resetJapa').onclick=()=>saveJapa('reset');
- showJapa(activeJapa);
+function closingPrayers(){
+ return `<section class="box closing" id="closing"><div class="kicker">Beyond the 72 repetitions</div>
+ <h2>Stotra &amp; closing prayer</h2>
+ <p class="sub">Read all 20 verses of the Ganapathi stotra once, then close with the prayer for peace.</p>
+ ${counterLine(35)}
+ <div class="chant" id="peace"><div class="sanskrit" lang="sa">ॐ शान्तिः शान्तिः शान्तिः ॥</div><div class="roman">Om Śāntiḥ Śāntiḥ Śāntiḥ</div>
+ <p>Om. Peace, peace, peace.</p><p class="sub">Let the first wish for peace settle within you, the second extend to those around you, and the third embrace what lies beyond your control. Rest quietly before returning to your day.</p>
+ <button id="backToRounds">↑ Back to today’s rounds</button></div></section>`;
 }
 
     const wordDialog = document.getElementById('word-dialog');
@@ -1533,6 +1526,7 @@ function decodeDays(text){
  return checkedDays(data.days);
 }
 const dayIndex=d=>Date.parse(d)/86400000;
+const previousRounds={43:20,30:21,32:22,26:24};
 function historyStats(days){
  const dates=Object.keys(days).filter(d=>d<=day&&historySum(days[d])).sort();
  const totals=zeroRow();
@@ -1542,8 +1536,8 @@ function historyStats(days){
   row.forEach((n,i)=>totals[i]+=n);
   run=index===previous+1?run+1:1;
   best=Math.max(best,run);previous=index;
-  // Older routines used Rahu and the shorter Dakshinamurti invocation.
-  if(dailyJapa.every(j=>Math.max(row[j.slot],j.slot===43?row[20]:j.slot===32?row[22]:j.slot===26?row[24]:0)>=j.goal))complete++;
+  // Keep completed days from the older rounds in the full-day total.
+  if(dailyJapa.every(j=>Math.max(row[j.slot],row[previousRounds[j.slot]]??0)>=j.goal))complete++;
  }
  return {dates,totals,complete,best,current:dayIndex(day)-previous<=1?run:0};
 }
@@ -1582,7 +1576,7 @@ function lifetime(){
  }).join('')}</div></section>
  <section class="box"><div class="row"><h3>History</h3><select id="scale" aria-label="History period"><option value="10">Daily</option><option value="7">Monthly</option><option value="4">Yearly</option></select></div>
  <p class="sub">Pacific time · Open a period for its breakdown.</p>
- <details><summary>How days are counted</summary><p>Any recorded practice keeps your streak going. A streak through yesterday stays active until today ends. A full japa day meets all eight daily goals, including the older Narasimhar, Dakshinamurti or Rahu rounds in their respective places. The Ganapathi stotra is separate.</p></details>
+ <details><summary>How days are counted</summary><p>Any recorded practice keeps your streak going. A streak through yesterday stays active until today ends. A full japa day meets all eight daily goals, including the older Narasimhar, Angala Parameshwari, Dakshinamurti or Rahu rounds in their respective places. The Ganapathi stotra is separate.</p></details>
  <div id="periods"></div></section></div></div>`;
  $('scale').onchange=()=>periodHistory(days,dates);
  periodHistory(days,dates);
@@ -1763,11 +1757,11 @@ function openBackup(imported){
  });
 }
 
-function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.page===tab));banner();[practice,timing,reference,daily,home,lifetime][tab]()}
+function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.page===tab));banner();[practice,timing,reference,null,home,lifetime][tab]()}
 function go(i){tab=i;render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(+b.dataset.page));
 $('view').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.delta){change(+b.dataset.delta,+b.dataset.slot);return}if(b.dataset.tab!==undefined)go(+b.dataset.tab);if(b.dataset.p!==undefined){selected=+b.dataset.p;if(tab)go(0);else{practice();document.querySelector('.familyTabs').scrollIntoView({block:'start'})}}if(b.dataset.mode){mode=b.dataset.mode;if(mode==='manual')manual=path(live?Date.now():focusTime).map(x=>x.p);timing()}if(b.dataset.now){live=true;focusTime=Date.now();timing()}if(b.dataset.jump!==undefined){live=false;focusTime=+b.dataset.jump;timing()}if(b.dataset.step){let x=path(live?Date.now():focusTime)[3];live=false;focusTime=b.dataset.step==='1'?Math.ceil(x.e+1000):Math.floor(x.s-1000);timing()}};
 let last=path(Date.now()).map(x=>x.p).join('/');function refresh(){let n=path(Date.now()).map(x=>x.p).join('/');if(day!==today()){day=today();activeJapa=0;read();render()}else if(last!==n){last=n;if(tab===4||tab===0||tab===1&&mode==='date'&&live)render();else banner()}}
-window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('sadhana.'))return;read();if(!tab)progress();if(tab===3)updateJapa();if(tab===4)updateHome();if(tab===5)lifetime()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
+window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('sadhana.'))return;read();if(!tab)progress();if(tab===4)updateHome();if(tab===5)lifetime()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
 
 </script></body></html>

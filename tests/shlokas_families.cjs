@@ -18,7 +18,23 @@ for(const engine of [chromium,webkit]){
  await p.click('.counterLine [data-p="43"]');
  assert.equal(await p.locator('.verseLine').count(),4);
  assert.match(await p.innerText('.readingBody'),/ugraṃ vīraṃ mahāviṣṇuṃ/);
- await page(3);await p.click('#open0');
+ await page(4);await p.click('#startJapa');
+ assert.equal(await p.innerText('#title'),'Daily Japa');
+ assert.deepEqual(await p.locator('header nav button').allTextContents(),['Daily Japa','Families','Timing','Reference','Lifetime']);
+ assert.equal(await p.locator('#rounds .counterLine').count(),8);
+ assert.equal(await p.locator('#closing #home35').count(),1);
+ assert.match(await p.innerText('#closing'),/शान्तिः/);
+ await p.click('#nextJapa');
+ assert.equal(await p.inputValue('#readChoice'),'1');
+ assert.match(await p.innerText('#reading'),/श्मशानवासिन्यै/);
+ assert.equal(await p.locator('#reading .verseLine').count(),3);
+ await p.click('#finish');await homeTotal(3);
+ assert.equal(await p.innerText('#home30'),'3 / 3');
+ await p.click('.counterLine [data-p="30"]');
+ assert.match(await p.innerText('.readingBody .verse'),/अङ्गाल परमेश्वर्यै/);
+ assert.equal(await p.innerText('#count'),'3 / 3');
+ assert.equal(await p.evaluate(()=>counts[21]),0);
+ await page(4);await p.click('#prevJapa');
  assert.match(await p.innerText('#reading'),/उग्रं वीरं महाविष्णुं/);
  assert.equal(await p.innerText('#roundCount'),'0 / 3');
  await p.click('#finish');await page(4);
@@ -114,7 +130,7 @@ for(const engine of [chromium,webkit]){
  await p.check('[data-complete="all"]');await homeTotal(72);
  assert.equal(await p.innerText('#home32'),'12 / 11');
  assert.equal(await p.innerText('#home35'),'0 / 1');
- await page(3);await p.click('#open2');
+ await page(4);await p.selectOption('#readChoice','2');
  assert.equal(await p.locator('#reading .verseLine').count(),3);
  await p.tap('#once');await p.reload();await homeTotal(72);
  assert.deepEqual(await p.evaluate(()=>[counts[22],counts[32]]),[0,13]);
@@ -128,9 +144,9 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(6);
  for(const id of [43,5,26,35])await p.click('[data-slot="'+id+'"][data-delta="1"]');
  await homeTotal(9);
- assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 33','1 / 17']);
- await page(3);assert.equal(await p.innerText('#dailyTotal'),'9 / 72');
- for(let i=0;i<8;i++)await p.check('#check'+i);
+ assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 36','1 / 14']);
+ assert.equal(await p.locator('#dailyBar').evaluate(el=>el.value),9);
+ for(const box of await p.locator('#rounds .counterLine input').all())await box.check();
  await page(4);await homeTotal(72);
  await p.click('.counterLine [data-p="5"]');
  assert.equal(await p.inputValue('#target'),'27');
@@ -141,7 +157,7 @@ for(const engine of [chromium,webkit]){
  await p.selectOption('#verseJump','20');
  await p.uncheck('[data-show="englishLine"]');assert.equal(await p.locator('.englishLine:visible').count(),0);
  await p.click('#minus');await p.click('#logHymn');assert.equal(await p.innerText('#count'),'1 / 1');
- await page(3);p.once('dialog',d=>d.accept());await p.click('#resetJapa');
+ await page(4);p.once('dialog',d=>d.accept());await p.click('#resetJapa');
  await p.reload();await homeTotal(0);
  assert.deepEqual(await p.evaluate(()=>[counts[24],counts[35],target(5)]),[7,1,27]);
  const names=await p.evaluate(()=>families.flatMap(inFamily));
@@ -179,9 +195,9 @@ for(const engine of [chromium,webkit]){
   }
   mode='date';
  });
- await page(3);
+ await page(4);
  for(const [index,planet] of [[6,3],[7,8]]){
-  await p.click('#open'+index);
+  await p.selectOption('#readChoice',String(index));
   assert.equal(await p.innerText('#reading .tamilVerse'),expected[planet][1]);
   assert.equal(await p.innerText('#reading .roman'),expected[planet][2]);
   assert.equal(await p.innerText('#roundCount'),'0 / 11');
@@ -189,6 +205,8 @@ for(const engine of [chromium,webkit]){
  for(const width of [320,390,768,1100]){
   await p.setViewportSize({width,height:844});await page(4);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Home '+width);
+  await p.selectOption('#readChoice','1');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Angala reader '+width);
   const rows=p.locator('.counterLine');
   assert.equal(await rows.count(),9);
   assert.deepEqual(await rows.evaluateAll(lines=>lines.filter(line=>{
@@ -196,7 +214,7 @@ for(const engine of [chromium,webkit]){
    const name=[...line.querySelectorAll('.entryName b')].find(el=>el.offsetWidth);
    return Math.max(...centers)-Math.min(...centers)>2||!name||name.scrollWidth>name.clientWidth;
   }).map(line=>line.innerText)),[],'Counter rows at '+width);
-  if(width===390&&process.env.SHLOKAS_SCREEN)await p.locator('.priorities').screenshot({path:'/tmp/japa-home.png'});
+  if(width===390&&process.env.SHLOKAS_SCREEN)await p.locator('#closing').screenshot({path:'/tmp/japa-closing.png'});
   await page(0);
   for(const id of names){
    const result=await p.evaluate(async id=>{
