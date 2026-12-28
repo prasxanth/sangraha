@@ -140,10 +140,438 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .tamilVerse{font:500 clamp(22px,2.3vw,30px)/1.75 'Tamil Sangam MN','Noto Sans Tamil','Nirmala UI',Latha,sans-serif;color:#752e21;margin:22px 0 8px}
 #reading .transcription{margin:12px auto 0;max-width:42ch}
 #reading [lang="ta"]{letter-spacing:normal}
+.familyCards,.homeCols{display:grid;gap:18px;margin-bottom:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.homeCols{grid-template-columns:1.65fr 1fr}
+.homeCols .stack{align-content:start}
+.familyCard{display:grid;gap:11px;text-align:left;padding:22px;color:var(--red)}
+.familyCard:nth-child(2){color:#386654}.familyCard:nth-child(3){color:#78512a}
+.familyCard strong{font:24px Georgia;color:#342820}.familyCard b{font:25px Georgia}.familyCard progress{accent-color:currentColor}
+.familyCard progress::-webkit-progress-value{background:currentColor}
+.priorities h2{font-size:30px;margin:10px 0 20px}
+.summaryRow{gap:10px;flex-wrap:wrap;color:var(--red)}
+.summaryRow button{font-size:14px;min-width:auto;padding:11px}
+.priorities section{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+.priorities p,.guidance p{margin:8px 0;font-size:15px;color:#554639}
+.guidance h3{margin-top:9px}.guidance button,.entryName,.natal button{color:var(--red);font-weight:600}
+.counterLine{display:grid;grid-template-columns:1fr 40px 54px 40px;align-items:center;gap:4px;margin:6px 0;font-size:14px}
+.counterLine span{text-align:center;font-variant-numeric:tabular-nums}
+.counterLine button{min-height:40px;padding:4px;text-align:left}
+.counterLine [data-delta]{text-align:center;background:#f3ebdf;font-size:21px;color:var(--red)}
+.counterLine button:disabled{opacity:.48;cursor:default}
+.familyTabs{display:flex;gap:7px;margin-bottom:15px}
+.familyTabs button{flex:1;padding:12px 6px;color:var(--red);background:#efe7da;font-size:15px}
+.familyTabs [aria-pressed=true]{background:var(--red);color:white}
+.groupTitle{margin:14px 8px 5px;color:#775132;font-weight:600;font-size:13px}.list .item b{font-size:17px}
+.verse{margin:0}.verse .roman{margin-bottom:12px}.readingBody{overflow-wrap:anywhere}
+.word-button{font:inherit;padding:0;color:inherit;text-decoration:underline dotted #c8a67a;text-underline-offset:5px}
+.word-dialog{width:min(90vw,430px);border:1px solid var(--line);border-radius:18px;background:#fffdf9;padding:24px;color:#342820}
+.word-dialog::backdrop{background:#20191080}
+.word-dialog h2{font:30px/1.6 'Sanskrit 2003','Tiro Devanagari Sanskrit',serif}
+.word-dialog p,.reason dd{margin:6px 0 16px}.word-dialog button{padding:9px 17px;color:white;background:var(--red)}
+.reason dt{color:var(--red);font-weight:600}.reason h4{margin-bottom:5px}.notes{margin-top:20px}
+.reason .couplet{margin:18px 0;border-bottom:1px solid var(--line);padding:15px 0;scroll-margin-top:75px}
+.couplet .sanskrit{font-size:clamp(21px,2vw,25px);margin-top:16px;line-height:1.75}
+.couplet .roman{font-size:17px}.readTools{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#f8f1e5;padding:10px;border-radius:10px;position:sticky;top:0;font-size:14px;margin-top:16px;z-index:1}
+.readTools select{padding:7px 2px}.hymn button{padding:12px}
+[hidden]{display:none!important}
+@media(max-width:900px){.familyCard{padding:16px}.familyCards,.homeCols{gap:12px}.familyCard strong{font-size:21px}header nav{gap:3px}header nav button{padding:9px}}
+@media(max-width:760px){.homeCols{grid-template-columns:1fr}.familyCards{grid-template-columns:1fr;gap:8px}.familyCard{display:grid;grid-template-columns:1fr auto;gap:6px 10px;padding:14px 16px}.familyCard>.row:first-child{display:none}.familyCard>.row small{display:none}.familyCard progress,.familyCard>small{grid-column:1/-1}.familyCard b{font-size:20px}.familyCard strong{font-size:19px}.familyCard>small{font-size:12px}.familyTabs button{font-size:13px}.priorities h2{font-size:26px}.counterLine{grid-template-columns:1fr 35px 48px 35px}.homeCols .box{padding:17px}.familyCards .box{padding:14px}.readTools{padding:7px;font-size:13px}}
+@media(max-width:700px){header nav button{padding:9px 5px;font-size:clamp(11px,3.3vw,14px)}header nav{gap:1px}.familyCard strong{font-size:18px}.familyCard b{font-size:18px}}
 </style></head><body>
-<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="3">Daily Japa</button><button data-page="0">Library</button><button data-page="1">Timing</button><button data-page="2">Reference</button></nav></header>
+<header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Home</button><button data-page="3">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
 <footer id="foot"></footer>
+<template id="gayatriTexts">
+<article class="mantra" id="savitri" aria-labelledby="savitri-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Vedic Gayatri · Ṛgveda 3.62.10</p>
+            <h2 id="savitri-title">Vedic Gayatri (Savitri)</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva"><span class="invocation">ॐ भूर्भुवः स्वः</span><br>
+                तत्सवितुर्वरेण्यं<br>भर्गो देवस्य धीमहि ।<br>धियो यो नः प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn"><span class="invocation">oṃ bhūr bhuvaḥ svaḥ</span><br>
+                tat savitur vareṇyaṃ<br>bhargo devasya dhīmahi<br>dhiyo yo naḥ pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">We meditate on the worthy radiance of the god Savitṛ. May he inspire our understanding.</p>
+              <p>Here the object of meditation is <i lang="sa-Latn">bhargas</i>, the radiance of Savitṛ, a Vedic deity whose name evokes setting things in motion. <i lang="sa-Latn">Vareṇyam</i> calls that radiance worthy of being chosen or held in reverence. The first two lines describe a single act of turning our attention toward that radiance.</p>
+              <p>The third line asks what that light might do in us. <i lang="sa-Latn">Dhiyaḥ</i> is plural and can refer to thoughts, insights, or faculties of understanding. <i lang="sa-Latn">Naḥ</i> makes the prayer collective. The people reciting ask together for their understanding to be stirred and directed.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>Sāyaṇa on radiance and inspiration</h4>
+                <p>Sāyaṇa’s commentary, as presented in H. H. Wilson’s edition, offers several ways to read the verse. In one, Savitṛ is the divine impeller present within beings, and the radiance of Brahman dispels ignorance. In a solar reading, the radiance is the visible orb and Savitṛ moves beings to action. The commentary also records a reading in which <i lang="sa-Latn">bhargas</i> is nourishment and <i lang="sa-Latn">dhiyaḥ</i> refers to works. These readings place the emphasis on insight, action, and sustenance respectively.</p>
+                <p class="commentary-source"><a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html">Sāyaṇa’s commentary in Wilson’s Ṛgveda 3.62.10</a></p>
+                <h4>Gāyatrī in the Chāndogya Upaniṣad</h4>
+                <p>Chāndogya 3.12 begins with speech, then connects Gāyatrī with the earth, the body, and the heart. The passage moves from the ground that supports beings to the heart in which the vital breaths are said to rest. Śaṅkara explains this as a meditation on Gāyatrī as a form through which Brahman is contemplated. Read alongside the Ṛgvedic verse, it gives a later Upaniṣadic context for bringing the prayer inward, from the visible world to the life of the person who recites it.</p>
+                <p class="commentary-source"><a href="https://www.wisdomlib.org/hinduism/book/chandogya-upanishad-shankara-bhashya/d/doc1145255.html">Chāndogya Upaniṣad 3.12 with Śaṅkara’s commentary</a></p>
+                <h4>The words before the verse</h4>
+                <p>In the customary opening, <i lang="sa-Latn">oṃ</i> precedes the three <i lang="sa-Latn">vyāhṛtis</i>, sacred utterances associated with earth, the space between earth and heaven, and heaven. The Taittirīya Upaniṣad teaches these correspondences and introduces a fourth utterance, <i lang="sa-Latn">mahas</i>, in its own meditation. The verse on this card begins at <i lang="sa-Latn">tat savitur</i>.</p>
+                <p class="commentary-source"><a href="https://theosislibrary.com/library/verified-upanishads-taittiriya-1">Taittirīya Upaniṣad 1.5</a></p>
+              </div>
+            </details>
+            <div class="notes">
+              <p>The customary recitation opens with <i lang="sa-Latn">oṃ bhūr bhuvaḥ svaḥ</i>. The Ṛgvedic verse begins with <i lang="sa-Latn">tat savitur</i> and is shown here without Vedic accent marks.</p>
+              <p><a href="https://vedicheritage.gov.in/samhitas/rigveda/shakala-samhita/rigveda-shakala-samhita-mandal-03-sukta-062/">Ṛgveda · Vedic Heritage Portal</a> · <a href="https://www.wisdomlib.org/hinduism/book/rig-veda-english-translation/d/doc832206.html">Ṛgveda word divisions</a></p>
+            </div>
+          </div>
+          </article>
+<article class="mantra" id="murugan" aria-labelledby="murugan-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="murugan-title">Murugan</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ तत्पुरुषाय विद्महे<br>महासेनाय धीमहि ।<br>तन्नः षण्मुखः प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ tatpuruṣāya vidmahe<br>mahāsenāya dhīmahi<br>tannaḥ ṣaṇmukhaḥ pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know that Person. We meditate on Mahāsena, the lord of the great army. May the six-faced one inspire us.</p>
+              <p>The three names progressively identify the figure being invoked. <i lang="sa-Latn">Tatpuruṣa</i> means “that Person.” <i lang="sa-Latn">Mahāsena</i> names Murugan as the lord of a great host, and <i lang="sa-Latn">Ṣaṇmukha</i> points to his six-faced form. The verse moves from a broad address toward a figure the reciter can picture.</p>
+              <p>The reciter first seeks to know him, then holds his form in meditation, and finally asks for his guidance. The martial epithet gives the meditation an image of strength and leadership. The final request turns that strength toward discernment and action.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>A related Upaniṣadic version</h4>
+                <p>In the Mahānārāyaṇa Upaniṣad version cited here, the first line already names Ṣaṇmukha, the middle line keeps Mahāsena, and the final line invokes Ṣaṣṭha, “the sixth.” The wording on this card comes from the Sanskrit Documents collection. Comparing the two shows how the same deity and three-part prayer can be retained while the names change places.</p>
+                <p class="commentary-source"><a href="https://indike.org/pramana/in.veda.upanisad.vaisnava.yajniki#:~:text=%E1%B9%A3a%E1%B9%87mukh%C4%81ya%20vidmahe%20mah%C4%81sen%C4%81ya%20dh%C4%ABmahi">Mahānārāyaṇa Upaniṣad 3.5, in this edition</a></p>
+                <h4>Strength directed by attention</h4>
+                <p>As a devotional reading of this wording, Mahāsena suggests power gathered toward a purpose, and the six faces give that power a form to contemplate. The prayer’s final verb, <i lang="sa-Latn">pracodayāt</i>, makes the recitation a request for direction. The lines move from recognizing a power to attending to it and finally asking how it might guide one’s response.</p>
+              </div>
+            </details>
+            <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Ṣaṇmukha Gayatri · Sanskrit Documents</a></p></div>
+          </div>
+          </article>
+<article class="mantra" id="durga" aria-labelledby="durga-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="durga-title">Durga</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ कात्यायन्यै विद्महे<br>कन्याकुमार्यै धीमहि ।<br>तन्नो दुर्गा प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ kātyāyanyai vidmahe<br>kanyākumāryai dhīmahi<br>tanno durgā pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Kātyāyanī. We meditate on Kanyākumārī, the maiden goddess. May Durgā inspire us.</p>
+              <p>The names Kātyāyanī, Kanyākumārī, and Durgā address the goddess in succession. <i lang="sa-Latn">Kanyākumārī</i> means the maiden goddess and gives the second line its particular image for meditation. Durgā is the name used when the reciter asks for guidance.</p>
+              <p>The sequence brings maidenhood and protective strength into a single devotional address. The verbs carry the prayer from the wish to know the goddess, through meditation on her form, to a request for guidance.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The verse in the Mahānārāyaṇa Upaniṣad</h4>
+                <p>The edition linked here preserves the sequence Kātyāyanī, Kanyākumārī, and Durgā among a series of deity invocations. Each name has a distinct function in the sentence. The first two identify whom we seek to know and meditate on, while Durgā is the subject of the closing request for inspiration.</p>
+                <p class="commentary-source"><a href="https://indike.org/pramana/in.veda.upanisad.vaisnava.yajniki#:~:text=kany%C4%81kum%C4%81ryai%20dh%C4%ABmahi">Mahānārāyaṇa Upaniṣad 3.12, in this edition</a></p>
+                <h4>Refuge in the Nārāyaṇī Stuti</h4>
+                <p>The Devī Māhātmya offers a related devotional context. In 11.10–12, the gods praise the goddess as auspicious, as the power behind creation, preservation, and dissolution, and as a refuge for those in distress. In 11.24–25, they ask Durgā for protection from fear and Kātyāyanī to protect them through her gentle face. These verses give the Gāyatrī’s appeal for guidance a concrete setting.</p>
+                <p class="commentary-source"><a href="https://devimahatmya.com/book/chapter-11-hymn-to-narayani/">Devī Māhātmya 11.10–12 and 11.24–25</a></p>
+              </div>
+            </details>
+            <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Durgā Gayatri · Sanskrit Documents</a></p></div>
+          </div>
+          </article>
+<article class="mantra" id="yoga-narasimha" aria-labelledby="yoga-narasimha-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="yoga-narasimha-title">Yoga Narasimha</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ वज्रनखाय विद्महे<br>तीक्ष्णदंष्ट्राय धीमहि ।<br>तन्नो नृसिंहः प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ vajranakhāya vidmahe<br>tīkṣṇadaṃṣṭrāya dhīmahi<br>tanno nṛsiṃhaḥ pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know the one with thunderbolt claws. We meditate on the one with sharp fangs. May Narasimha inspire us.</p>
+              <p><i lang="sa-Latn">Vajranakha</i> combines <i lang="sa-Latn">vajra</i>, thunderbolt, and <i lang="sa-Latn">nakha</i>, claw. <i lang="sa-Latn">Tīkṣṇadaṃṣṭra</i> gives a second image, the one with sharp fangs. The claws and fangs come before the name Nṛsiṃha, the man-lion, so the verse builds its image before naming him.</p>
+              <p>The fierce epithets accompany a prayer for guidance. In the Yoga Narasimha reading of this card, the same formidable figure is contemplated in a steady, seated posture. The coexistence of force and composure gives the reciter a way to reflect on strength held in reserve and directed with care.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The wording and its setting</h4>
+                <p>The translation of Nārada Purāṇa chapter 71 gives this sequence of epithets in a note to its description of Nṛsiṃha worship. Both belong to the body of the invoked deity. Reading them together makes the object of meditation unusually concrete, and the closing request turns from what the deity looks like to what the devotee asks of him.</p>
+                <p class="commentary-source"><a href="https://www.wisdomlib.org/hinduism/book/narada-purana-english/d/doc1857933.html">Nārada Purāṇa 71, note 15</a></p>
+                <h4>What the yoga form adds</h4>
+                <p>South Indian sculptures of Yoga Narasimha depict the lion-faced deity seated, sometimes with a <i lang="sa-Latn">yogapaṭṭa</i>, a band supporting the posture. That iconography supplies the meditative setting for this card. It brings stillness into a reading whose spoken words retain the claws and fangs of the fierce form.</p>
+                <p class="commentary-source"><a href="https://www.metmuseum.org/art/collection/search/39251">The Met’s Yoga Narasimha sculpture</a> · <a href="https://asia.si.edu/wp-content/uploads/2023/07/09-9_yoga_4.pdf#page=31">Smithsonian study of the yoga band</a></p>
+              </div>
+            </details>
+            <div class="notes">
+              <p>This card uses the Narasimha Gayatri for Yoga Narasimha practice. The verse names Nṛsiṃha.</p>
+              <p><a href="https://www.drikpanchang.com/vedic-mantra/gods/lord-narasimha/mantra/narasimha-gayatri-mantra.html?lang=en">Narasimha Gayatri · Drik Panchang</a></p>
+            </div>
+          </div>
+          </article>
+<article class="mantra" id="angala-parameshwari" aria-labelledby="angala-parameshwari-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="angala-parameshwari-title">Angala Parameshwari</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ अङ्गाल परमेश्वर्यै विद्महे<br>श्मशानवासिन्यै धीमहि ।<br>तन्नो देवी प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ aṅgāla parameśvaryai vidmahe<br>śmaśānavāsinyai dhīmahi<br>tanno devī pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Angala Parameshwari. We meditate on her who dwells in the cremation ground. May the Goddess inspire us.</p>
+              <p><i lang="sa-Latn">Parameśvarī</i> addresses the supreme goddess. The middle line gives Angala Parameshwari a sharply defined place, <i lang="sa-Latn">śmaśāna</i>, the cremation ground. <i lang="sa-Latn">Vāsinī</i> means one who dwells there. Taken together, the phrases invite the devotee to contemplate the Mother in a place associated with death and impermanence.</p>
+              <p>The final line addresses her simply as <i lang="sa-Latn">Devī</i>, the Goddess. In a devotional reading, the prayer asks for the steadiness to face what is frightening or difficult to look at. The closeness of the Mother and the severity of the setting give this version its distinctive character.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The Melmalayanur tradition</h4>
+                <p>The Viluppuram district account situates Angala Parameshwari at Melmalayanur and describes pilgrims setting out cooked grain in the burning ground during a festival there. This gives the middle line a concrete parallel in local worship. The district account documents the temple tradition. The published devotional version linked below supplies the wording recited on this card.</p>
+                <p class="commentary-source"><a href="https://viluppuram.nic.in/tourist-place/melmalaiyanur/">Melmalayanur temple and festival · Viluppuram District</a> · <a href="https://www.devotionalsculpture.com/post/angalamman-the-fierce-mother-goddess-of-melmalayanur">Published Angalamman Gāyatrī version</a></p>
+                <h4>A devotional reading of the cremation ground</h4>
+                <p>The epithet makes the cremation ground a place of encounter with the goddess. For a reader reflecting on the verse, it can also bring mortality and loss into view without turning away from the presence of the Mother. The closing request then asks for guidance in meeting those realities. This is a reflective reading of the wording on this card.</p>
+              </div>
+            </details>
+            <div class="notes">
+              <p>This is a published devotional version for Angalamman. The Devanagari and IAST render the source’s Roman spelling. Family recitations may differ.</p>
+              <p><a href="https://www.devotionalsculpture.com/post/angalamman-the-fierce-mother-goddess-of-melmalayanur">Angalamman Gayatri · Devotional Sculpture</a></p>
+            </div>
+          </div>
+          </article>
+<article class="mantra" id="shiva" aria-labelledby="shiva-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="shiva-title">Shiva</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ महादेवाय विद्महे<br>रुद्रमूर्तये धीमहि ।<br>तन्नः शिवः प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ mahādevāya vidmahe<br>rudramūrtaye dhīmahi<br>tannaḥ śivaḥ pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Mahādeva, the great god. We meditate on him in the form of Rudra. May Shiva inspire us.</p>
+              <p><i lang="sa-Latn">Mahādeva</i>, the great god, opens the verse. <i lang="sa-Latn">Rudramūrti</i> then directs meditation toward a specific form, Rudra. The last line invokes Śiva, a name that also carries the sense of auspiciousness.</p>
+              <p>The verse holds together the force associated with Rudra and the blessing sought from Śiva. Its movement is from recognition, through meditation, to a request that the deity guide us. A devotional reading can take this as a prayer to meet intense or unsettling circumstances with clarity and care.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>Rudra as fierce and auspicious</h4>
+                <p>The eighth section of the Śrī Rudram addresses the deity as Rudra, salutes fierce forms, and offers homage to the auspicious and the more auspicious. These names stand within the same litany. The passage gives a Vedic parallel for the juxtaposition in this Gāyatrī, whose middle and closing lines address Rudra’s form and Śiva’s auspicious name.</p>
+                <p class="commentary-source"><a href="https://vedshala.org/taittiriya-samhita/4/5/8">Śrī Rudram · Taittirīya Saṃhitā 4.5.8</a></p>
+                <h4>An appeal for the gracious face of power</h4>
+                <p>At the opening of the Rudram, the worshipper addresses Rudra’s bow and arrows and asks him to be gracious through the auspicious form of his weapons. Read alongside this Gāyatrī, that appeal gives a concrete example of how a prayer can acknowledge formidable power and ask how it may act for well-being.</p>
+                <p class="commentary-source"><a href="https://indike.org/pramana/in.veda.samhita.krsnayajur%2Ataittiriya.4.5.1.1">Śrī Rudram · Taittirīya Saṃhitā 4.5.1.1</a></p>
+              </div>
+            </details>
+            <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Śiva Gayatri · Sanskrit Documents</a></p></div>
+          </div>
+          </article>
+<article class="mantra" id="dakshinamurti" aria-labelledby="dakshinamurti-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="dakshinamurti-title">Dakshinamurti</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ दक्षिणामूर्तये विद्महे<br>ध्यानस्थाय धीमहि ।<br>तन्नो धीशः प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ dakṣiṇāmūrtaye vidmahe<br>dhyānasthāya dhīmahi<br>tanno dhīśaḥ pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know Dakshinamurti. We meditate on him who is established in meditation. May the lord of understanding inspire us.</p>
+              <p>Dakṣiṇāmūrti is Śiva in the form of the south-facing teacher. The phrase <i lang="sa-Latn">dhyānasthāya</i> describes him as abiding in meditation, and <i lang="sa-Latn">dhīśaḥ</i> addresses him as lord of understanding. The verse joins the teacher’s posture to his role. The one to whom the reciter turns for instruction is himself established in contemplation.</p>
+              <p>The last line asks for understanding to be awakened in the learner. On this reading, the act of attending to the still teacher prepares the reciter to recognize what becomes clear through that attention.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The teacher beneath the banyan</h4>
+                <p>The meditation verses associated with the Dakṣiṇāmūrti Stotra picture a young teacher beneath a banyan tree, with older students and a teaching conveyed through silence. The reversal of age puts the emphasis on understanding itself, and the silence gives the students room to see for themselves. This scene supplies a devotional context for <i lang="sa-Latn">dhyānasthāya</i> and <i lang="sa-Latn">dhīśaḥ</i>.</p>
+                <p class="commentary-source"><a href="https://www.kamakoti.org/shlokas/kshlok5.htm">Dakṣiṇāmūrti Stotra and meditation verses · Kanchi Kamakoti Peetham</a> · <a href="https://asia.si.edu/education/educator-resources/encountering-religion-in-asian-art/explore-by-object/object/shiva-as-teacher-dakshinamurti-shiva-who-faces-south/">Dakṣiṇāmūrti as teacher · Smithsonian</a></p>
+                <h4>The mirror in the stotra</h4>
+                <p>The stotra’s opening verse compares the world to a city seen in a mirror and also invokes the experience of a dream that seems external until waking. In its Advaita reading, the images invite inquiry into how a world of names and forms appears in awareness. Beside the Gāyatrī, this example gives the prayer for understanding a precise object of reflection.</p>
+                <p class="commentary-source"><a href="https://greenmesg.org/stotras/shiva/dakshinamurthy_stotram.php">Dakṣiṇāmūrti Stotra, opening verse · GreenMesg</a></p>
+              </div>
+            </details>
+            <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Dakṣiṇāmūrti Gayatri · Sanskrit Documents</a></p></div>
+          </div>
+          </article>
+<article class="mantra" id="lakshmi" aria-labelledby="lakshmi-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="lakshmi-title">Lakshmi</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ महादेव्यै च विद्महे<br>विष्णुपत्न्यै च धीमहि ।<br>तन्नो लक्ष्मीः प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ mahādevyai ca vidmahe<br>viṣṇupatnyai ca dhīmahi<br>tanno lakṣmīḥ pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know the great goddess. We meditate on the consort of Vishnu. May Lakshmi inspire us.</p>
+              <p><i lang="sa-Latn">Mahādevī</i> names Lakṣmī as the great goddess, and <i lang="sa-Latn">Viṣṇupatnī</i> identifies her as Viṣṇu’s consort. The two occurrences of <i lang="sa-Latn">ca</i>, “and,” link the first two invocations. Her greatness and her relationship to the deity who sustains the world both belong to the same act of contemplation.</p>
+              <p>The final appeal asks Lakṣmī for inspiration. Her association with flourishing invites reflection on what makes a life or community thrive and what understanding helps sustain it.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>Śrī and Viṣṇu in the Viṣṇu Purāṇa</h4>
+                <p>Book 1, chapter 8 pairs Viṣṇu with Śrī through a series of related qualities, among them the moon and its radiance. Those pairings give the word <i lang="sa-Latn">Viṣṇupatnī</i> a theological setting. The relationship is portrayed through the mutual presence of two qualities in the world, which is a richer object of meditation than the title by itself supplies.</p>
+                <p class="commentary-source"><a href="https://wiswo.org/books/_resources/book-reference-pdfs/Taylor-2021-Visnu-Purana.pdf#page=87">Viṣṇu Purāṇa 1.8 · McComas Taylor’s translation</a></p>
+                <h4>What flourishes when Śrī returns</h4>
+                <p>In chapter 9, after the churning of the ocean and Śrī’s return, the narrative describes renewed prosperity and a turn toward virtue. Indra’s hymn praises her in connection with speech and knowledge as well as good fortune. Read alongside the closing request that Lakṣmī inspire us, the episode puts material well-being within a wider picture of a life and a world able to flourish.</p>
+                <p class="commentary-source"><a href="https://wiswo.org/books/_resources/book-reference-pdfs/Taylor-2021-Visnu-Purana.pdf#page=96">Viṣṇu Purāṇa 1.9 · Indra’s praise of Śrī</a></p>
+              </div>
+            </details>
+            <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Lakṣmī Gayatri · Sanskrit Documents</a></p></div>
+          </div>
+          </article>
+<article class="mantra" id="ganesha" aria-labelledby="ganesha-title" tabindex="-1">
+          <div class="reading-face">
+            <p class="category">Deity Gayatri</p>
+            <h2 id="ganesha-title">Ganesha</h2>
+            <blockquote class="verse">
+              <p class="sanskrit" lang="sa-Deva">ॐ एकदन्ताय विद्महे<br>वक्रतुण्डाय धीमहि ।<br>तन्नो दन्ती प्रचोदयात् ॥</p>
+              <p class="iast" lang="sa-Latn">oṃ ekadantāya vidmahe<br>vakratuṇḍāya dhīmahi<br>tanno dantī pracodayāt</p>
+            </blockquote>
+          </div>
+          <div class="reading-details">
+            <section class="meaning">
+              <h3>Meaning</h3>
+              <p class="translation">May we know the single-tusked one. We meditate on him with the curved trunk. May the tusked one inspire us.</p>
+              <p><i lang="sa-Latn">Ekadanta</i> points to Gaṇeśa’s single tusk. <i lang="sa-Latn">Vakra</i> means curved and <i lang="sa-Latn">tuṇḍa</i> means trunk or snout. The first two lines build the meditation out of recognizable features. The tusk draws attention first, and the curved trunk fixes the form in the mind.</p>
+              <p>The third line returns to the tusk through <i lang="sa-Latn">Dantī</i>, the tusked one, and asks him to inspire us. The visual movement of the verse is simple and deliberate. What begins as recognition of a familiar image becomes a request for the clarity to proceed.</p>
+            </section>
+            <details class="commentary">
+              <summary>Detailed commentary</summary>
+              <div class="commentary-body">
+                <h4>The Gāyatrī in the Gaṇapati Atharvaśīrṣa</h4>
+                <p>A closely related form of this Gāyatrī appears in the Gaṇapati Atharvaśīrṣa. The text first addresses Gaṇapati as the directly manifest reality and the Self, then gives the Gāyatrī and a fuller visualization of the deity. In that sequence, the single tusk and curved trunk give the devotee a concrete form through which to approach the text’s wider theological claims.</p>
+                <p class="commentary-source"><a href="https://sanskritdocuments.org/doc_ganesha/atharva.html">Gaṇapati Atharvaśīrṣa · Sanskrit Documents</a> · <a href="https://www.greenmesg.org/stotras/ganesha/ganapati_atharvashirsha.php">Gaṇapati Atharvaśīrṣa · English rendering</a></p>
+                <h4>The remover of obstacles and the request for insight</h4>
+                <p>Later in the Atharvaśīrṣa, Gaṇapati is saluted as the remover of obstacles. The Gāyatrī’s own closing request is for inspiration. Together, the two expressions suggest a devotional reading in which the reciter asks both for the way to open and for the understanding to recognize it.</p>
+              </div>
+            </details>
+            <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Gaṇeśa Gayatri · Sanskrit Documents</a></p></div>
+          </div>
+          </article></template>
+<dialog class="word-dialog" id="word-dialog" aria-labelledby="word-title" aria-describedby="word-definition">
+    <h2 id="word-title" lang="sa-Deva"></h2>
+    <p class="iast" id="word-iast" lang="sa-Latn"></p>
+    <p id="word-definition"></p>
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+  </dialog>
+  <script type="application/json" id="word-definitions">
+    {
+      "savitri": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["भूर्", "bhūr", "Earth, the first of the three worlds invoked."],
+        ["भुवः", "bhuvaḥ", "The space between earth and heaven."],
+        ["स्वः", "svaḥ", "Heaven, the celestial world."],
+        ["तत्", "tat", "That, referring to the radiance."],
+        ["सवितुः", "savituḥ", "Of Savitṛ, the divine impeller."],
+        ["वरेण्यम्", "vareṇyam", "Worthy of choosing or esteeming."],
+        ["भर्गः", "bhargaḥ", "Radiance or splendor."],
+        ["देवस्य", "devasya", "Of the god."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["धियः", "dhiyaḥ", "Thoughts or powers of understanding."],
+        ["यः", "yaḥ", "Who, referring here to Savitṛ."],
+        ["नः", "naḥ", "Our, as in “our understanding.”"],
+        ["प्रचोदयात्", "pracodayāt", "May he inspire or guide."]
+      ],
+      "murugan": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["तत्पुरुषाय", "tatpuruṣāya", "To that Person (tat, “that,” and puruṣa, “person”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["महासेनाय", "mahāsenāya", "To Mahāsena, the one with the great army (mahā, “great,” and senā, “army”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नः", "tannaḥ", "Tat + naḥ, “that one … us.”"],
+        ["षण्मुखः", "ṣaṇmukhaḥ", "The six-faced one (ṣaṣ, “six,” and mukha, “face”)."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "durga": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["कात्यायन्यै", "kātyāyanyai", "To Kātyāyanī, a name of Durgā."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["कन्याकुमार्यै", "kanyākumāryai", "To Kanyākumārī, the maiden goddess."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["दुर्गा", "durgā", "Durgā, the goddess invoked here."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "yoga-narasimha": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["वज्रनखाय", "vajranakhāya", "To the one with thunderbolt claws (vajra, “thunderbolt,” and nakha, “claw”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["तीक्ष्णदंष्ट्राय", "tīkṣṇadaṃṣṭrāya", "To the one with sharp fangs (tīkṣṇa, “sharp,” and daṃṣṭrā, “fang”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["नृसिंहः", "nṛsiṃhaḥ", "Nṛsiṃha, the man-lion (nṛ, “man,” and siṃha, “lion”)."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "angala-parameshwari": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["अङ्गाल परमेश्वर्यै", "aṅgāla parameśvaryai", "To Angala Parameshwari. Parameśvarī means “supreme goddess.”"],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["श्मशानवासिन्यै", "śmaśānavāsinyai", "To her who dwells in the cremation ground (śmaśāna, “cremation ground,” and vāsinī, “female dweller”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["देवी", "devī", "The Goddess."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "shiva": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["महादेवाय", "mahādevāya", "To the great god (mahā, “great,” and deva, “god”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["रुद्रमूर्तये", "rudramūrtaye", "To him in the form of Rudra (Rudra and mūrti, “form”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नः", "tannaḥ", "Tat + naḥ, “that one … us.”"],
+        ["शिवः", "śivaḥ", "Śiva, the auspicious one."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "dakshinamurti": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["दक्षिणामूर्तये", "dakṣiṇāmūrtaye", "To Dakṣiṇāmūrti, Śiva as the south-facing teacher."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["ध्यानस्थाय", "dhyānasthāya", "To him who is established in meditation (dhyāna, “meditation,” and stha, “standing or abiding”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["धीशः", "dhīśaḥ", "Lord of understanding (dhī, “understanding,” and īśa, “lord”)."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "lakshmi": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["महादेव्यै", "mahādevyai", "To the great goddess (mahā, “great,” and devī, “goddess”)."],
+        ["च", "ca", "And or also."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["विष्णुपत्न्यै", "viṣṇupatnyai", "To the consort of Viṣṇu (Viṣṇu and patnī, “wife or consort”)."],
+        ["च", "ca", "And or also."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["लक्ष्मीः", "lakṣmīḥ", "Lakṣmī, the goddess invoked here."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ],
+      "ganesha": [
+        ["ॐ", "oṃ", "The sacred syllable Om."],
+        ["एकदन्ताय", "ekadantāya", "To the single-tusked one (eka, “one,” and danta, “tusk”)."],
+        ["विद्महे", "vidmahe", "May we know or come to understand."],
+        ["वक्रतुण्डाय", "vakratuṇḍāya", "To the one with the curved trunk (vakra, “curved,” and tuṇḍa, “trunk”)."],
+        ["धीमहि", "dhīmahi", "We meditate on or contemplate."],
+        ["तन्नो", "tanno", "Tat + naḥ in this recited form, “that one … us.”"],
+        ["दन्ती", "dantī", "The tusked one."],
+        ["प्रचोदयात्", "pracodayāt", "May he or she inspire or guide."]
+      ]
+    }
+  </script>
+<script type="application/json" id="ganapatiVerses">[[[["नमामि देवं सकलार्थदं तं सुवर्णवर्णं भुजगोपवीतम् ।", "namāmi devaṃ sakalārthadaṃ taṃ suvarṇavarṇaṃ bhujagopavītam |", "I bow to the god who grants every aim, golden in complexion, with a serpent for his sacred thread."], ["गजाननं भास्करमेकदन्तं लम्बोदरं वारिभवासनं च ॥ १ ॥", "gajānanaṃ bhāskaramekadantaṃ lambodaraṃ vāribhavāsanaṃ ca || 1 ||", "Elephant-faced and radiant as the sun, he has a single tusk, a generous belly and a lotus for his seat."]], ["sakalārthadam · giver of all aims", "bhujagopavītam · wearing a serpent as sacred thread", "vāribhava · water-born, a lotus"]], [[["केयूरिणं हारकिरीटजुष्टं चतुर्भुजं पाशवराभयानि ।", "keyūriṇaṃ hārakirīṭajuṣṭaṃ caturbhujaṃ pāśavarābhayāni |", "He wears armlets, a necklace and a crown. His four arms display a noose, a gift and the promise of safety."], ["सृणिं च हस्तं गणपं त्रिनेत्रं सचामरस्त्रीयुगलेन युक्तम् ॥ २ ॥", "sṛṇiṃ ca hastaṃ gaṇapaṃ trinetraṃ sacāmarastrīyugalena yuktam || 2 ||", "He also holds a goad. Two women with ceremonial fans attend the three-eyed lord of the hosts."]], ["pāśa · noose", "vara · boon", "abhaya · freedom from fear", "sṛṇi · elephant goad"]], [[["षडक्षरात्मानमनल्पभूषं मुनीश्वरैर्भार्गवपूर्वकैश्च ।", "ṣaḍakṣarātmānamanalpabhūṣaṃ munīśvarairbhārgavapūrvakaiśca |", "The very essence of the six syllables, richly adorned, he is served by great sages led by Bhārgava."], ["संसेवितं देवमनाथकल्पं रूपं मनोज्ञं शरणं प्रपद्ये ॥ ३ ॥", "saṃsevitaṃ devamanāthakalpaṃ rūpaṃ manojñaṃ śaraṇaṃ prapadye || 3 ||", "I take refuge in this beautiful form of the god, a support for those who have no protector."]], ["ṣaḍakṣara · six syllables", "anātha · without a protector", "śaraṇaṃ prapadye · I seek shelter"]], [[["वेदान्तवेद्यं जगतामधीशं देवादिवन्द्यं सुकृतैकगम्यम् ।", "vedāntavedyaṃ jagatāmadhīśaṃ devādivandyaṃ sukṛtaikagamyam |", "Vedānta makes him known. He governs the worlds, receives the homage of the gods and is approached through good deeds."], ["स्तम्बेरमास्यं ननु चन्द्रचूडं विनायकं तं शरणं प्रपद्ये ॥ ४ ॥", "stamberamāsyaṃ nanu candracūḍaṃ vināyakaṃ taṃ śaraṇaṃ prapadye || 4 ||", "I take refuge in Vināyaka, the elephant-faced one who wears the moon upon his head."]], ["vedāntavedya · knowable through Vedānta", "sukṛta · good action", "candracūḍa · moon-crested"]], [[["भवाख्यदावानलदह्यमानं भक्तं स्वकीयं परिषिञ्चते यः ।", "bhavākhyadāvānaladahyamānaṃ bhaktaṃ svakīyaṃ pariṣiñcate yaḥ |", "When the wildfire of worldly existence scorches his own devotee, he drenches that devotee with cooling water."], ["गण्डस्रुताम्भोभिरनन्यतुल्यं वन्दे गणेशं च तमोऽरिनेत्रम् ॥ ५ ॥", "gaṇḍasrutāmbhobhirananyatulyaṃ vande gaṇeśaṃ ca tamo’rinetram || 5 ||", "It streams from his elephant temples. I salute incomparable Ganesha, whose eye is the sun, the enemy of darkness."]], ["bhava · worldly existence", "dāvānala · forest fire", "gaṇḍa · cheek or temple"]], [[["शिवस्य मौलाववलोक्य चन्द्रं सुशुण्डया मुग्धतया स्वकीयम् ।", "śivasya maulāvavalokya candraṃ suśuṇḍayā mugdhatayā svakīyam |", "Seeing the moon on Shiva’s head, the innocent child reaches toward it with his trunk."], ["भग्नं विषाणं परिभाव्य चित्ते आकृष्टचन्द्रो गणपोऽवतान्नः ॥ ६ ॥", "bhagnaṃ viṣāṇaṃ paribhāvya citte ākṛṣṭacandro gaṇapo’vatānnaḥ || 6 ||", "He thinks it is his own broken tusk and pulls the moon toward him. May this Gaṇapa protect us."]], ["mauli · crown of the head", "viṣāṇa · tusk", "avatāt · may he protect"]], [[["पितुर्जटाजूटतटे सदैव भागीरथी तत्र कुतूहलेन ।", "piturjaṭājūṭataṭe sadaiva bhāgīrathī tatra kutūhalena |", "High on the piled locks of his father is the river Bhāgīrathī. The child is full of curiosity."], ["विहर्तुकामः स महीध्रपुत्र्या निवारितः पातु सदा गजास्यः ॥ ७ ॥", "vihartukāmaḥ sa mahīdhraputryā nivāritaḥ pātu sadā gajāsyaḥ || 7 ||", "He wants to play there, but the mountain’s daughter, Parvati, stops him. May the elephant-faced child always guard us."]], ["jaṭājūṭa · mass of matted locks", "Bhāgīrathī · Ganga", "mahīdhraputrī · daughter of the mountain"]], [[["लम्बोदरो देवकुमारसङ्घैः क्रीडन्कुमारं जितवान्निजेन ।", "lambodaro devakumārasaṅghaiḥ krīḍankumāraṃ jitavānnijena |", "Playing among the children of the gods, the round-bellied boy defeats his brother Kumāra."], ["करेण चोत्तोल्य ननर्त रम्यं दन्तावलास्यो भयतः स पायात् ॥ ८ ॥", "kareṇa cottolya nanarta ramyaṃ dantāvalāsyo bhayataḥ sa pāyāt || 8 ||", "Lifting him up with his trunk, he dances delightfully. May the elephant-faced one free us from fear."]], ["lambodara · large-bellied one", "kara · hand or elephant trunk", "nanarta · he danced"]], [[["आगत्य योच्चैर्हरिनाभिपद्मं ददर्श तत्राशु करेण तच्च ।", "āgatya yoccairharinābhipadmaṃ dadarśa tatrāśu kareṇa tacca |", "He comes upon the lotus rising from Vishnu’s navel and quickly reaches for it with his trunk."], ["उद्धर्तुमिच्छन्विधिवादवाक्यं मुमोच भूत्वा चतुरो गणेशः ॥ ९ ॥", "uddhartumicchanvidhivādavākyaṃ mumoca bhūtvā caturo gaṇeśaḥ || 9 ||", "He wants to pull it out. A playful exchange with Brahmā follows the gesture. The wording about who speaks or lets go differs across readings."]], ["Hari · Vishnu", "nābhipadma · navel lotus", "Vidhi · Brahmā"]], [[["निरन्तरं संस्कृतदानपट्‍टे लग्नां तु गुञ्जद्भ्रमरावलीं वै ।", "nirantaraṃ saṃskṛtadānapaṭṭe lagnāṃ tu guñjadbhramarāvalīṃ vai |", "A buzzing line of bees clings to the fragrant flow along the temples of the elephant’s head."], ["तं श्रोत्रतालैरपसारयन्तं स्मरेद्गजास्यं निजहृत्सरोजे ॥ १० ॥", "taṃ śrotratālairapasārayantaṃ smaredgajāsyaṃ nijahṛtsaroje || 10 ||", "Remember him in the lotus of your own heart as he fans the bees away with his flapping ears."]], ["bhramara · bee", "śrotra · ear", "hṛtsaroja · heart-lotus"]], [[["विश्वेशमौलिस्थितजह्नुकन्या जलं गृहीत्वा निजपुष्करेण ।", "viśveśamaulisthitajahnukanyā jalaṃ gṛhītvā nijapuṣkareṇa |", "With the tip of his trunk he draws up the water of Ganga, daughter of Jahnu, from the head of the Lord of all."], ["हरं सलीलं पितरं स्वकीयं प्रपूजयन्हस्तिमुखः स पायात् ॥ ११ ॥", "haraṃ salīlaṃ pitaraṃ svakīyaṃ prapūjayanhastimukhaḥ sa pāyāt || 11 ||", "Playfully he offers worship to his own father, Hara. May that elephant-faced son look after us."]], ["jahnukanyā · Ganga", "puṣkara · tip of an elephant’s trunk", "Hara · Shiva"]], [[["स्तम्बेरमास्यं घुसृणाङ्गरागं सिन्दूरपूरारुणकान्तकुम्भम् ।", "stamberamāsyaṃ ghusṛṇāṅgarāgaṃ sindūrapūrāruṇakāntakumbham |", "His elephant face is anointed with saffron. Vermilion gives the rounded domes of his forehead a rich red glow."], ["कुचन्दनाश्लिष्टकरं गणेशं ध्यायेत्स्वचित्ते सकलेष्टदं तम् ॥ १२ ॥", "kucandanāśliṣṭakaraṃ gaṇeśaṃ dhyāyetsvacitte sakaleṣṭadaṃ tam || 12 ||", "Contemplate Ganesha within, his trunk touched by fragrant paste, the one to whom people bring all their wishes."]], ["ghusṛṇa · saffron", "sindūra · vermilion", "dhyāyet · one should meditate"]], [[["स भीष्ममातुर्निजपुष्करेण जलं समादाय कुचौ स्वमातुः ।", "sa bhīṣmamāturnijapuṣkareṇa jalaṃ samādāya kucau svamātuḥ |", "Taking water from Ganga, the mother of Bhīṣma, in the tip of his trunk, he turns to his own mother."], ["प्रक्षालयामास षडास्यपीतौ स्वार्थं मुदेऽसौ कलभाननोऽस्तु ॥ १३ ॥", "prakṣālayāmāsa ṣaḍāsyapītau svārthaṃ mude’sau kalabhānano’stu || 13 ||", "He washes her breasts after his six-faced brother has nursed, ready for his own turn. May the little elephant bring us joy."]], ["bhīṣmamātṛ · Bhīṣma’s mother, Ganga", "ṣaḍāsya · the six-faced Skanda", "mud · joy"]], [[["सिञ्चाम नागं शिशुभावमाप्तं केनापि सत्कारणतो धरित्र्याम् ।", "siñcāma nāgaṃ śiśubhāvamāptaṃ kenāpi satkāraṇato dharitryām |", "Let us sprinkle water over the elephant who has taken the form of a child on earth for a worthy purpose."], ["वक्तारमाद्यं नियमादिकानां लोकैकवन्द्यं प्रणमामि विघ्नम् ॥ १४ ॥", "vaktāramādyaṃ niyamādikānāṃ lokaikavandyaṃ praṇamāmi vighnam || 14 ||", "I bow to Vighna, the one revered throughout the world, the first to teach the disciplines of conduct."]], ["siñcāma · let us sprinkle", "śiśubhāva · state of childhood", "niyama · observance or rule"]], [[["आलिङ्गितं चारुरुचा मृगाक्ष्या सम्भोगलोलं मदविह्वलाङ्गम् ।", "āliṅgitaṃ cārurucā mṛgākṣyā sambhogalolaṃ madavihvalāṅgam |", "A radiant, doe-eyed companion embraces him. He longs for union, his limbs overcome with delight."], ["विघ्नौघविध्वंसनसक्तमेकं नमामि कान्तं द्विरदाननं तम् ॥ १५ ॥", "vighnaughavidhvaṃsanasaktamekaṃ namāmi kāntaṃ dviradānanaṃ tam || 15 ||", "I bow to the beloved elephant-faced one, intent on sweeping away the multitude of obstacles."]], ["mṛgākṣī · doe-eyed woman", "vighnaugha · mass of obstacles", "kānta · beloved"]], [[["हेरम्ब उद्यद्रविकोटिकान्तः पञ्चाननेनापि विचुम्बितास्यः ।", "heramba udyadravikoṭikāntaḥ pañcānanenāpi vicumbitāsyaḥ |", "Heramba shines like ten million rising suns. Five-faced Shiva kisses his face."], ["मुनीन्सुरान्भक्तजनांश्च सर्वान्स पातु रथ्यासु सदा गजास्यः ॥ १६ ॥", "munīnsurānbhaktajanāṃśca sarvānsa pātu rathyāsu sadā gajāsyaḥ || 16 ||", "May the elephant-faced one always guard sages, gods and devotees alike on the roads they travel."]], ["Heramba · a name of Ganesha", "pañcānana · five-faced Shiva", "rathyāsu · on the streets"]], [[["द्वैपायनोक्तानि स निश्चयेन स्वदन्तकोट्या निखिलं लिखित्वा ।", "dvaipāyanoktāni sa niścayena svadantakoṭyā nikhilaṃ likhitvā |", "With the tip of his own tusk he writes down everything Dvaipāyana, the sage Vyāsa, has spoken."], ["दन्तं पुराणं शुभमिन्दुमौलिस्तपोभिरुग्रं मनसा स्मरामि ॥ १७ ॥", "dantaṃ purāṇaṃ śubhamindumaulistapobhirugraṃ manasā smarāmi || 17 ||", "I hold in mind the tusk, the sacred ancient account and the moon-crested ascetic. The final line has variant readings."]], ["Dvaipāyana · Vyāsa", "dantakoṭi · tip of the tusk", "likhitvā · having written"]], [[["क्रीडातटान्ते जलधाविभास्ये वेलाजले लम्बपतिः प्रभीतः ।", "krīḍātaṭānte jaladhāvibhāsye velājale lambapatiḥ prabhītaḥ |", "At the water’s edge, where the elephant-faced child has been playing, the incoming tide frightens him."], ["विचिन्त्य कस्येति सुरास्तदा तं विश्वेश्वरं वाग्भिरभिष्टुवन्ति ॥ १८ ॥", "vicintya kasyeti surāstadā taṃ viśveśvaraṃ vāgbhirabhiṣṭuvanti || 18 ||", "The gods wonder whose child this is. Then they raise their voices to praise him as the Lord of all."]], ["velājala · tidal water", "prabhīta · frightened", "viśveśvara · lord of the universe"]], [[["वाचां निमित्तं स निमित्तमाद्यं पदं त्रिलोक्यामददत्स्तुतीनाम् ।", "vācāṃ nimittaṃ sa nimittamādyaṃ padaṃ trilokyāmadadatstutīnām |", "He is the source of speech, the first cause. He gives the three worlds the very words with which to praise him."], ["सर्वैश्च वन्द्यं न च तस्य वन्द्यः स्थाणोः परं रूपमसौ स पायात् ॥ १९ ॥", "sarvaiśca vandyaṃ na ca tasya vandyaḥ sthāṇoḥ paraṃ rūpamasau sa pāyāt || 19 ||", "Everyone venerates him, and none stands above him. May he protect us as the supreme form of Sthāṇu, Shiva."]], ["vāc · speech", "nimitta · cause", "Sthāṇu · the steadfast one, Shiva"]], [[["इमां स्तुतिं यः पठतीह भक्त्या समाहितप्रीतिरतीव शुद्धः ।", "imāṃ stutiṃ yaḥ paṭhatīha bhaktyā samāhitaprītiratīva śuddhaḥ |", "Whoever reads this hymn with devotion, with affection gathered into steady attention and a pure heart,"], ["संसेव्यते चेन्दिरया नितान्तं दारिद्र्यसङ्घं स विदारयेन्नः ॥ २० ॥", "saṃsevyate cendirayā nitāntaṃ dāridryasaṅghaṃ sa vidārayennaḥ || 20 ||", "receives the constant service of Indirā, the goddess of prosperity. May he break apart the burden of our poverty."]], ["stuti · hymn of praise", "bhaktyā · with devotion", "Indirā · Lakshmi", "dāridrya · poverty"]]]</script>
 <script>
 const $=id=>document.getElementById(id);
 const icons=[
@@ -337,19 +765,177 @@ const dailyJapa = [
  tamil:'அங் சிங் நசி மசி',dev:'अङ् सिङ् नसि मसि',roman:'Ang Sing Nasi Masi',
  meaning:'The note pairs this recitation with Budha and describes both as auspicious. The sounds are preserved without assigning them an unverified literal meaning.',
  words:[['Ang · Sing','This opening distinguishes Ketu from Budha’s Vang Yang.'],['Nasi · Masi','The same closing sounds complete both rounds. Use the pronunciation and pauses taught by your astrologer.']],
- reflection:'The preceding reflection asks what still needs investigation. Here, ask what can be laid down. Before the closing peace invocation, try reducing a complicated concern to one clear sentence and letting the rest wait.',
+ reflection:'After reflecting on what you can responsibly promise, ask what can be laid down. Before the closing peace invocation, try reducing a complicated concern to one clear sentence and letting the rest wait.',
  chart:'Ketu occupies Sagittarius in your 2nd house of speech and resources. Its ruler Jupiter joins the Moon in Libra in the 12th. The connection between speech and solitude gives you a way to reflect on what deserves to be said and what can be released.',
  basis:'You set 11 repetitions for the Tamil formula. BPHS 84.18 lists Ketuṃ kṛṇvan as a separate Vedic opening. Its formal total does not apply here.',ref:84}
 ];
-let tab=3,selected=0,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
-const countSlots=Math.max(practices.length,...dailyJapa.map(j=>j.slot+1));
+let tab=4,selected=26,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
+const countSlots=37;
 function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||'[]');counts=Array.from({length:countSlots},(_,i)=>Number.isSafeInteger(a[i])&&a[i]>=0?a[i]:0);targets=JSON.parse(localStorage.getItem('sadhana.targets.v2')||'{}')||{}}catch{counts=Array(countSlots).fill(0);saved=false}}
 read();
-const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i][2];
+const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??(i===35?1:0);
 const btn=(i,label)=>`<button data-p="${i}">${label||practices[i][0]} →</button>`;
-function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Practice library','Daśā timing','Mantra reference','Daily japa'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources','Eight mantras · 72 repetitions'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
-function progress(){const n=counts[selected],t=target(selected);$('count').textContent=n+' / '+t;$('meter').max=t;$('meter').value=Math.min(n,t);$('minus').disabled=!n;$('plus').textContent=n>=t?'Continue +1':'Count +1';$('caption').textContent=n>=t?'Practice complete':'Recitations today'; practices.forEach((p,i)=>{let a=counts[i]>=target(i)?'✓ '+counts[i]:counts[i]+' / '+target(i);if($('n'+i))$('n'+i).textContent=a;$('pick').options[i].textContent=p[0]+' · '+a});$('done').textContent=practices.filter((p,i)=>counts[i]>=target(i)).length+' completed'}
-function change(delta){if(day!==today()){day=today();read()}else if(saved)read();counts[selected]=Math.max(0,counts[selected]+delta);try{localStorage.setItem('sadhana.v1.'+day,JSON.stringify(counts));saved=true}catch{saved=false}progress();banner()}
+function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference','Daily japa','My sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources','Eight mantras · 72 repetitions','Three families · 72 repetitions · One stotra'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
+// Existing storage positions 0–26 are shared with Daily Japa. New readings
+// have fixed positions so changing display order never moves a saved count.
+const families=[
+ {title:'Planetary Mantras',icon:3,groups:[
+ ['Siddhar · Daily',[26,25]],['Siddhar · For review',[36,24]],
+ ['Navagraha · Vedic and nāma forms',[3,7,8,9,0,10,11,12,13]]]},
+ {title:'Gayatri Mantras',icon:1,groups:[
+ ['Daily',[5,23]],['Deity Gayatris',[27,28,29,30,31,32,33,34]]]},
+ {title:'Deity Mantras & Stotras',icon:4,groups:[
+ ['Ganapati',[35,4]],['Vishnu & Narasimha',[20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
+ ['Devi',[21,2,19,1,16]],['Surya',[17]]]}
+];
+const gayatriIDs={5:'savitri',23:'bhagavathy',27:'murugan',28:'durga',29:'yoga-narasimha',30:'angala-parameshwari',31:'shiva',32:'dakshinamurti',33:'lakshmi',34:'ganesha'};
+const gayatriStudy={
+ 27:'Mars rules your ascendant and your 6th house. Its conjunction with Saturn in Virgo suggests a question for Murugan worship. What would turn a first burst of courage into steady service?',
+ 28:'Venus, your 7th lord, is 12th from Mercury. BPHS 58.19 names Durga japa for Mercury–Venus. This Gayatri is one devotional form, with no specific daily count assigned by that passage.',
+ 29:'Your Kula Devatā sequence opens with Yoga Narasimhar. Mars and Saturn share Virgo in your 11th. Reflect on how to protect a group without letting urgency decide your response.',
+ 30:'Your family practice honors Angala Parameshwari. Venus rules your 7th and 12th and looks toward your 9th house of tradition. Bring to mind one act of care and the boundary that makes it sustainable.',
+ 31:'Your 9th lord Moon and 5th lord Jupiter meet in the 12th. Take a quiet interval after reciting and notice which attachment you are ready to set down.',
+ 32:'Jupiter aspects Mercury in your 4th house. Before work, recall one thing a teacher helped you understand and ask how it changes what you will do today.',
+ 33:'Jupiter rules the 2nd house of resources and sits in the 12th. Use this prayer to consider how what you keep, spend and give reflects your values.',
+ 34:'Mercury and Saturn exchange signs across your 4th and 11th houses. When private preparation becomes a group project, identify the first practical obstacle you can remove.'
+};
+const roundFor=slot=>dailyJapa.find(j=>j.slot===slot);
+const inFamily=f=>f.groups.flatMap(([,ids])=>ids);
+function titleFor(id){
+ if(id===24)return 'Rahu · Earlier notes';
+ if(id===35)return 'Ucchishta Ganapathi Stotra';
+ if(id===36)return 'Shukra (Venus) · Siddhar';
+ if(id===5)return 'Vedic Gayatri (Savitri)';
+ if(id===23)return 'Bhagavathy Gayatri';
+ if(id===26||id===25)return roundFor(id).name+' · Tamil';
+ if(gayatriIDs[id])return $('gayatriTexts').content.querySelector('#'+gayatriIDs[id]+' h2').textContent+' Gayatri';
+ return roundFor(id)?.name||practices[id][0];
+}
+function home(){
+ const [md,ad]=path(Date.now());
+ const lists=[
+ ['Kuladaivam','Begin with your family invocations, Yoga Narasimhar and Angala Parameshwari.',[20,21]],
+ ['Lifelong foundation','Pray to Dakshinamurti before work. Keep Savitri for discernment and Maha Mrityunjaya for release across every Mahadasha.',[22,5,6]],
+ ['Lifelong devotion','Your connection to Kodungallur Bhagavathy gives this prayer to Bhadrakali a permanent place alongside Savitri.',[23]],
+ ['Planetary practice',md.p==='Mercury'?'Budha is primary in Mercury Mahadasha. Keep Ketu as the secondary chart-specific practice.':md.p==='Ketu'?'Review Ketu as the primary emphasis with your teacher. Your saved round remains unchanged.':'Review the emphasis with your teacher at this transition. Your two prescribed counts stay in place.',md.p==='Ketu'?[25,26]:[26,25]],
+ ['Daily stotra','Count one full reading of the 20 verses separately from the 72 repetitions.',[35]]
+ ];
+ $('view').innerHTML=`<div class="familyCards">${families.map((f,k)=>`<button data-p="${inFamily(f)[0]}" class="box familyCard"><span class="row">${icon(f.icon,28)}<span class="sub">${inFamily(f).length} entries ↗</span></span><strong>${f.title}</strong><span class="row"><b id="fc${k}"></b><small>daily japa</small></span><progress id="fb${k}" aria-label="${f.title} progress"></progress><small id="other${k}"></small></button>`).join('')}</div>
+ <div class="homeCols"><article class="box priorities"><div class="kicker">Your daily sequence</div><h2>My recommended mantra hierarchy for you</h2>
+ <div class="row summaryRow"><b id="homeTotal" aria-live="polite"></b><button class="primary" data-tab="3">Open daily japa →</button></div>
+ ${lists.map(([name,why,ids],k)=>`<section><h3>${k+1}. ${name}</h3><p>${why}</p>${ids.map(id=>`<div class="counterLine"><button class="entryName" data-p="${id}">${titleFor(id)} ↗</button><button data-delta="-1" data-slot="${id}" aria-label="Subtract one from ${titleFor(id)}">−</button><span id="home${id}"></span><button data-delta="1" data-slot="${id}" aria-label="Add one to ${titleFor(id)}">+</button></div>`).join('')}</section>`).join('')}</article>
+ <aside class="stack"><section class="box guidance"><div class="kicker">Current period</div><h3>${md.p} · ${ad.p}</h3><p>${md.p} Mahadasha until ${short(md.e)}. Review the ${ad.p} Antardasha on ${short(ad.e)}.</p>
+ <p>Mercury rules your 8th and 11th houses and the sign occupied by Rahu. Ketu occupies the 2nd opposite Rahu. Both connections remain relevant beyond their planetary periods.</p>
+ <button data-tab="1">Explore timing →</button>
+ <details><summary>When to review priorities</summary>
+ <p><b>Mercury · 2021–2038</b><br>Keep Budha as the main Siddhar practice. Consider the Antardasha lord when reviewing your chart.</p>
+ <p><b>Ketu · 2038–2045</b><br>Review Ketu first and then the Antardasha lord.</p>
+ <p><b>Venus · 2045–2065</b><br>Discuss the ${btn(36,'Venus formula')} before changing your routine.</p>
+ <p>These approximate periods follow your saved chart. This is a personal way of combining two traditions. BPHS does not prescribe changing Nasi Masi formulas automatically. No extra Rahu round has been added.</p></details></section>
+ <section class="box guidance"><div class="kicker">From your astrologer’s notes</div><h3>Worship reminders</h3>
+ <p><b>Thursday · Guru Bhagavan</b><br>Offer jasmine and light a cow-ghee lamp for Jupiter. ${btn(0,'Brihaspati')}</p>
+ <p><b>Before work</b><br>Pause for ${btn(22,'Dakshinamurti')} before starting the first task.</p>
+ <details><summary>Family and temple practice</summary><p>Your notes suggest photographs for home worship, archana for Madurai Meenakshi on Swati, and a visit to Sri Kalahasti for milk abhishekam. The second deity at Madurai and the exact wording about Rahu puja are uncertain.</p><p>For Sarpa worship, follow the temple’s offering practice. Your notes also mention offering green gram at a temple and bowing as you leave.</p></details></section></aside></div>`;
+ updateHome();
+}
+function updateHome(){
+ let sum=0;
+ families.forEach((f,k)=>{
+  const ids=inFamily(f),rounds=dailyJapa.filter(j=>ids.includes(j.slot));
+  const goal=rounds.reduce((a,j)=>a+j.goal,0),done=rounds.reduce((a,j)=>a+Math.min(j.goal,counts[j.slot]),0);
+  sum+=done;
+  $('fc'+k).textContent=done+' / '+goal;
+  $('fb'+k).max=goal;$('fb'+k).value=done;
+  const extra=ids.filter(id=>id!==35&&!roundFor(id)).reduce((a,id)=>a+counts[id],0);
+  $('other'+k).textContent=(k===2?'Ganapathi stotra '+Math.min(1,counts[35])+'/1 · ':'')+(extra?extra+' additional counts':(k===0?'Budha and Ketu':k===1?'Savitri and Bhagavathy':'4 daily mantras'));
+ });
+ $('homeTotal').textContent=sum+' / '+japaTotal+' japa';
+ for(const {slot,goal} of [...dailyJapa,{slot:35,goal:1}]){
+  const el=$('home'+slot);
+  el.textContent=counts[slot]+' / '+goal;
+  el.previousElementSibling.disabled=!counts[slot];
+  el.nextElementSibling.disabled=counts[slot]>=goal;
+ }
+}
+function familyMenu(){
+ const current=families.findIndex(f=>inFamily(f).includes(selected)),f=families[current];
+ const tabs=`<div class="familyTabs">${families.map((family,i)=>`<button aria-pressed="${i===current}" data-p="${inFamily(family)[0]}">${family.title}</button>`).join('')}</div>`;
+ const options=f.groups.map(([name,ids])=>`<optgroup label="${name}">${ids.map(id=>`<option value="${id}" ${id===selected?'selected':''}>${titleFor(id)}</option>`).join('')}</optgroup>`).join('');
+ const rows=f.groups.map(([name,ids])=>`<div class="groupTitle">${name}</div>${ids.map(id=>`<button class="item" data-p="${id}" aria-pressed="${id===selected}"><span><b>${titleFor(id)}</b></span><small class="num" id="n${id}"></small></button>`).join('')}`).join('');
+ return tabs+`<div class="grid"><aside class="side"><div class="box list">${rows}</div><select id="pick" class="mobile" aria-label="Choose recitation">${options}</select>`;
+}
+function progress(){
+ const n=counts[selected],t=target(selected);
+ if($('logHymn')){$('logHymn').disabled=n>0;$('logHymn').textContent=n?'Reading complete ✓':'Mark reading complete'}
+ $('count').textContent=t?n+' / '+t:String(n);
+ $('meter').hidden=!t;
+ $('meter').max=t||1;$('meter').value=Math.min(n,t);
+ $('minus').disabled=!n;
+ $('plus').textContent=selected===35?'Log reading +1':t&&n>=t?'Continue +1':'Count +1';
+ $('caption').textContent=selected===35?'Full readings today':t&&n>=t?'Practice complete':'Recitations today';
+ for(const opt of $('pick').options){
+  const id=+opt.value,goal=target(id);
+  const value=counts[id]+(goal?' / '+goal:'');
+  $('n'+id).textContent=value;
+  opt.textContent=titleFor(id)+' · '+value;
+ }
+}
+function extraText(id){
+ const j=roundFor(id);
+ if(j)return `<div class="reason"><h3>${j.tamil?'About the syllables':'Meaning'}</h3><p>${j.meaning}</p><dl>${j.words.map(([w,m])=>`<dt>${w}</dt><dd>${m}</dd>`).join('')}</dl><h3>Commentary</h3><p>${j.reflection}</p><div class="natal"><h3>How this applies to your chart</h3><p>${j.chart}</p><p>${j.basis} ${j.ref?link(j.ref):''}</p></div></div>`;
+ if(id===24)return '<div class="reason"><h3>Earlier Rahu entry</h3><p>This earlier reading is preserved separately. The later Tamil notes identify Budha and Ketu for the daily pair. Rahu in Gemini in your 8th house does not by itself establish a need for additional repetitions.</p></div>';
+ if(id===36)return '<div class="reason"><h3>For review in Venus Mahadasha</h3><p>Venus rules your 7th and 12th houses. Revisit the emphasis on partnership and expenditure with your teacher around 2045. The Tamil formula follows your supplied notes. Its pronunciation, meaning and daily count remain unconfirmed.</p><p>BPHS 84.18 identifies a separate Vedic opening for Venus. This Siddhar formula stays outside the 72-count sequence.</p></div>';
+ return '';
+}
+const studyWords=JSON.parse($('word-definitions').textContent);
+studyWords.bhagavathy=[
+ ['ॐ','Om','Sacred opening syllable.'],['भद्रकाल्यै','Bhadrakālyai','To Bhadrakali, the auspicious Kali.'],['विद्महे','Vidmahe','May we know or realize.'],['महाकाल्यै','Mahākālyai','To Mahakali, the great Kali.'],['धीमहि','Dhīmahi','We meditate upon.'],['तन्नो','Tanno','That … for us. The joined form includes naḥ, “us.”'],['काली','Kālī','Kali, the Mother addressed in the prayer.'],['प्रचोदयात्','Pracodayāt','May she inspire or guide.']
+];
+function study(id){
+ const key=gayatriIDs[id],j=roundFor(id);
+ if(key==='bhagavathy')return `<div class="verse"><div class="sanskrit" lang="sa-Deva">${j.dev}</div><div class="iast roman" lang="sa-Latn">${j.roman.replace(',','').replace(/\.$/,'')}</div></div>`;
+ const card=$('gayatriTexts').content.getElementById(key);
+ return card.querySelector('.verse').outerHTML;
+}
+function studyNotes(id){
+ const key=gayatriIDs[id];
+ if(key==='bhagavathy')return extraText(id);
+ const card=$('gayatriTexts').content.getElementById(key);
+ return `<div class="reason">${card.querySelector('.reading-details').innerHTML}</div><div class="natal"><h3>How this applies to your chart</h3><p>${gayatriStudy[id]||roundFor(id).chart}</p><p>${id===5?sourceNote(5,''):'This reflection applies your natal chart to a devotional text. It is not a BPHS prescription for this Gayatri.'}</p></div>`;
+}
+function enableWords(){
+ const verse=document.querySelector('.verse'),key=gayatriIDs[selected],rows=studyWords[key];
+ if(!verse||!rows)return;
+ addWordButtons(verse.querySelector('.sanskrit'),'sa-Deva',rows,0,key==='savitri');
+ addWordButtons(verse.querySelector('.iast'),'sa-Latn',rows,1,key==='savitri');
+ verse.insertAdjacentHTML('beforeend','<small>Tap a word for its meaning.</small>');
+}
+const hymn=JSON.parse($('ganapatiVerses').textContent);
+function hymnReader(){
+ return `<div class="reason hymn"><h3>One reading each day</h3><p>Your notes call for daily Ucchishta Ganapathi recitation. They give no opening line. This reader uses the 20 numbered verses beginning <i>Namāmi devaṃ</i>, also titled <i>Ucchiṣṭagaṇeśastavarāja</i> or <i>Vināyakalīlāstuti</i>.</p>
+ <details><summary>Text, translation and variants</summary><p>The Sanskrit follows <a href="https://stotranidhi.com/hi/ucchista-ganapati-stotram-in-sanskrit/">Stotra Nidhi</a>, including the opening speaker and the closing attribution. The colophon attributes it to the Rudrayāmala dialogue of Hara and Gauri.</p><p>Compare <a href="https://sanskritdocuments.org/doc_ganesha/uchchhiShTagaNeshastavarAjaH.html">Sanskrit Documents</a> for alternate readings, especially verses 9, 14, 17 and 18. The English lines and selected word glosses are study translations checked against the <a href="https://stotrams.com/stotra/ucchista-ganapati-stotram/english">Stotrams word analysis</a>. Difficult readings are interpretive. Follow your teacher’s version where it differs.</p></details>
+ <div class="natal"><b>Your chart · Personal reflection</b><p>Mercury rules your 8th and 11th and sits with the Sun in Aquarius. Before starting work, think of Ganesha listening to Vyāsa in verse 17. What must you hear accurately before you put it into words? Your astrologer’s notes specify the daily reading. It is separate from the conditional Gaṇeśa worship in BPHS 72.21.</p></div>
+ <div class="sanskrit" lang="sa-Deva">देव्युवाच ।</div><div class="roman" lang="sa-Latn">devy uvāca</div><p>The Goddess said</p>
+ <div class="readTools"><label><input type="checkbox" checked data-show="iastLine"> IAST</label><label><input type="checkbox" checked data-show="englishLine"> Meanings</label><select aria-label="Jump to verse" id="verseJump"><option value="">Verse…</option>${hymn.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div>
+ ${hymn.map(([lines,words],k)=>`<section class="couplet" id="gan${k+1}"><div class="kicker">Verse ${k+1} of 20</div>${lines.map(([sa,ia,en])=>`<div class="sanskrit" lang="sa-Deva">${sa}</div><div class="roman iastLine" lang="sa-Latn">${ia}</div><p class="englishLine">${en}</p>`).join('')}<details><summary>Key words</summary>${words.map(w=>`<p>${w}</p>`).join('')}</details></section>`).join('')}
+ <div class="sanskrit" lang="sa-Deva">इति श्रीरुद्रयामलतन्त्रे हरगौरीसंवादे उच्छिष्टगणेशस्तोत्रं समाप्तम् ।</div><div class="roman" lang="sa-Latn">iti śrīrudrayāmalatantre haragaurīsaṃvāde ucchiṣṭagaṇeśastotraṃ samāptam.</div><p>Here ends the Ucchishta Ganesha hymn in the dialogue of Hara and Gauri in the Śrī Rudrayāmala Tantra.</p>
+ <p>The last verse expresses a traditional prayer for relief from want. Read it as a devotional wish.</p>
+ <button class="primary" id="logHymn">Mark reading complete</button> <button data-tab="4">Return home</button></div>`;
+}
+function familyArticle(){
+ const id=selected,j=roundFor(id),g=gayatriIDs[id],p=practices[id];
+ const title=titleFor(id);
+ const source=g?(id===23?j.source:$('gayatriTexts').content.getElementById(g).querySelector('.category').textContent):
+ id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'Siddhar · Personal notes';
+ const text=g?study(id):id===35?'<div class="sanskrit" lang="sa">उच्छिष्टगणेशस्तवराजः</div>':
+ id===36?'<div class="tamilVerse" lang="ta">இறீம் றீம் நசி மசி</div>':
+ j?.tamil?`<div class="tamilVerse" lang="ta">${j.tamil}</div><div class="roman">${j.roman}</div><small>Confirm the handwritten syllables with your teacher.</small>`:
+ `<div class="sanskrit" lang="sa">${j?.dev||p?.[4]||'अरीं श्रीं नसि मसि'}</div><div class="roman" lang="sa-Latn">${j?.roman||p?.[5]||'Areem Sreem Nasi Masi'}</div>`;
+ const dailyInfo=j?`<small>Daily japa · ${j.goal} repetitions count toward the 72.</small>`:'';
+ const additional=id===35?hymnReader():g?studyNotes(id):id>=20?extraText(id):'';
+ return {title,source,text,dailyInfo,additional};
+}
+function change(delta,slot=selected){if(day!==today()){day=today();read()}else if(saved)read();counts[slot]=Math.max(0,counts[slot]+delta);try{localStorage.setItem('sadhana.v1.'+day,JSON.stringify(counts));saved=true}catch{saved=false}if(tab===4)updateHome();else progress();banner()}
 // The natal interpretation is separate from the practice order and saved count keys.
 const chartReadings = {
  Brihaspati: [
@@ -522,8 +1108,23 @@ function chartPanel(i, lords, context) {
  <ul>${pairs.map(([key,[ref]])=>{const [m,a]=key.split('/');return `<li>${m}–${a} · ${clause(key)}</li>`}).join('')}</ul></details>`:''}</section>`;
 }
 
-function practice(){const [name,theme,,source,dev,roman,why,when,schedule]=practices[selected],n=path(Date.now()).map(x=>x.p),r=R[n.slice(0,2).join('/')];$('view').innerHTML=`<div class="grid"><aside class="side"><div class="box list"><div class="row"><h3>Recitations</h3><small id="done"></small></div>${practices.map((p,i)=>`<button class="item" aria-pressed="${i===selected}" data-p="${i}"><span class="sigil" style="--t:${p[9]};--c:${p[10]}">${icon(i%5)}</span><span><b>${p[0]}</b><small>${p[1]}</small></span><span class="num" id="n${i}"></span></button>`).join('')}</div><select id="pick" class="mobile" aria-label="Choose recitation">${practices.map((p,i)=>`<option value="${i}" ${i===selected?'selected':''}>${p[0]}</option>`).join('')}</select><div class="box context"><div class="kicker">Current timing</div><p><b>${n.join(' · ')}</b></p><p>AD focus: ${G[n[1]][4]}</p>${r?`<p>BPHS reference · ${r[1].map(i=>practices[i][0]).join(' / ')}<br>${clause(n.slice(0,2).join('/'))}</p>`:''}<button data-tab="1">Explore timing →</button></div></aside><article class="box chant"><div class="kicker">${source}</div><h2>${name}</h2><div class="sub">${theme}</div><div class="sanskrit" lang="sa">${dev}</div><div class="roman" lang="sa-Latn">${roman}</div>${selected===2?'<details><summary>Alternative with bīja</summary><div class="sanskrit">ॐ दुं दुर्गायै नमः</div><i>Om Duṃ Durgāyai Namaḥ</i><p>Use this form if taught in your tradition.</p></details>':''}<div class="orn" aria-hidden="true">✦</div><div class="meter"><div class="row"><span id="caption"></span><b aria-live="polite" id="count"></b></div><progress id="meter" aria-label="Recitations"></progress><div class="controls"><button id="minus" class="minus" aria-label="Subtract one recitation">−</button><button id="plus" class="primary"></button></div><small>${schedule}</small><div style="margin-top:9px"><label for="target" class="sub">Personal daily target </label><input id="target" class="targetinput" type="number" min="1" max="100000" value="${target(selected)}"></div><small>Personal target, not BPHS formal japa.</small></div>${chartPanel(selected,n,'Today')}<div class="reason"><h3>Text and tradition</h3><p>${why}</p><p><b>When to recite</b> · ${when}</p>${selected===0?'<p><b>Meaning:</b> Ṛtaprajāta — born of truth and order; kratu — purposeful intelligence; draviṇa — valuable prosperity, including spiritual radiance in Sāyaṇa’s explanation. A prayer for wisdom and its fruitful expression.</p>':''}</div></article></div>`;
- $('minus').onclick=()=>change(-1);$('plus').onclick=()=>change(1);$('pick').onchange=e=>{selected=+e.target.value;practice();$('pick').focus()};$('target').onchange=e=>{let n=Number(e.target.value);if(Number.isSafeInteger(n)&&n>0&&n<=100000){targets[selected]=n;try{localStorage.setItem('sadhana.targets.v2',JSON.stringify(targets))}catch{saved=false}}else e.target.value=target(selected);progress()};progress()}
+function practice(){
+ const [,theme,,,,,why,when,schedule]=practices[selected]||[],n=path(Date.now()).map(x=>x.p),r=R[n.slice(0,2).join('/')];
+ const {title,source,text,dailyInfo,additional}=familyArticle();
+ $('view').innerHTML=`${familyMenu()}<div class="box context"><div class="kicker">Current timing</div><p><b>${n.join(' · ')}</b></p><p>AD focus: ${G[n[1]][4]}</p>${r?`<p>BPHS reference · ${r[1].map(i=>practices[i][0]).join(' / ')}<br>${clause(n.slice(0,2).join('/'))}</p>`:''}<button data-tab="1">Explore timing →</button></div></aside><article class="box chant readingBody"><div class="kicker">${source}</div><h2>${title}</h2><div class="sub">${theme||''}</div>${text}${selected===2?'<details><summary>Alternative with bīja</summary><div class="sanskrit">ॐ दुं दुर्गायै नमः</div><i>Om Duṃ Durgāyai Namaḥ</i><p>Use this form if taught in your tradition.</p></details>':''}<div class="orn" aria-hidden="true">✦</div><div class="meter"><div class="row"><span id="caption"></span><b aria-live="polite" id="count"></b></div><progress id="meter" aria-label="Recitations"></progress><div class="controls"><button id="minus" class="minus" aria-label="Subtract one recitation">−</button><button id="plus" class="primary"></button></div><small>${schedule||''}</small>${dailyInfo}<div style="margin-top:9px"><label for="target" class="sub">Personal daily target </label><input id="target" class="targetinput" type="number" min="1" max="100000" placeholder="Optional" value="${target(selected)||''}"></div><small>Personal target, not BPHS formal japa.</small></div>
+ ${additional}
+ ${selected<20?`${chartPanel(selected,n,'Today')}<div class="reason"><h3>Text and tradition</h3><p>${why}</p><p><b>When to recite</b> · ${when}</p>${selected===0?'<p><b>Meaning:</b> Ṛtaprajāta — born of truth and order; kratu — purposeful intelligence; draviṇa — valuable prosperity, including spiritual radiance in Sāyaṇa’s explanation. A prayer for wisdom and its fruitful expression.</p>':''}</div>`:''}</article></div>`;
+ $('minus').onclick=()=>change(-1);$('plus').onclick=()=>change(1);$('pick').onchange=e=>{selected=+e.target.value;practice();$('pick').focus()};$('target').onchange=e=>{let n=Number(e.target.value);if(Number.isSafeInteger(n)&&n>0&&n<=100000){targets[selected]=n;try{localStorage.setItem('sadhana.targets.v2',JSON.stringify(targets))}catch{saved=false}}else e.target.value=target(selected)||'';progress()};
+ if(selected===35){
+  $('verseJump').onchange=e=>{if(e.target.value)$('gan'+e.target.value).scrollIntoView()};
+  document.querySelectorAll('[data-show]').forEach(el=>el.onchange=()=>document.querySelectorAll('.'+el.dataset.show).forEach(x=>x.hidden=!el.checked));
+  $('logHymn').onclick=()=>{if(!counts[35])change(1);progress()};
+ }
+ enableWords();
+ progress();
+ const active=document.querySelector('.list [aria-pressed=true]');
+ if(active)active.parentNode.scrollTop=active.getBoundingClientRect().top-active.parentNode.getBoundingClientRect().top-100;
+}
 function timeline(arr,t,year=false){return `<div class="timeline">${arr.map(x=>`<button data-jump="${Math.ceil(x.s+1000)}" aria-current="${t>=x.s&&t<x.e}">${x.p}<small>${year?fmt(x.s,{year:'numeric'})+'–'+fmt(x.e,{year:'numeric'}):short(x.s)}</small></button>`).join('')}</div>`}
 function timing(){const isdate=mode==='date',t=live?Date.now():focusTime,paths=isdate?path(t):manual.map(p=>({p})),N=paths.map(x=>x.p),[m,a,p,s]=N,r=R[m+'/'+a],ch=chapter(m);
 const plan=[];function add(i,tag,why){let q=plan.find(x=>x.i===i);if(q){q.tags.push(tag);q.why.push(why)}else plan.push({i,tags:[tag],why:[why]})}
@@ -549,6 +1150,7 @@ function updateJapa(){
   $('qty'+i).textContent=n+' / '+goal;
  });
  $('oldRahu').textContent=counts[24];
+ $('dailyHymn').textContent=Math.min(1,counts[35])+' / 1 reading';
  $('dailyTotal').textContent=total+' / '+japaTotal;
  $('dailyBar').value=total;
  $('resetJapa').disabled=!total;
@@ -612,7 +1214,7 @@ function daily(){
  <progress id="dailyBar" max="${japaTotal}" aria-label="Total japa completed"></progress>
  <small>Choose a name to read. Tick a box to finish a round.</small>
  ${dailyJapa.map((j,i)=>`<div class="japaRow"><input type="checkbox" id="check${i}" aria-label="Complete ${j.name}"><button id="open${i}">${j.name}<small id="qty${i}"></small></button></div>`).join('')}
- <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. You specified 11 each for the Tamil Budha and Ketu formulas. The other counts are personal suggestions.</p><p>Gayatri and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. The Vedic Mercury, Rahu and Ketu counters stay separate.</p></details>
+ <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. You specified 11 each for the Tamil Budha and Ketu formulas. The other counts are personal suggestions.</p><p>Gayatri and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. The Vedic Mercury, Rahu and Ketu counters stay separate.</p></details><div class="row"><button data-p="35">Ucchishta Ganapathi →</button><small id="dailyHymn"></small></div>
  <details><summary>Earlier Rahu entry</summary><p>The Tamil notes identify Budha as the first of the two formulas. The earlier Rahu entry stays outside the 72 repetitions.</p>
  <p class="sanskrit" lang="sa">अरीं श्रीं नसि मसि</p><i>Areem Sreem Nasi Masi</i>
  <p>Previous Rahu count today · <span id="oldRahu"></span></p></details></aside>
@@ -627,11 +1229,90 @@ function daily(){
  showJapa(activeJapa);
 }
 
-function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.page===tab));banner();[practice,timing,reference,daily][tab]()}
+    const wordDialog = document.getElementById('word-dialog');
+
+
+      const savitriForms = {
+        'सवितुर्': 'सवितुः', 'वरेण्यं': 'वरेण्यम्', 'भर्गो': 'भर्गः', 'धियो': 'धियः', 'यो': 'यः',
+        savitur: 'savituḥ', vareṇyaṃ: 'vareṇyam', bhargo: 'bhargaḥ', dhiyo: 'dhiyaḥ', yo: 'yaḥ',
+      };
+      const wordButtons = new WeakMap();
+      const wordTitle = document.getElementById('word-title');
+      const wordIast = document.getElementById('word-iast');
+      const wordDefinition = document.getElementById('word-definition');
+      let wordInvoker;
+
+      function addWordButtons(passage, language, rows, column, isSavitri) {
+        const entries = new Map();
+        rows.forEach(row => {
+          row[column].split(' ').forEach(word => entries.set(word, row));
+        });
+
+        const walker = document.createTreeWalker(passage, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+        textNodes.forEach(node => {
+          // Separate words joined in the printed verse while keeping their recited forms on the buttons.
+          const text = isSavitri
+            ? node.data.replace('भूर्भुवः', 'भूर् भुवः').replace('तत्सवितुर्वरेण्यं', 'तत् सवितुर् वरेण्यं')
+            : node.data;
+          const fragment = document.createDocumentFragment();
+          text.split(/([\s।॥]+)/u).forEach(token => {
+            const entry = entries.get(isSavitri ? savitriForms[token] ?? token : token);
+            if (!entry) {
+              fragment.append(token);
+              return;
+            }
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'word-button';
+            button.lang = language;
+            button.textContent = token;
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.setAttribute('aria-controls', 'word-dialog');
+            button.setAttribute('aria-expanded', 'false');
+            wordButtons.set(button, entry);
+            fragment.append(button);
+          });
+          node.replaceWith(fragment);
+        });
+      }
+
+      $('view').addEventListener('click', event => {
+        const button = event.target.closest('.word-button');
+        const entry = wordButtons.get(button);
+        if (!entry) return;
+        const [sanskrit, iast, definition] = entry;
+        wordTitle.textContent = sanskrit;
+        wordIast.textContent = iast;
+        wordDefinition.textContent = definition;
+        wordInvoker?.setAttribute('aria-expanded','false');
+        wordInvoker = button;
+        button.setAttribute('aria-expanded', 'true');
+        wordDialog.showModal();
+      });
+
+      wordDialog.addEventListener('close', () => {
+        if(wordDialog.open || !wordInvoker)return;
+        wordInvoker.setAttribute('aria-expanded', 'false');
+        wordInvoker.focus({ preventScroll: true });
+        wordInvoker = null;
+      });
+
+      wordDialog.addEventListener('click', event => {
+        if (event.target !== wordDialog) return;
+        const { left, right, top, bottom } = wordDialog.getBoundingClientRect();
+        if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+          wordDialog.close();
+        }
+      });
+
+function render(){document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',+b.dataset.page===tab));banner();[practice,timing,reference,daily,home][tab]()}
 function go(i){tab=i;render();window.scrollTo(0,0)}
 document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>go(+b.dataset.page));
-$('view').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab!==undefined)go(+b.dataset.tab);if(b.dataset.p!==undefined){selected=+b.dataset.p;if(tab)go(0);else practice()}if(b.dataset.mode){mode=b.dataset.mode;if(mode==='manual')manual=path(live?Date.now():focusTime).map(x=>x.p);timing()}if(b.dataset.now){live=true;focusTime=Date.now();timing()}if(b.dataset.jump!==undefined){live=false;focusTime=+b.dataset.jump;timing()}if(b.dataset.step){let x=path(live?Date.now():focusTime)[3];live=false;focusTime=b.dataset.step==='1'?Math.ceil(x.e+1000):Math.floor(x.s-1000);timing()}};
-let last=path(Date.now()).map(x=>x.p).join('/');function refresh(){let n=path(Date.now()).map(x=>x.p).join('/');if(day!==today()){day=today();activeJapa=0;read();render()}else if(last!==n){last=n;if(tab===0||tab===1&&mode==='date'&&live)render();else banner()}}
-window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('sadhana.'))return;read();if(!tab)progress();if(tab===3)updateJapa()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
+$('view').onclick=e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.delta){change(+b.dataset.delta,+b.dataset.slot);return}if(b.dataset.tab!==undefined)go(+b.dataset.tab);if(b.dataset.p!==undefined){selected=+b.dataset.p;if(tab)go(0);else{practice();document.querySelector('.familyTabs').scrollIntoView({block:'start'})}}if(b.dataset.mode){mode=b.dataset.mode;if(mode==='manual')manual=path(live?Date.now():focusTime).map(x=>x.p);timing()}if(b.dataset.now){live=true;focusTime=Date.now();timing()}if(b.dataset.jump!==undefined){live=false;focusTime=+b.dataset.jump;timing()}if(b.dataset.step){let x=path(live?Date.now():focusTime)[3];live=false;focusTime=b.dataset.step==='1'?Math.ceil(x.e+1000):Math.floor(x.s-1000);timing()}};
+let last=path(Date.now()).map(x=>x.p).join('/');function refresh(){let n=path(Date.now()).map(x=>x.p).join('/');if(day!==today()){day=today();activeJapa=0;read();render()}else if(last!==n){last=n;if(tab===4||tab===0||tab===1&&mode==='date'&&live)render();else banner()}}
+window.addEventListener('storage',e=>{if(e.key&&!e.key.startsWith('sadhana.'))return;read();if(!tab)progress();if(tab===3)updateJapa();if(tab===4)updateHome()});window.addEventListener('focus',refresh);setInterval(refresh,15000);render();
 
 </script></body></html>

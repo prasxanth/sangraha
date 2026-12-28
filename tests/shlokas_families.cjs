@@ -1,0 +1,70 @@
+const {chromium,webkit}=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const url=pathToFileURL(require('node:path').resolve('shlokas.html')).href;
+(async()=>{
+for(const engine of [chromium,webkit]){
+ const browser=await engine.launch(engine===chromium?{executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{executablePath:process.env.WEBKIT_PATH});
+ try{
+ const p=await browser.newPage({viewport:{width:1280,height:1000}});
+ const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+ p.setDefaultTimeout(4000);
+ await p.clock.install({time:new Date('2026-12-28T20:00:00Z')});
+ await p.goto(url);
+ const page=i=>p.click('header [data-page="'+i+'"]');
+ const homeTotal=async n=>assert.equal(await p.innerText('#homeTotal'),n+' / 72 japa');
+ await homeTotal(0);
+ if(process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/sadhana-'+engine.name()+'.png'});
+ await p.evaluate(()=>{
+  const old=Array(27).fill(0);old[5]=3;old[24]=7;old[25]=1;old[26]=2;
+  localStorage.setItem('sadhana.v1.'+day,JSON.stringify(old));
+  localStorage.setItem('sadhana.targets.v2','{"5":27}');
+ });
+ await p.reload();await homeTotal(6);
+ for(const id of [20,5,26,35])await p.click('[data-slot="'+id+'"][data-delta="1"]');
+ await homeTotal(9);
+ assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 22','1 / 28']);
+ await page(3);assert.equal(await p.innerText('#dailyTotal'),'9 / 72');
+ for(let i=0;i<8;i++)await p.check('#check'+i);
+ await page(4);await homeTotal(72);
+ await p.click('.counterLine [data-p="5"]');
+ assert.equal(await p.inputValue('#target'),'27');
+ await p.click('#plus');await page(4);await homeTotal(72);
+ await p.click('[data-p="35"]');
+ assert.equal(await p.locator('.couplet').count(),20);
+ assert.equal(await p.locator('.englishLine').count(),40);
+ await p.selectOption('#verseJump','20');
+ await p.uncheck('[data-show="englishLine"]');assert.equal(await p.locator('.englishLine:visible').count(),0);
+ await p.click('#minus');await p.click('#logHymn');assert.equal(await p.innerText('#count'),'1 / 1');
+ await page(3);p.once('dialog',d=>d.accept());await p.click('#resetJapa');
+ await p.reload();await homeTotal(0);
+ assert.deepEqual(await p.evaluate(()=>[counts[24],counts[35],target(5)]),[7,1,27]);
+ const names=await p.evaluate(()=>families.flatMap(inFamily));
+ assert.deepEqual(names.slice().sort((a,b)=>a-b),Array.from({length:37},(_,i)=>i));
+ for(const width of [320,390,768,1100]){
+  await p.setViewportSize({width,height:844});await page(4);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Home '+width);
+  if(width===390&&process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/japa-home.png'});
+  await page(0);
+  for(const id of names){
+   const result=await p.evaluate(async id=>{
+    selected=id;practice();await document.fonts.ready;
+    if(gayatriIDs[id]){
+     const word=document.querySelector('.word-button');word.click();
+     if(!document.querySelector('dialog').open||!document.querySelector('#word-definition').textContent)throw Error('Gloss '+id);
+     document.querySelector('dialog').close();
+     if(id!==23)document.querySelector('.commentary').open=true;
+    }
+    return [document.documentElement.scrollWidth,innerWidth,document.querySelector('.readingBody').textContent.includes('undefined')];
+   },id);
+   assert(result[0]<=result[1]&&!result[2],JSON.stringify({id,result}));
+  }
+ }
+ await page(1);await p.click('[data-mode=manual]');assert.equal(await p.locator('[data-level]').count(),4);
+ await page(2);await p.locator('table [data-p]').first().click();assert(await p.isVisible('#count'));
+ await page(4);await p.clock.fastForward('12:00:00');await homeTotal(0);
+ assert.equal(await p.innerText('#home35'),'0 / 1');assert.deepEqual(errors,[]);
+ console.log(engine.name(),'PASS');
+ }finally{await browser.close()}
+}
+})().catch(e=>{console.error(e);process.exitCode=1});
