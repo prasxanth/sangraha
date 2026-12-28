@@ -245,6 +245,15 @@ input.targetinput,select#pick{font-size:16px}
 .syncDialog #access small{display:block;margin:5px 0}
 .syncDialog #access summary{font-size:14px}
 @media(max-width:760px){.lifeStats{grid-template-columns:1fr 1fr;gap:8px}.lifeStats .box{padding:10px}.lifeStats .box:first-child{grid-column:1/-1}.actions button{font-size:14px}.lifetime .row{flex-wrap:wrap}}
+#keyState{display:inline-block;font-size:14px;padding:5px 10px;border-radius:9px;background:#f4ecdf;color:#714b35}
+#keyState[data-saved="yes"]{background:#e5f1e6;color:#28583c}
+.dhyana{text-align:center;margin:18px auto;max-width:720px}
+.dhyana .sanskrit{font-size:clamp(22px,3vw,31px);line-height:1.65;overflow-wrap:anywhere}
+.dhyana .roman{font-size:17px;line-height:1.6}
+.dhyana details{text-align:left}
+.dhyana p{margin:9px 0}
+.dhyana .links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.dhyana button{padding:10px;color:var(--red);font-weight:600;background:#f8efe2}
 </style></head><body>
 <header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button><button data-page="5">Lifetime</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
@@ -502,6 +511,22 @@ input.targetinput,select#pick{font-size:16px}
             <div class="notes"><p><a href="https://sanskritdocuments.org/doc_z_misc_major_works/gaayatriimantraaH.html">Lakṣmī Gayatri · Sanskrit Documents</a></p></div>
           </div>
           </article>
+<article class="mantra" id="ucchishta">
+  <p class="category">Ganapati Gayatri · Ucchishta worship</p>
+  <h2>Ucchishta Ganapathi</h2>
+  <blockquote class="verse">
+    <p class="sanskrit" lang="sa-Deva">ॐ तत्पुरुषाय विद्महे ।<br>वक्रतुण्डाय धीमहि ।<br>तन्नो दन्तिः प्रचोदयात् ॥</p>
+    <p class="iast" lang="sa-Latn">oṃ tatpuruṣāya vidmahe<br>vakratuṇḍāya dhīmahi<br>tanno dantiḥ pracodayāt</p>
+  </blockquote>
+  <div class="reading-details">
+    <h3>Meaning</h3>
+    <p>May we know that divine Person. We meditate on the one with the curved trunk. May the tusked one inspire us.</p>
+    <details class="commentary"><summary>When to recite and how this version differs</summary>
+    <p>The <a href="https://manblunder.com/articlesview/ucchista-ganapati-shodasha-upachara-puja-part-2">Ucchishta Ganapati puja guide</a> gives this Gayatri in the flower offering, just before the final salutations. You can pause here after the stotra and before the closing prayer.</p>
+    <p>The other Ganesha Gayatri begins with <i>ekadantāya</i>, “to the one with a single tusk.” This version begins with <i>tatpuruṣāya</i>. Its connection to Ucchishta comes from the worship in which it is used. The verse itself does not name that form.</p></details>
+    <button data-p="35">Read the Ucchishta meditation and stotra →</button>
+  </div>
+</article>
 <article class="mantra" id="ganesha" aria-labelledby="ganesha-title" tabindex="-1">
           <div class="reading-face">
             <p class="category">Deity Gayatri</p>
@@ -870,7 +895,8 @@ const dailyJapa = [
  siddharNotes(byPlanet.Mercury),siddharNotes(byPlanet.Ketu)
 ];
 let tab=4,selected=26,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
-const countSlots=1+Math.max(...bySlot.keys(),...dailyJapa.map(j=>j.slot));
+const ucchishtaGayatriSlot=44;
+const countSlots=1+Math.max(ucchishtaGayatriSlot,...bySlot.keys(),...dailyJapa.map(j=>j.slot));
 function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||'[]');counts=Array.from({length:countSlots},(_,i)=>Number.isSafeInteger(a[i])&&a[i]>=0?a[i]:0);targets=JSON.parse(localStorage.getItem('sadhana.targets.v2')||'{}')||{}}catch{counts=Array(countSlots).fill(0);saved=false}}
 read();
 const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??nameInvocations[i]?.goal??(i===35?1:0);
@@ -882,13 +908,14 @@ const families=[
  {title:'Planetary Mantras',icon:3,groups:[
  ['Navagraha · Siddhar',navagrahas.map(x=>x.slot)],['Gulika',[42]]]},
  {title:'Gayatri Mantras',icon:1,groups:[
- ['Daily',[30,32,5,23]],['Deity Gayatris',[27,28,29,31,33,34]]]},
+ ['Daily',[30,32,5,23]],['Deity Gayatris',[27,28,29,31,33,34,ucchishtaGayatriSlot]]]},
  {title:'Deity Mantras & Stotras',icon:4,groups:[
  ['Ganapati',[35,4]],['Vishnu & Narasimha',[43,20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
  ['Devi',[21,2,19,1,16]],['Surya',[17]]]}
 ];
-const gayatriIDs={5:'savitri',23:'bhagavathy',27:'murugan',28:'durga',29:'yoga-narasimha',30:'angala-parameshwari',31:'shiva',32:'dakshinamurti',33:'lakshmi',34:'ganesha'};
+const gayatriIDs={5:'savitri',23:'bhagavathy',27:'murugan',28:'durga',29:'yoga-narasimha',30:'angala-parameshwari',31:'shiva',32:'dakshinamurti',33:'lakshmi',34:'ganesha',[ucchishtaGayatriSlot]:'ucchishta'};
 const gayatriStudy={
+ [ucchishtaGayatriSlot]:'For your Scorpio ascendant, Mercury rules the 8th house of uncertainty and the 11th of shared aims. It sits with the Sun in your 4th. When a group decision follows you home, use the image of the curved trunk as a reminder to consider a second approach before replying. This optional recitation is separate from the 72 and the full stotra.',
  27:'Mars rules your ascendant and your 6th house. Its conjunction with Saturn in Virgo suggests a question for Murugan worship. What would turn a first burst of courage into steady service?',
  28:'Venus, your 7th lord, is 12th from Mercury. BPHS 58.19 names Durga japa for Mercury–Venus. This Gayatri is one devotional form, with no specific daily count assigned by that passage.',
  29:'Your Kula Devatā sequence opens with Yoga Narasimhar. Mars and Saturn share Virgo in your 11th. Reflect on how to protect a group without letting urgency decide your response.',
@@ -1008,11 +1035,20 @@ function extraText(id){
  return '';
 }
 const studyWords=JSON.parse($('word-definitions').textContent);
+studyWords.ucchishta=studyWords.ganesha.map(row=>({
+ 'एकदन्ताय':['तत्पुरुषाय','tatpuruṣāya','To that divine Person, here understood as Ganapati.'],
+ 'दन्ती':['दन्तिः','dantiḥ','The tusked one, a name of Ganapati.']
+})[row[0]]||row);
 studyWords.bhagavathy=[
  ['ॐ','Om','Sacred opening syllable.'],['भद्रकाल्यै','Bhadrakālyai','To Bhadrakali, the auspicious Kali.'],['विद्महे','Vidmahe','May we know or realize.'],['महाकाल्यै','Mahākālyai','To Mahakali, the great Kali.'],['धीमहि','Dhīmahi','We meditate upon.'],['तन्नो','Tanno','That … for us. The joined form includes naḥ, “us.”'],['काली','Kālī','Kali, the Mother addressed in the prayer.'],['प्रचोदयात्','Pracodayāt','May she inspire or guide.']
 ];
 // Each pair follows the Sanskrit and IAST line breaks in the reading template.
 const lineNotes={
+ ucchishta:[
+ ['Om. May we know that divine Person.','Tat means “that” and puruṣa means “person.” The prayer begins by asking to recognize the divine presence before describing its form.'],
+ ['We meditate on the one with the curved trunk.','Vakra means curved and tuṇḍa refers here to the elephant’s trunk. Let this familiar detail steady your attention during meditation.'],
+ ['May the tusked one inspire us.','Dantiḥ names Ganapati by his tusk. Pracodayāt asks for guidance. At the flower offering, consider one decision for which you seek clarity.']],
+
  narasimha:[
  ['The fierce, heroic Mahavishnu,','Ugraṃ conveys an intensity that commands awe. Vīraṃ describes the valiant one. Mahāviṣṇuṃ identifies this protector as Vishnu himself.'],
  ['blazing, facing every direction,','Jvalantam evokes a living flame. Sarvato means “on every side” and mukha means “face.” Imagine a guardian attentive to every approach.'],
@@ -1095,11 +1131,27 @@ function enableWords(){
  verse.insertAdjacentHTML('beforeend','<small>Tap a word for its meaning.</small>');
 }
 const hymn=JSON.parse($('ganapatiVerses').textContent);
+function ganapatiMeditation(daily=false){
+ return `<div class="dhyana">
+ <div class="kicker">Ucchishta Ganapathi · Dhyāna śloka</div>
+ <div class="sanskrit" lang="sa-Deva">चतुर्भुजं रक्ततनुं त्रिनेत्रं<br>पाशाङ्कुशौ मोदकपात्रदन्तौ ।<br>करैर्दधानं सरसीरुहस्थम्<br>उन्मत्तमुच्छिष्टगणेशमीडे ॥</div>
+ <div class="roman" lang="sa-Latn">caturbhujaṃ raktatanuṃ trinetraṃ<br>pāśāṅkuśau modakapātradantau<br>karair dadhānaṃ sarasīruhastham<br>unmattam ucchiṣṭagaṇeśam īḍe</div>
+ <p>I praise Ucchishta Ganesha, red in form, four-armed and three-eyed, seated on a lotus in divine ecstasy. His hands hold a noose, a goad, a bowl of sweets and a tusk.</p>
+ <details><summary>Line by line and when to recite</summary>
+ <p><b>1 · Caturbhujam</b> means four-armed. <i>Raktatanum</i> describes a red body and <i>trinetram</i> three eyes. Begin by picturing the form.</p>
+ <p><b>2 · Pāśa and aṅkuśa</b> are the noose and goad. The remaining two objects are a vessel of modakas and a tusk. Notice the contrast between the tools of restraint and the sweet offering.</p>
+ <p><b>3 · Karair dadhānam</b> connects the four objects to the hands that hold them. <i>Sarasīruha</i> is the lotus, literally “that which grows in a lake.”</p>
+ <p><b>4 · Unmattam</b> suggests being beside oneself, here understood as divine ecstasy. <i>Īḍe</i> means “I praise.” This final word turns the description into your prayer.</p>
+ <p>Use this optional meditation before the full reading. With Mercury and the Sun together in your 4th house, take a moment before speaking at home to decide what needs firmness and what needs gentleness. This is a personal reflection.</p>
+ <p><a href="https://manblunder.com/articlesview/ucchista-ganapati-shodasha-upachara-puja-part-2">Ucchishta Ganapati puja · Dhyānam</a>. Spacing is normalized and the noose is spelled <i>pāśa</i> as in <a href="https://www.aghori.it/AGHORA.pdf#page=94">this parallel reading</a>.</p></details>
+ <div class="links">${daily?btn(35,'Read all 20 verses'):'<button id="beginHymn">Start the 20 verses ↓</button>'}${btn(ucchishtaGayatriSlot,'Ucchishta Gayatri')}</div>
+ </div>`;
+}
 function hymnReader(){
- return `<div class="reason hymn"><h3>One reading each day</h3><p>Your notes call for daily Ucchishta Ganapathi recitation. They give no opening line. This reader uses the 20 numbered verses beginning <i>Namāmi devaṃ</i>, also titled <i>Ucchiṣṭagaṇeśastavarāja</i> or <i>Vināyakalīlāstuti</i>.</p>
+ return `<div class="reason hymn"><h3>One reading each day</h3><p>For the daily stotra, read the 20 numbered verses beginning <i>Namāmi devaṃ</i>, also titled <i>Ucchiṣṭagaṇeśastavarāja</i> or <i>Vināyakalīlāstuti</i>.</p>
  <details><summary>Text, translation and variants</summary><p>The Sanskrit follows <a href="https://stotranidhi.com/hi/ucchista-ganapati-stotram-in-sanskrit/">Stotra Nidhi</a>, including the opening speaker and the closing attribution. The colophon attributes it to the Rudrayāmala dialogue of Hara and Gauri.</p><p>Compare <a href="https://sanskritdocuments.org/doc_ganesha/uchchhiShTagaNeshastavarAjaH.html">Sanskrit Documents</a> for alternate readings, especially verses 9, 14, 17 and 18. The English lines and selected word glosses are study translations checked against the <a href="https://stotrams.com/stotra/ucchista-ganapati-stotram/english">Stotrams word analysis</a>. Difficult readings are interpretive. Follow your teacher’s version where it differs.</p></details>
  <div class="natal"><b>Your chart · Personal reflection</b><p>Mercury rules your 8th and 11th and sits with the Sun in Aquarius. Before starting work, think of Ganesha listening to Vyāsa in verse 17. What must you hear accurately before you put it into words? Your astrologer’s notes specify the daily reading. It is separate from the conditional Gaṇeśa worship in BPHS 72.21.</p></div>
- <div class="sanskrit" lang="sa-Deva">देव्युवाच ।</div><div class="roman" lang="sa-Latn">devy uvāca</div><p>The Goddess said</p>
+ <div class="sanskrit" lang="sa-Deva" id="hymnStart">उच्छिष्टगणेशस्तवराजः<br>देव्युवाच ।</div><div class="roman" lang="sa-Latn">devy uvāca</div><p>The Goddess said</p>
  <div class="readTools"><label><input type="checkbox" checked data-show="iastLine"> IAST</label><label><input type="checkbox" checked data-show="englishLine"> Meanings</label><select aria-label="Jump to verse" id="verseJump"><option value="">Verse…</option>${hymn.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div>
  ${hymn.map(([lines,words],k)=>`<section class="couplet" id="gan${k+1}"><div class="kicker">Verse ${k+1} of 20</div>${lines.map(([sa,ia,en])=>`<div class="sanskrit" lang="sa-Deva">${sa}</div><div class="roman iastLine" lang="sa-Latn">${ia}</div><p class="englishLine">${en}</p>`).join('')}<details><summary>Key words</summary>${words.map(w=>`<p>${w}</p>`).join('')}</details></section>`).join('')}
  <div class="sanskrit" lang="sa-Deva">इति श्रीरुद्रयामलतन्त्रे हरगौरीसंवादे उच्छिष्टगणेशस्तोत्रं समाप्तम् ।</div><div class="roman" lang="sa-Latn">iti śrīrudrayāmalatantre haragaurīsaṃvāde ucchiṣṭagaṇeśastotraṃ samāptam.</div><p>Here ends the Ucchishta Ganesha hymn in the dialogue of Hara and Gauri in the Śrī Rudrayāmala Tantra.</p>
@@ -1119,7 +1171,7 @@ function familyArticle(){
  const title=titleFor(id);
  const source=g?(id===23?j.source:$('gayatriTexts').content.getElementById(g).querySelector('.category').textContent):
  id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'';
- const text=g?study(id):id===35?'<div class="sanskrit" lang="sa">उच्छिष्टगणेशस्तवराजः</div>':
+ const text=g?study(id):id===35?ganapatiMeditation():
  `<div class="sanskrit" lang="sa">${j?.dev||p?.[4]||''}</div><div class="roman" lang="sa-Latn">${j?.roman||p?.[5]||''}</div>`;
  const dailyInfo=roundFor(id)?`<small>Daily japa · ${j.goal} repetitions count toward the 72.</small>`:'';
  const additional=id===35?hymnReader():g?studyNotes(id):id>=20?extraText(id):'';
@@ -1335,6 +1387,7 @@ function practice(){
  ${selected<20?`${chartPanel(selected,n,'Today')}<div class="reason"><h3>Text and tradition</h3><p>${why}</p><p><b>When to recite</b> · ${when}</p>${selected===0?'<p><b>Meaning:</b> Ṛtaprajāta — born of truth and order; kratu — purposeful intelligence; draviṇa — valuable prosperity, including spiritual radiance in Sāyaṇa’s explanation. A prayer for wisdom and its fruitful expression.</p>':''}</div>`:''}</article></div>`;
  $('minus').onclick=()=>change(-1);$('plus').onclick=()=>change(1);$('pick').onchange=e=>{selected=+e.target.value;practice();$('pick').focus()};$('target').onchange=e=>{let n=Number(e.target.value);if(Number.isSafeInteger(n)&&n>0&&n<=100000){targets[selected]=n;try{localStorage.setItem('sadhana.targets.v2',JSON.stringify(targets))}catch{saved=false}}else e.target.value=target(selected)||'';progress()};
  if(selected===35){
+  $('beginHymn').onclick=()=>$('hymnStart').scrollIntoView();
   $('verseJump').onchange=e=>{if(e.target.value)$('gan'+e.target.value).scrollIntoView()};
   document.querySelectorAll('[data-show]').forEach(el=>el.onchange=()=>document.querySelectorAll('.'+el.dataset.show).forEach(x=>x.hidden=!el.checked));
   $('logHymn').onclick=()=>{if(!counts[35])change(1);progress()};
@@ -1412,7 +1465,9 @@ function selectJapa(i){
 function closingPrayers(){
  return `<section class="box closing" id="closing"><div class="kicker">Beyond the 72 repetitions</div>
  <h2>Stotra &amp; closing prayer</h2>
- <p class="sub">Read all 20 verses of the Ganapathi stotra once, then close with the prayer for peace.</p>
+ <p class="sub">Begin with the short meditation if you wish. Read the stotra once and close with the prayer for peace.</p>
+ ${ganapatiMeditation(true)}
+ <p class="sub">Count one full stotra reading below. The meditation and Gayatri are optional.</p>
  ${counterLine(35)}
  <div class="chant" id="peace"><div class="sanskrit" lang="sa">ॐ शान्तिः शान्तिः शान्तिः ॥</div><div class="roman">Om Śāntiḥ Śāntiḥ Śāntiḥ</div>
  <p>Om. Peace, peace, peace.</p><p class="sub">Let the first wish for peace settle within you, the second extend to those around you, and the third embrace what lies beyond your control. Rest quietly before returning to your day.</p>
@@ -1569,7 +1624,7 @@ function lifetime(){
  const total=historySum(totals),lastSync=readSyncTime(days);
  $('view').innerHTML=`<div class="stack lifetime">
  <div class="lifeStats">${[[total,'Total counts'],[dates.length,'Practice days'],[current,'Current streak'],[best,'Best streak'],[complete,'Full japa days']].map(([n,label])=>`<div class="box"><b>${numberText(n)}</b><small>${label}</small></div>`).join('')}</div>
- <section class="box backup"><div><h3>Keep your counts safe</h3><p class="sub" id="syncStamp">${issue||lastSync}</p></div>
+ <section class="box backup"><div><h3>Keep your counts safe</h3><p id="keyState" role="status"></p><p class="sub" id="syncStamp">${issue||lastSync}</p></div>
  <div class="actions"><button id="download">Download JSON</button><button id="restore">Restore</button><input type="file" hidden id="backupFile" accept=".json,application/json"><button id="cloud" class="primary">Sync with GitHub</button></div>
  <p id="historyMessage" role="status"></p></section>
  <div class="homeCols"><section class="box"><div class="kicker">Across all days</div><h2>Mantra milestones</h2>
@@ -1601,6 +1656,7 @@ function lifetime(){
   try{const incoming=decodeDays(await file.text());if(tab===5)openBackup(incoming)}
   catch{if(tab===5)$('historyMessage').textContent='Invalid Sādhanā backup. No counts changed.'}
  };
+ updateKeyState();
  $('cloud').onclick=()=>openBackup();
 }
 // A backup represents dated totals, never increments. Merge each slot independently.
@@ -1666,6 +1722,15 @@ function storeHistory(local,days,cloud){
 }
 // Keep the encrypted credential separate from all count records and exports.
 const tokenStore='sadhana.private-token.v1';
+function updateKeyState(){
+ const label=$('keyState');
+ if(!label)return;
+ try{
+  const stored=!!localStorage.getItem(tokenStore);
+  label.dataset.saved=stored?'yes':'no';
+  label.textContent=stored?'✓ Encrypted GitHub key saved in this browser':'No GitHub key saved in this browser';
+ }catch{label.textContent='Cannot check saved key in this browser'}
+}
 async function passwordKey(password,salt){
  const source=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},source,
@@ -1705,7 +1770,7 @@ function openBackup(imported){
   const access=$('access');
   const supported=!!globalThis.crypto?.subtle;
   access.innerHTML=record?`
-   <p>Encrypted GitHub key saved in this browser.</p>
+   <p>✓ Encrypted GitHub key saved in this browser.</p>
    <label>Unlock password<input type="password" id="unlock" autocomplete="off"></label>
    <button id="forget">Forget saved key</button>
    <small>This removes the local copy only. Your GitHub token and counts stay unchanged.</small>`:`
@@ -1722,7 +1787,8 @@ function openBackup(imported){
    if(!confirm('Forget the encrypted GitHub key in this browser? Counts will stay saved.'))return;
    try{
     if(localStorage.getItem(tokenStore)!==record)throw Error();
-    localStorage.removeItem(tokenStore);
+    localStorage.removeItem(tokenStore);updateKeyState();
+    if($('historyMessage'))$('historyMessage').textContent='Saved key removed from this browser.';
    }catch{status.textContent='Cannot remove the saved key. Close and reopen this dialog.';return}
    clear();resetReview();record=null;credentials();status.textContent='Saved key removed from this browser.';
   };

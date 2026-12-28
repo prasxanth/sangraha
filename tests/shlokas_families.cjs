@@ -125,10 +125,12 @@ for(const engine of [chromium,webkit]){
  await review();await p.waitForSelector('#apply');
  assert.equal(await storedKey(),null);
  await finishSync();
+ assert.match(await p.innerText('#keyState'),/✓ Encrypted GitHub key saved/);
  const record=await storedKey();
  assert(record&&!record.includes(pass)&&!record.includes('test-only'));
  assert(!JSON.stringify(server).includes('sample-only'));
  await p.reload();await page(5);await p.click('#cloud');
+ assert.match(await p.innerText('#keyState'),/✓ Encrypted GitHub key saved/);
  assert.equal(await p.locator('#secret').count(),0);
  await p.fill('#unlock','wrong sample');await p.click('#review');
  await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('Cannot unlock'));
@@ -138,6 +140,7 @@ for(const engine of [chromium,webkit]){
  assert.equal(puts,3);
  await p.click('#cloud');p.once('dialog',d=>d.accept());await p.click('#forget');
  await p.waitForSelector('#secret');assert.equal(await storedKey(),null);
+ assert.match(await p.innerText('#keyState'),/No GitHub key/);
  assert.equal(await p.evaluate(()=>counts[43]),8);
  await p.click('#cancelSync');
  assert.deepEqual(errors,[]);
@@ -176,7 +179,15 @@ for(const engine of [chromium,webkit]){
  await p.click('.counterLine [data-p="5"]');
  assert.equal(await p.inputValue('#target'),'27');
  await p.click('#plus');await page(4);await homeTotal(72);
- await p.click('[data-p="35"]');
+ assert.match(await p.innerText('#closing .dhyana'),/उन्मत्तमुच्छिष्टगणेशमीडे/);
+ await p.click('#closing [data-p="44"]');
+ assert.match(await p.innerText('.readingBody .verse'),/तत्पुरुषाय/);
+ assert.equal(await p.locator('.verseLine').count(),3);
+ await p.click('#plus');
+ assert.deepEqual(await p.evaluate(()=>[counts[44],counts[35],counts[34]]),[1,1,0]);
+ await page(4);await homeTotal(72);
+ await p.click('#closing .dhyana [data-p="35"]');
+ await p.click('#beginHymn');
  assert.equal(await p.locator('.couplet').count(),20);
  assert.equal(await p.locator('.englishLine').count(),40);
  await p.selectOption('#verseJump','20');
@@ -186,8 +197,8 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(0);
  assert.deepEqual(await p.evaluate(()=>[counts[24],counts[35],target(5)]),[7,1,27]);
  const names=await p.evaluate(()=>families.flatMap(inFamily));
- assert.equal(new Set(names).size,35);
- assert.equal(names.length,35);
+ assert.equal(new Set(names).size,36);
+ assert.equal(names.length,36);
  const expected=[
   ['Sun','அம் ஹீம்','Am Heem'],
   ['Moon','ஹீம் உறீம்','Heem Ureem'],
