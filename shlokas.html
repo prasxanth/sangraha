@@ -239,6 +239,12 @@ input.targetinput,select#pick{font-size:16px}
 .syncDialog .stack>*{min-width:0;overflow-wrap:anywhere}
 .syncDialog #preview{max-height:38vh;overflow:auto}
 .syncDialog #preview p{margin:6px 0}
+.syncDialog .actions{position:sticky;bottom:0;background:#fffdf9;padding-block:8px}
+.syncDialog .primary{min-width:0;flex:1}
+.syncDialog .primary:disabled{opacity:.55;cursor:default}
+.syncDialog #syncStatus:empty,.syncDialog #preview:empty{display:none}
+.syncDialog #syncStatus{color:var(--red);font-weight:600}
+.syncDialog #syncStatus.saved{color:#28583c;background:#e5f1e6;padding:12px;border-radius:10px}
 .syncDialog #access input[type=password]{width:100%;margin:5px 0}
 .syncDialog #access .tapCheck{display:flex;margin:0}
 .syncDialog #access button{font-size:14px;color:var(--red)}
@@ -1756,15 +1762,18 @@ function openBackup(imported){
  dialog.innerHTML=`<div class="stack"><h3 id="backupHeading">${cloud?'Private GitHub sync':'Restore counts'}</h3>
  ${cloud?`<p>Sync dated totals with <b>prasxanth/sadhana-private</b>. Anyone with repository access can read them. Sync before and after practising on another device.</p>
  <div id="access"></div>
- <button class="primary" id="review">Review changes</button>`:'<p>New counts will be added. Entries missing from the file stay on this device.</p>'}
+ `:'<p>New counts will be added. Entries missing from the file stay on this device.</p>'}
  <div id="preview"></div><p id="syncStatus" role="status"></p>
- <div class="actions"><button id="cancelSync">Cancel</button><button hidden id="apply" class="primary">${cloud?'Sync counts':'Restore counts'}</button></div></div>`;
+ <div class="actions"><button id="cancelSync">Cancel</button>
+ ${cloud?`<button class="primary" id="saveKey" hidden>Save key</button><button class="primary" id="review">Review changes</button>`:''}
+ <button hidden id="apply" class="primary">${cloud?'Sync counts':'Restore counts'}</button></div></div>`;
  document.body.append(dialog);
  const status=$('syncStatus'),preview=$('preview'),apply=$('apply'),cancel=$('cancelSync'),review=$('review');
- let busy=false,plan,record=null,token='',pendingKey=null;
+ const saveKey=$('saveKey');
+ let busy=false,plan,record=null,token='',pending=false;
  function clear(){
   dialog.querySelectorAll('input[type=password]').forEach(input=>input.value='');
-  token='';pendingKey=null;plan=null;
+  token='';plan=null;
  }
  function credentials(){
   const access=$('access');
@@ -1777,7 +1786,7 @@ function openBackup(imported){
    <a href="https://github.com/settings/personal-access-tokens/new?name=Sadhana%20Backup&amp;target_name=prasxanth&amp;contents=write" target="_blank" rel="noopener noreferrer">Create a fine-grained token</a> for this repository only, with Contents read and write access.
    <input id="secret" type="password" autocomplete="off" spellcheck="false" placeholder="GitHub token" aria-label="GitHub token">
    <label class="tapCheck"><input id="remember" type="checkbox" ${supported?'':'disabled'}>Remember GitHub key on this device</label>
-   <small>${supported?'Optional. Save an encrypted copy in this browser after a successful sync.':'Encryption unavailable. Use the token for this sync only.'}</small>
+   <small>${supported?'Save an encrypted copy in this browser. No count sync required.':'Encryption unavailable. Use the token for this sync only.'}</small>
    <div id="passwords" hidden>
     <small>Choose a unique password of at least 12 characters, separate from your GitHub password. You’ll need it for each sync.</small>
     <input type="password" id="unlock" placeholder="Create unlock password" aria-label="Create unlock password" autocomplete="new-password">
@@ -1804,44 +1813,74 @@ function openBackup(imported){
  cancel.onclick=()=>dialog.close();
  dialog.showModal();
  function resetReview(){
-  if(cloud)$('access').hidden=review.hidden=false;
-  token='';pendingKey=null;plan=null;apply.hidden=true;preview.replaceChildren();status.textContent='';
+  pending=false;cancel.textContent='Cancel';status.classList.remove('saved');
+  if(cloud){
+   $('access').hidden=false;
+   review.hidden=!!$('remember')?.checked;
+   saveKey.hidden=!review.hidden;
+  }
+  token='';plan=null;apply.hidden=true;preview.replaceChildren();status.textContent='';
  }
  async function run(task){
   if(busy)return;
   busy=true;cancel.disabled=apply.disabled=true;
   if(cloud){
-   review.disabled=true;
+   saveKey.disabled=review.disabled=true;
    dialog.querySelectorAll('#access input,#access button').forEach(el=>el.disabled=true);
   }
   try{await task()}catch(err){
    resetReview();clear();
+   if(cloud&&record)credentials();
    status.textContent=err instanceof SyntaxError?'Unreadable backup. Check the source file.':err instanceof TypeError?'Could not connect. Review again when online.':err.message;
   }finally{
-   busy=false;cancel.disabled=apply.disabled=false;
+   busy=false;cancel.disabled=false;apply.disabled=pending;
    if(cloud){
-    review.disabled=false;
+    saveKey.disabled=review.disabled=false;
     dialog.querySelectorAll('#access input,#access button').forEach(el=>el.disabled=el.id==='remember'&&!globalThis.crypto?.subtle);
    }
   }
  }
+ async function rememberKey(){
+  const candidate=$('secret').value.trim(),password=$('unlock').value;
+  function warn(message,id){
+   status.textContent=message;
+   $(id).focus();
+  }
+  if(!candidate)return warn('Enter your GitHub token first.','secret');
+  if(password.trim().length<12||password.trim()===candidate)
+   return warn('Choose a separate password of at least 12 characters.','unlock');
+  if(password!==$('repeatPassword').value)return warn('Passwords do not match. Confirm your password again.','repeatPassword');
+  await run(async()=>{
+   status.textContent='Encrypting and checking your key…';
+   const encrypted=await wrapToken(candidate,password);
+   if(await unlockToken(encrypted,password)!==candidate)throw Error('Could not verify encryption. Key not saved.');
+   try{
+    if(localStorage.getItem(tokenStore)!==null)throw Error();
+    localStorage.setItem(tokenStore,encrypted);
+    if(localStorage.getItem(tokenStore)!==encrypted)throw Error();
+   }catch{throw Error('Could not confirm the save. Check browser storage and reopen this dialog.')}
+   clear();record=encrypted;token=candidate;
+   updateKeyState();
+   credentials();$('access').hidden=true;
+   saveKey.hidden=true;review.hidden=false;cancel.textContent='Done';
+   status.classList.add('saved');
+   status.textContent='✓ GitHub key encrypted and saved in this browser. Choose Done or review your counts to check GitHub access.';
+   if($('historyMessage'))$('historyMessage').textContent='Encrypted key saved in this browser.';
+  });
+ }
  async function prepare(){
-  resetReview();
+  const justSaved=cloud&&record&&token&&!plan;
+  if(!justSaved)resetReview();
+  status.classList.remove('saved');cancel.textContent='Cancel';
   if(!saved)throw Error('Device storage is unavailable. Download a backup before continuing.');
-  if(cloud){
-   const password=$('unlock').value;
+  if(cloud&&!justSaved){
    status.textContent='Preparing secure access…';
    if(record){
-    if(!password)throw Error('Enter your unlock password.');
-    token=await unlockToken(record,password);
+    if(!$('unlock').value)throw Error('Enter your unlock password.');
+    token=await unlockToken(record,$('unlock').value);
    }else{
     token=$('secret').value.trim();
     if(!token)throw Error('Enter a token to review your private backup.');
-    if($('remember').checked){
-     if(password.trim().length<12||password.trim()===token)throw Error('Choose a separate password of at least 12 characters.');
-     if(password!==$('repeatPassword').value)throw Error('Passwords do not match. Re-enter the token and passwords.');
-     pendingKey=await wrapToken(token,password);
-    }
    }
    dialog.querySelectorAll('input[type=password]').forEach(input=>input.value='');
   }
@@ -1859,7 +1898,7 @@ function openBackup(imported){
   <input id="manual${k}" type="number" min="0" max="1000000000" placeholder="Total" aria-label="Combined count" hidden></label>`).join('')}
   <div id="diffCounts"></div>`;
   function showDiff(){
-   let pending=false;
+   pending=false;
    conflicts.forEach(({date,i},k)=>{
     const choice=$('choice'+k).value,field=$('manual'+k);
     field.hidden=choice!=='edit';
@@ -1867,7 +1906,7 @@ function openBackup(imported){
     if(!value||!Number.isSafeInteger(+value)||+value<0||+value>1e9)pending=true;
     else days[date][i]=+value;
    });
-   apply.hidden=pending;
+   apply.hidden=false;apply.disabled=busy||pending;
    const changes=[];
    for(const [date,row] of Object.entries(days))row.forEach((n,i)=>{
     const a=local[date]?.[i]||0,b=remote.days[date]?.[i]||0;
@@ -1880,7 +1919,12 @@ function openBackup(imported){
  }
  if(cloud){
   try{record=localStorage.getItem(tokenStore)}catch{}
-  credentials();review.onclick=()=>run(prepare);
+  credentials();saveKey.onclick=rememberKey;review.onclick=()=>run(prepare);
+  dialog.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&e.target.type==='password'){
+    e.preventDefault();(saveKey.hidden?review:saveKey).click();
+   }
+  });
  }else run(prepare);
  apply.onclick=()=>run(async()=>{
   const {local,remote,days,baseline}=plan;
@@ -1905,16 +1949,8 @@ function openBackup(imported){
    assertFresh();
   }
   storeHistory(local,days,cloud);
-  let notice='';
-  if(pendingKey){
-   try{
-    if(localStorage.getItem(tokenStore)!==null)throw Error();
-    localStorage.setItem(tokenStore,pendingKey);
-    notice=' Encrypted key saved in this browser.';
-   }catch{notice=' Could not save the key. Check browser storage or another open tab.'}
-  }
   clear();dialog.close();lifetime();banner();
-  $('historyMessage').textContent=cloud?'Private GitHub backup verified.'+notice:'Counts restored on this device.';
+  $('historyMessage').textContent=cloud?'Private GitHub backup verified.':'Counts restored on this device.';
  });
 }
 

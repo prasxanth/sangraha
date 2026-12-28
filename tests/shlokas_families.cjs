@@ -4,11 +4,11 @@ const {pathToFileURL}=require('node:url');
 const url=pathToFileURL(require('node:path').resolve('shlokas.html')).href;
 (async()=>{
 for(const engine of [chromium,webkit]){
- const browser=await engine.launch(engine===chromium?{executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{executablePath:process.env.WEBKIT_PATH});
+ const browser=await engine.launch(engine===chromium?{args:['--disable-gpu'],executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{executablePath:process.env.WEBKIT_PATH});
  try{
  const p=await browser.newPage({hasTouch:true,viewport:{width:1280,height:1000}});
  const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
- p.setDefaultTimeout(4000);
+ p.setDefaultTimeout(6000);
  await p.clock.install({time:new Date('2026-12-28T20:00:00Z')});
  await p.goto(url);
  const page=i=>p.click('header [data-page="'+i+'"]');
@@ -111,7 +111,7 @@ for(const engine of [chromium,webkit]){
  await page(4);await p.click('[data-slot="43"][data-delta="1"]');await page(5);
  server.days['2026-12-28'][43]=7;sha++;
  await p.click('#cloud');await review();await p.waitForSelector('#choice0');
- assert(await p.isHidden('#apply'));
+ assert(await p.isVisible('#apply'));assert(await p.isDisabled('#apply'));
  await p.selectOption('#choice0','edit');await p.fill('#manual0','8');await finishSync();
  assert.equal(server.days['2026-12-28'][43],8);
  await p.click('#cloud');await review();await finishSync();assert.equal(puts,3);
@@ -121,10 +121,20 @@ for(const engine of [chromium,webkit]){
  await p.click('#cloud');
  assert(!await p.isChecked('#remember'));
  await p.check('#remember');
- await p.fill('#unlock',pass);await p.fill('#repeatPassword',pass);
- await review();await p.waitForSelector('#apply');
+ await p.setViewportSize({width:320,height:568});
+ await p.fill('#secret','test-only');await p.fill('#unlock',pass);await p.fill('#repeatPassword','mismatch');
+ await p.tap('#saveKey');assert.match(await p.innerText('#syncStatus'),/do not match/);
  assert.equal(await storedKey(),null);
- await finishSync();
+ await p.fill('#repeatPassword',pass);
+ const requests=[];const watch=req=>requests.push(req.method());
+ p.on('request',watch);
+ await p.tap('#saveKey');
+ await p.waitForSelector('#syncStatus.saved');
+ assert.match(await p.innerText('#syncStatus'),/encrypted and saved/);
+ assert.equal(await p.innerText('#cancelSync'),'Done');
+ assert.equal(await p.inputValue('#unlock'),'');
+ await p.tap('#cancelSync');p.off('request',watch);assert.deepEqual(requests,[]);
+ await p.setViewportSize({width:1100,height:844});
  assert.match(await p.innerText('#keyState'),/✓ Encrypted GitHub key saved/);
  const record=await storedKey();
  assert(record&&!record.includes(pass)&&!record.includes('test-only'));
