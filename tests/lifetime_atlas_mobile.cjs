@@ -31,6 +31,33 @@ const {pathToFileURL} = require('node:url');
           ).map(e=>e.id||e.className||e.tagName).slice(0,10));
           assert.deepEqual(issues,[],engine.name()+' '+name+' overflow at '+width+' '+issues);
         };
+        const openSection=async name=>{
+          if(name!=='feedback')await page.click('[data-tab="appendix"]');
+          await page.click('[data-tab="'+name+'"]');
+        };
+        assert(await page.isVisible('#page-guide'));
+        assert(await page.isHidden('#page-dimensions'));
+        assert(await page.isHidden('.v10mode'));
+        await checkExpanded('guide');
+        await page.locator('#guide-date').fill('2028-02-29');
+        await page.click('#guide-next');
+        assert.equal(await page.inputValue('#guide-date'),'2028-03-01');
+        await page.click('#guide-prev');
+        await page.selectOption('#guide-area','1');
+        await page.click('[data-view="year"]');
+        assert.equal(await page.inputValue('#guide-year'),'2028');
+        await checkExpanded('guide');
+        await page.selectOption('#guide-year','2026');
+        await page.click('[data-month-index="11"]');
+        assert.equal(await page.inputValue('#guide-month'),'2026-12');
+        assert.match(await page.innerText('#guide-body'),/Career & influence · 77/);
+        await checkExpanded('guide');
+        await page.locator('#guide-body [data-day]').first().click();
+        assert.equal(await page.inputValue('#guide-date'),'2026-12-01');
+        assert.equal(await page.inputValue('#guide-area'),'1');
+        await page.click('[data-tab="appendix"]');
+        await checkExpanded('appendix');
+        await openSection('dimensions');
         assert(await page.isVisible('#page-dimensions'));
         assert.equal(await page.locator('#v13-pair-grid button').count(),81);
         assert.equal(await page.locator('#v13-kpis .v13kpi').count(),5);
@@ -81,7 +108,7 @@ const {pathToFileURL} = require('node:url');
         assert.equal(await page.inputValue('#v13-ad'),'Sun');
         await page.click('#v13-link');
         await checkExpanded('dimensions');
-        await page.click('[data-tab="overview"]');
+        await openSection('overview');
         assert(await page.isVisible('#page-overview'));
         await page.selectOption('#v8-range','1982:2027');
         await page.selectOption('#year-inspect','2004');
@@ -122,8 +149,8 @@ const {pathToFileURL} = require('node:url');
         await checkTrends();
         await page.selectOption('#v8-detail-domain','joint');
         await checkTrends();
-        for(const name of ['periods','feedback','evidence']){
-          await page.click('[data-tab="'+name+'"]');
+        for(const name of ['periods','feedback','performance','evidence']){
+          await openSection(name);
           assert(await page.isVisible('#page-'+name));
           if(name==='feedback'){
             assert.match(await page.innerText('#v12-sync'),/Offline/);
@@ -132,20 +159,20 @@ const {pathToFileURL} = require('node:url');
           }
           await checkExpanded(name);
           if(name==='evidence')await page.selectOption('#v11-domain','5');
-          if(width<=1100 && name!=='periods'){
-            const root=name==='feedback'?'#v12-performance':'#v11-audit';
+          if(width<=1100 && ['performance','evidence'].includes(name)){
+            const root=name==='performance'?'#v12-performance':'#v11-audit';
             const picker=page.locator(root+' .table-measure select').first();
             const table=page.locator(root+' .phone-data').first();
             await picker.selectOption('2');
             assert.equal(await table.locator('tbody tr:first-child td:visible').count(),2);
             await picker.selectOption('0');
             assert(await table.locator('tbody tr:first-child td:visible').count()>2);
-            await page.selectOption('#page-'+name+' .section-jump select','1');
+            if(name==='evidence')await page.selectOption('#page-'+name+' .section-jump select','1');
             await checkExpanded(name);
           }
         }
         const research = async name=>{
-          await page.click('[data-tab="evidence"]');
+          await openSection('evidence');
           await page.locator('.v9researchlinks button').filter({hasText:name}).first().click();
         };
         await research('Jyotish-only heatmap');
