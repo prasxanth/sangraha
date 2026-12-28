@@ -137,6 +137,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:920px){.dailyGrid{grid-template-columns:310px minmax(0,1fr);gap:14px}.routine{padding:14px}}
 @media(max-width:840px){.dailyGrid{display:flex;flex-direction:column}.dailyGrid>.box{width:100%}.japaRow button{min-height:42px}.routine h3{font-size:21px}.dailyGrid .sanskrit{overflow-wrap:anywhere}}
 @media(max-width:700px){nav{width:100%;justify-content:center}nav button{padding:9px 8px;font-size:13px}#reading .controls{gap:8px}#reading .primary{padding:13px 14px}.stepper button{padding:10px 4px}}
+.tamilVerse{font:500 clamp(22px,2.3vw,30px)/1.75 'Tamil Sangam MN','Noto Sans Tamil','Nirmala UI',Latha,sans-serif;color:#752e21;margin:22px 0 8px}
+#reading .transcription{margin:12px auto 0;max-width:42ch}
+#reading [lang="ta"]{letter-spacing:normal}
 </style></head><body>
 <header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="3">Daily Japa</button><button data-page="0">Library</button><button data-page="1">Timing</button><button data-page="2">Reference</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
@@ -322,20 +325,21 @@ const dailyJapa = [
  reflection:'Your devotion to Kodungallur Bhagavathy gives the prayer its personal address. The first phrase asks to know her, the second dwells on her, and the last asks to be guided. When you turn to the Mother for protection, consider also asking for the clarity to recognize what actually needs protecting.',
  chart:'The Moon rules your 9th house of devotion and joins your 5th lord Jupiter in Libra. Venus rules Libra and aspects Cancer, your 9th house. This is a personal way to connect your devotion to the Mother with the cultivation of discernment.',
  basis:'This is the Bhadrakali form you supplied. Its status as an official Kodungallur temple prescription is unconfirmed. BPHS 58.19 mentions Durga japa without specifying this Gayatri. Keep both Gayatris in your round.',ref:58},
- {slot:24,goal:11,name:'Agathiyar Rahu',source:'Siddhar formula · Supplied wording',
- dev:'अरीं श्रीं नसि मसि',roman:'Areem Sreem Nasi Masi',
- meaning:'Your Rahu recitation is preserved as a sequence of sounds. A reliable literal translation has not been established.',
- words:[['Areem · Sreem','The opening pair distinguishes this formula from the Ketu sequence below. These are the spellings in your notes.'],['Nasi · Masi','The same closing pair occurs in both formulas. The shared sounds alone do not establish a word-by-word meaning.']],
- reflection:'For a personal reflection, bring to mind something that seems compelling because it is still unknown. After the round, name one fact you could verify. This gives your attention a practical direction without assigning a speculative meaning to the syllables.',
- chart:'Rahu occupies Gemini in your 8th house, opposite Ketu in the 2nd. Mercury rules Gemini and sits with the Sun in your 4th. This connects the search for hidden information with the need to examine your reasoning before speaking.',
- basis:'Your astrologer’s count is eleven. Confirm the exact Siddhar sounds and pronunciation with that teacher. BPHS 84.18 gives the separate Vedic opening Kayā naś citra for Rahu. Its formal count does not apply here.',ref:84},
- {slot:25,goal:11,name:'Agathiyar Ketu',source:'Siddhar formula · Supplied wording',
- dev:'अङ् सिङ् नसि मसि',roman:'Ang Sing Nasi Masi',
- meaning:'Your Ketu recitation is preserved in its supplied sound form. Its syllables have no verified literal gloss here.',
- words:[['Ang · Sing','This opening distinguishes the Ketu practice. The written forms अङ् and सिङ् are retained exactly as supplied.'],['Nasi · Masi','The closing pair is shared with your Rahu practice. Please retain the pronunciation and pauses taught to you.']],
+ // Slot 24 remains reserved for the earlier Rahu formula.
+ {slot:26,goal:11,name:'Budha (Mercury)',source:'புதன் · Tamil astrologer’s notes',
+ tamil:'வங் யங் நசி மசி',roman:'Vang Yang Nasi Masi',
+ meaning:'The handwritten note associates this sound sequence with Budha and describes the recitation as auspicious. Its individual syllables have no verified literal translation here.',
+ words:[['Vang · Yang','The opening pair identifies the Budha sequence in the supplied transcription.'],['Nasi · Masi','Ketu shares this closing pair. Listen for the change in the opening sounds when moving between the two rounds.']],
+ reflection:'Before making a promise, pause and put the commitment into precise words. What do you know, what still needs checking, and what can you actually offer? This reflection draws on the caution about promises in your notes.',
+ chart:'Mercury rules Gemini and Virgo, your 8th and 11th houses, and sits with the Sun in Aquarius in the 4th. Mercury and Saturn occupy each other’s signs. One way to use this connection during Mercury Mahadasha is to check an assumption privately before making a commitment to a group.',
+ basis:'You set 11 repetitions. The Tamil wording comes from the handwritten-note transcription. BPHS 84.17 gives Udbudhyasva as Mercury’s separate Vedic opening. Its formal total does not apply to this round.',ref:84},
+ {slot:25,goal:11,name:'Ketu',source:'கேது · Tamil astrologer’s notes',
+ tamil:'அங் சிங் நசி மசி',dev:'अङ् सिङ् नसि मसि',roman:'Ang Sing Nasi Masi',
+ meaning:'The note pairs this recitation with Budha and describes both as auspicious. The sounds are preserved without assigning them an unverified literal meaning.',
+ words:[['Ang · Sing','This opening distinguishes Ketu from Budha’s Vang Yang.'],['Nasi · Masi','The same closing sounds complete both rounds. Use the pronunciation and pauses taught by your astrologer.']],
  reflection:'The preceding reflection asks what still needs investigation. Here, ask what can be laid down. Before the closing peace invocation, try reducing a complicated concern to one clear sentence and letting the rest wait.',
  chart:'Ketu occupies Sagittarius in your 2nd house of speech and resources. Its ruler Jupiter joins the Moon in Libra in the 12th. The connection between speech and solitude gives you a way to reflect on what deserves to be said and what can be released.',
- basis:'Eleven is the count you received from your astrologer. Confirm the exact syllables with that teacher. BPHS 84.18 lists Ketuṃ kṛṇvan as a separate Vedic opening. The attribution to Agathiyar is retained from your notes.',ref:84}
+ basis:'You set 11 repetitions for the Tamil formula. BPHS 84.18 lists Ketuṃ kṛṇvan as a separate Vedic opening. Its formal total does not apply here.',ref:84}
 ];
 let tab=3,selected=0,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
 const countSlots=Math.max(practices.length,...dailyJapa.map(j=>j.slot+1));
@@ -544,6 +548,7 @@ function updateJapa(){
   $('check'+i).checked=done;
   $('qty'+i).textContent=n+' / '+goal;
  });
+ $('oldRahu').textContent=counts[24];
  $('dailyTotal').textContent=total+' / '+japaTotal;
  $('dailyBar').value=total;
  $('resetJapa').disabled=!total;
@@ -578,11 +583,13 @@ function showJapa(i){
  dailyJapa.forEach((_,k)=>$('open'+k).setAttribute('aria-pressed',k===i));
  $('reading').innerHTML=`<div class="row stepper"><button id="prevJapa" ${i===0?'disabled':''}>← Back</button><small>Mantra ${i+1} of 8</small><button id="nextJapa"></button></div>
  <div class="kicker">${j.source}</div><h2 tabindex="-1" id="mantraName">${j.name}</h2>
- <div class="sanskrit" lang="sa">${j.dev}</div><div class="roman" lang="sa-Latn">${j.roman}</div>
+ ${j.tamil?`<div class="tamilVerse" lang="ta">${j.tamil}</div><div class="roman" lang="ta-Latn">${j.roman}</div>
+ <p class="sub transcription">Tentative reading of the handwriting. Confirm the sounds with your astrologer before regular japa.</p>`:`<div class="sanskrit" lang="sa">${j.dev}</div><div class="roman" lang="sa-Latn">${j.roman}</div>`}
  <div class="controls"><button class="minus" id="less" aria-label="Subtract one repetition">−</button><button id="once" class="primary"></button><b id="roundCount" aria-live="polite"></b></div>
  <button id="finish">Mark all ${j.goal} complete</button>
  <div class="reason"><h3>${i>=6?'About the syllables':'Meaning'}</h3><p class="translation">${j.meaning}</p>
  <dl>${j.words.map(([word,meaning])=>`<dt>${word}</dt><dd>${meaning}</dd>`).join('')}</dl>
+ ${j.tamil&&j.dev?`<details><summary>Earlier Devanagari rendering</summary><div class="sanskrit" lang="ta-Deva">${j.dev}</div></details>`:''}
  <h3>Commentary</h3><p>${j.reflection}</p>
  <div class="natal"><div class="kicker">Scorpio rising · Personal interpretation</div><h3>How this applies to your chart</h3><p>${j.chart}</p>
  <p><b>Source and count</b> · ${j.basis} ${j.ref?link(j.ref):''}</p>
@@ -605,7 +612,10 @@ function daily(){
  <progress id="dailyBar" max="${japaTotal}" aria-label="Total japa completed"></progress>
  <small>Choose a name to read. Tick a box to finish a round.</small>
  ${dailyJapa.map((j,i)=>`<div class="japaRow"><input type="checkbox" id="check${i}" aria-label="Complete ${j.name}"><button id="open${i}">${j.name}<small id="qty${i}"></small></button></div>`).join('')}
- <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. Your astrologer specified 11 each for the two Agathiyar formulas. The other counts are personal suggestions.</p><p>Gayatri and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. The Vedic Rahu and Ketu counters stay separate.</p></details></aside>
+ <details><summary>About the 72 repetitions</summary><p>Two rounds of 3 and six of 11. You specified 11 each for the Tamil Budha and Ketu formulas. The other counts are personal suggestions.</p><p>Gayatri and Maha Mrityunjaya share their counts with the library. Each contributes up to 11 here, even if you set a larger library target. The Vedic Mercury, Rahu and Ketu counters stay separate.</p></details>
+ <details><summary>Earlier Rahu entry</summary><p>The Tamil notes identify Budha as the first of the two formulas. The earlier Rahu entry stays outside the 72 repetitions.</p>
+ <p class="sanskrit" lang="sa">अरीं श्रीं नसि मसि</p><i>Areem Sreem Nasi Masi</i>
+ <p>Previous Rahu count today · <span id="oldRahu"></span></p></details></aside>
  <article class="box chant" id="reading"></article>
  <section class="box chant" id="peace"><div class="kicker">Closing prayer · Outside the 72</div><div class="sanskrit" lang="sa">ॐ शान्तिः शान्तिः शान्तिः ॥</div><div class="roman">Om Śāntiḥ Śāntiḥ Śāntiḥ</div>
  <p>Om. Peace, peace, peace.</p><p class="sub">Let the first wish for peace settle within you, the second extend to those around you, and the third embrace what lies beyond your control. Rest quietly before returning to your day.</p></section></div>`;
