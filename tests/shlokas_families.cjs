@@ -189,7 +189,14 @@ for(const engine of [chromium,webkit]){
  for(const width of [320,390,768,1100]){
   await p.setViewportSize({width,height:844});await page(4);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Home '+width);
-  if(width===390&&process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/japa-home.png'});
+  const rows=p.locator('.counterLine');
+  assert.equal(await rows.count(),9);
+  assert.deepEqual(await rows.evaluateAll(lines=>lines.filter(line=>{
+   const centers=[...line.children].map(el=>el.offsetTop+el.offsetHeight/2);
+   const name=[...line.querySelectorAll('.entryName b')].find(el=>el.offsetWidth);
+   return Math.max(...centers)-Math.min(...centers)>2||!name||name.scrollWidth>name.clientWidth;
+  }).map(line=>line.innerText)),[],'Counter rows at '+width);
+  if(width===390&&process.env.SHLOKAS_SCREEN)await p.locator('.priorities').screenshot({path:'/tmp/japa-home.png'});
   await page(0);
   for(const id of names){
    const result=await p.evaluate(async id=>{

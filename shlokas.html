@@ -183,13 +183,25 @@ input.targetinput,select#pick{font-size:16px}
 .tapCheck[hidden]{display:none}
 .tapCheck input{margin:0;accent-color:var(--red);width:21px;height:21px;cursor:pointer}
 .counterLine label,.japaRow label{justify-content:center;width:44px}
-.counterLine button{min-height:44px;overflow-wrap:anywhere}
+.counterLine button{min-height:44px}
 .counterLine span{white-space:nowrap}
+.counterLine .entryName{container-type:inline-size;min-width:0;white-space:nowrap}
+.entryName b{display:block;font-weight:inherit;overflow:hidden;text-overflow:ellipsis}
+.entryName .phoneName,.entryName .compactName{display:none}
+@container (max-width:255px){
+ .entryName .fullName{display:none}
+ .entryName .phoneName{display:block;font-size:clamp(12px,8.2cqi,15px)}
+}
+@container (max-width:141px){
+ .entryName .phoneName{display:none}
+ .entryName .compactName{display:block;font-size:clamp(12px,12cqi,15px)}
+}
 @media(max-width:480px){
- .counterLine{grid-template-columns:44px 1fr 44px auto 44px;border-bottom:1px solid var(--line);padding-bottom:8px}
- .counterLine .entryName{grid-column:2/-1;font-size:16px}
- .counterLine [data-delta="-1"]{grid-column:3}
- .counterLine span{min-width:58px}
+ .counterLine{grid-template-columns:44px minmax(0,1fr) 44px minmax(46px,auto) 44px;gap:1px;margin:4px -8px;border-bottom:1px solid var(--line);padding:3px 0;font-size:13px}
+ .counterLine .entryName{padding:0}
+}
+@media(max-width:350px){
+ .counterLine{margin-inline:-12px;font-size:12px}
 }
 .lineStudy{text-align:left;margin:24px 0}
 .verseLine{border-top:1px solid var(--line);padding:18px 0}
@@ -888,6 +900,8 @@ function titleFor(id){
  if(gayatriIDs[id])return $('gayatriTexts').content.querySelector('#'+gayatriIDs[id]+' h2').textContent+' Gayatri';
  return roundFor(id)?.name||practices[id][0];
 }
+const phonePrayer={43:'Ugram Vīram',35:'Ucchishta Ganapathi'};
+const shortPrayer={43:'Ugram Vīram',21:'Angala Devi',32:'Dakshinamurti',5:'Savitri Gayatri',6:'Mrityunjaya',23:'Bhagavathy',25:'Ketu',26:'Budha',35:'Ganapathi'};
 function home(){
  const [md,ad]=path(Date.now());
  const lists=[
@@ -901,7 +915,7 @@ function home(){
  <div class="homeCols"><article class="box priorities"><div class="kicker">Your daily sequence</div><h2>My recommended mantra hierarchy for you</h2>
  <div class="row summaryRow"><b id="homeTotal" aria-live="polite"></b><button class="primary" data-tab="3">Open daily japa →</button></div>
  ${allCheck}
- ${lists.map(([name,why,ids],k)=>`<section><h3>${k+1}. ${name}</h3><p>${why}</p>${ids.map(id=>`<div class="counterLine"><label class="tapCheck"><input type="checkbox" data-complete="${id}" aria-label="Complete ${titleFor(id)}"></label><button class="entryName" data-p="${id}">${titleFor(id)} ↗</button><button data-delta="-1" data-slot="${id}" aria-label="Subtract one from ${titleFor(id)}">−</button><span id="home${id}"></span><button data-delta="1" data-slot="${id}" aria-label="Add one to ${titleFor(id)}">+</button></div>`).join('')}</section>`).join('')}</article>
+ ${lists.map(([name,why,ids],k)=>`<section><h3>${k+1}. ${name}</h3><p>${why}</p>${ids.map(id=>`<div class="counterLine"><label class="tapCheck"><input type="checkbox" data-complete="${id}" aria-label="Complete ${titleFor(id)}"></label><button class="entryName" data-p="${id}" title="${titleFor(id)}" aria-label="${titleFor(id)}"><b class="fullName">${titleFor(id)} ↗</b><b class="phoneName">${phonePrayer[id]||titleFor(id)}</b><b class="compactName">${shortPrayer[id]}</b></button><button data-delta="-1" data-slot="${id}" aria-label="Subtract one from ${titleFor(id)}">−</button><span id="home${id}"></span><button data-delta="1" data-slot="${id}" aria-label="Add one to ${titleFor(id)}">+</button></div>`).join('')}</section>`).join('')}</article>
  <aside class="stack"><section class="box guidance"><div class="kicker">Current period</div><h3>${md.p} · ${ad.p}</h3><p>${md.p} Mahadasha until ${short(md.e)}. Review the ${ad.p} Antardasha on ${short(ad.e)}.</p>
  <p>Mercury rules your 8th and 11th houses and the sign occupied by Rahu. Ketu occupies the 2nd opposite Rahu. Both connections remain relevant beyond their planetary periods.</p>
  <button data-tab="1">Explore timing →</button>
