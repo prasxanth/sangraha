@@ -6,7 +6,7 @@ const url=pathToFileURL(require('node:path').resolve('shlokas.html')).href;
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch(engine===chromium?{executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'}:{executablePath:process.env.WEBKIT_PATH});
  try{
- const p=await browser.newPage({viewport:{width:1280,height:1000}});
+ const p=await browser.newPage({hasTouch:true,viewport:{width:1280,height:1000}});
  const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
  p.setDefaultTimeout(4000);
  await p.clock.install({time:new Date('2026-12-28T20:00:00Z')});
@@ -15,6 +15,25 @@ for(const engine of [chromium,webkit]){
  const homeTotal=async n=>assert.equal(await p.innerText('#homeTotal'),n+' / 72 japa');
  await homeTotal(0);
  if(process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/sadhana-'+engine.name()+'.png'});
+ await p.tap('.counterLine [data-p="32"]');
+ assert.match(await p.innerText('.readingBody .verse'),/ध्यानस्थाय/);
+ await p.check('[data-complete="target"]');
+ assert.equal(await p.innerText('#count'),'11 / 11');
+ await page(4);await homeTotal(11);
+ assert(await p.isChecked('[data-complete="32"]'));
+ const plus='[data-slot="32"][data-delta="1"]';
+ assert.equal(await p.locator(plus).evaluate(b=>getComputedStyle(b).touchAction),'manipulation');
+ await p.tap(plus);await p.tap(plus);
+ await p.tap('[data-slot="32"][data-delta="-1"]');
+ await p.check('[data-complete="all"]');await homeTotal(72);
+ assert.equal(await p.innerText('#home32'),'12 / 11');
+ assert.equal(await p.innerText('#home35'),'0 / 1');
+ await page(3);await p.click('#open2');
+ assert.equal(await p.locator('#reading .verseLine').count(),3);
+ await p.tap('#once');await p.reload();await homeTotal(72);
+ assert.deepEqual(await p.evaluate(()=>[counts[22],counts[32]]),[0,13]);
+ p.once('dialog',d=>d.accept());await p.uncheck('[data-complete="all"]');
+ await homeTotal(0);
  await p.evaluate(()=>{
   const old=Array(27).fill(0);old[3]=12;old[9]=17;old[5]=3;old[24]=7;old[25]=1;old[26]=2;
   localStorage.setItem('sadhana.v1.'+day,JSON.stringify(old));
@@ -23,7 +42,7 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(6);
  for(const id of [20,5,26,35])await p.click('[data-slot="'+id+'"][data-delta="1"]');
  await homeTotal(9);
- assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 22','1 / 28']);
+ assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 33','1 / 17']);
  await page(3);assert.equal(await p.innerText('#dailyTotal'),'9 / 72');
  for(let i=0;i<8;i++)await p.check('#check'+i);
  await page(4);await homeTotal(72);
@@ -90,6 +109,11 @@ for(const engine of [chromium,webkit]){
    const result=await p.evaluate(async id=>{
     selected=id;practice();await document.fonts.ready;
     if(gayatriIDs[id]){
+     const rows=[...document.querySelectorAll('.verseLine')];
+     if(rows.length!==(id===5?4:3))throw Error('Line count '+id);
+     for(const row of rows)for(const selector of ['.sanskrit','.roman','.lineMeaning','p:last-child']){
+      if(!row.querySelector(selector)?.textContent.trim())throw Error('Missing '+id+selector);
+     }
      const word=document.querySelector('.word-button');word.click();
      if(!document.querySelector('dialog').open||!document.querySelector('#word-definition').textContent)throw Error('Gloss '+id);
      document.querySelector('dialog').close();
