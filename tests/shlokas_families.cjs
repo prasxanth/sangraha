@@ -13,6 +13,36 @@ for(const engine of [chromium,webkit]){
  await p.goto(url);
  const page=i=>p.click('header [data-page="'+i+'"]');
  const homeTotal=async n=>assert.equal(await p.innerText('#homeTotal'),n+' / 75 japa');
+ // Verify both scripts, including line-by-line repeats, in every reading.
+ const missing=await p.evaluate(()=>{
+  const missing=[];
+  function audit(root,id){
+   const nodes=root.querySelectorAll('.sanskrit,.tamilVerse,.roman,.iast,details > i');
+   for(const node of nodes){
+    const copy=node.cloneNode(true);
+    copy.querySelectorAll('.word-button').forEach(b=>b.remove());
+    if(/\p{L}/u.test(copy.textContent))missing.push([id,copy.textContent.trim()]);
+   }
+   const buttons=root.querySelectorAll('.word-button');
+   if(!buttons.length)missing.push([id,'no buttons']);
+   for(const b of buttons){
+    const entry=wordButtons.get(b);
+    if(!entry||!entry.every(Boolean))missing.push([id,b.textContent]);
+   }
+  }
+  hymn.forEach(([lines],k)=>lines.forEach(([sa,ia],i)=>{
+   const count=hymnGloss[k][i].split('|').length;
+   for(const text of [sa,ia])if(text.split(/\s+/).filter(t=>/\p{L}/u.test(t)).length!==count)missing.push(['Hymn alignment',k+1,i]);
+  }));
+  audit($('peace'),'peace');
+  dailyJapa.forEach((j,i)=>{showJapa(i);audit($('reading'),'daily '+j.slot)});
+  for(const id of families.flatMap(inFamily)){
+   selected=id;practice();audit(document.querySelector('.readingBody'),id);
+  }
+  activeJapa=0;home();
+  return missing;
+ });
+ assert.deepEqual(missing,[]);
  await homeTotal(0);
  if(process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/sadhana-'+engine.name()+'.png'});
  await p.click('.counterLine [data-p="43"]');
@@ -202,6 +232,12 @@ for(const engine of [chromium,webkit]){
   });
  };
  await checkDhyana('#reading');
+ for(const [selector,word,meaning] of [['.sanskrit','पाशाङ्कुशौ','noose'],['.roman','īḍe','I praise']]){
+  await p.locator('#reading .verseLine '+selector+' button').filter({hasText:word}).first().tap();
+  assert((await p.innerText('#word-definition')).includes(meaning));
+  await p.click('#word-dialog button');
+ }
+
  assert.equal(await p.innerText('#roundCount'),'3 / 3');
  await p.click('#less');await homeTotal(74);
  assert.equal(await p.evaluate(()=>historyStats(localDays()).complete),0);

@@ -253,6 +253,11 @@ input.targetinput,select#pick{font-size:16px}
 @media(max-width:760px){.lifeStats{grid-template-columns:1fr 1fr;gap:8px}.lifeStats .box{padding:10px}.lifeStats .box:first-child{grid-column:1/-1}.actions button{font-size:14px}.lifetime .row{flex-wrap:wrap}}
 #keyState{display:inline-block;font-size:14px;padding:5px 10px;border-radius:9px;background:#f4ecdf;color:#714b35}
 #keyState[data-saved="yes"]{background:#e5f1e6;color:#28583c}
+#view .word-button{display:inline;max-width:100%;padding:0;margin:0;overflow-wrap:anywhere;white-space:normal;font:inherit;color:inherit;border:0;background:none;text-underline-offset:4px}
+#view .word-button:hover,#view .word-button:focus-visible{background:#f6e8cb}
+.wordHint{display:block;margin:8px auto;text-align:center}
+.word-dialog{overflow-wrap:anywhere}
+.word-dialog h2:lang(ta){font-family:"Tamil Sangam MN","Noto Sans Tamil",sans-serif}
 </style></head><body>
 <header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button><button data-page="5">Lifetime</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
@@ -988,6 +993,7 @@ function home(){
  $('startJapa').onclick=()=>selectJapa(activeJapa);
  $('readChoice').onchange=e=>selectJapa(+e.target.value);
  $('backToRounds').onclick=()=>$('rounds').scrollIntoView();
+ enableWords($('peace'),'peace');
  showJapa(activeJapa);
  updateHome();
 }
@@ -1139,22 +1145,135 @@ function studyNotes(id){
  const card=$('gayatriTexts').content.getElementById(key);
  return `<div class="reason">${card.querySelector('.reading-details').innerHTML}</div><div class="natal"><h3>How this applies to your chart</h3><p>${gayatriStudy[id]||roundFor(id).chart}</p><p>${id===5?sourceNote(5,''):'This reflection applies your natal chart to a devotional text. It is not a BPHS prescription for this Gayatri.'}</p></div>`;
 }
-function enableWords(){
- const verse=document.querySelector('.verse'),key=gayatriIDs[selected],rows=studyWords[key];
- if(!verse||!rows)return;
- addWordButtons(verse.querySelector('.sanskrit'),'sa-Deva',rows,0,key==='savitri');
- addWordButtons(verse.querySelector('.iast'),'sa-Latn',rows,1,key==='savitri');
- verse.insertAdjacentHTML('beforeend','<small>Tap a word for its meaning.</small>');
+// Entries retain the printed form. Explain sandhi within the gloss for joined words.
+const prayerWords=[
+ ['ॐ','Om','Sacred syllable opening the prayer.'],['ॐ','Oṃ','Sacred syllable opening the prayer.'],
+ ['श्री','Śrī','An honorific expressing reverence and auspiciousness.'],
+ ['नमः','Namaḥ','A salutation. I bow in reverence.'],
+ ['सरस्वत्यै','Sarasvatyai','To Saraswati, goddess of speech and learning.'],
+ ['दुर्गायै','Durgāyai','To Durga, invoked for protection.'],
+ ['दुं','Duṃ','A seed syllable of Durga in this invocation.'],
+ ['गणपतये','Gaṇapataye','To Ganapati, lord of the hosts.'],
+ ['महालक्ष्म्यै','Mahālakṣmyai','To Mahalakshmi, the great goddess of prosperity.'],
+ ['योगनृसिंहाय','Yoga Nṛsiṃhāya','To Narasimha in meditation. Yoga names the contemplative form and Nṛsiṃhāya means “to the man-lion.”'],
+ ['अङ्गालपरमेश्वर्यै','Aṅgāla Parameśvaryai','To Angala, the supreme Goddess. Aṅgāla is her name and Parameśvaryai directs the salutation to her.'],
+ ['दक्षिणामूर्तये','Dakṣiṇāmūrtaye','To Dakshinamurti, Shiva as the south-facing teacher.'],
+ ['शिवसहस्रनाम','Śiva Sahasranāma','The thousand names of Shiva. Sahasra means a thousand and nāma means name.'],
+ ['विष्णुसहस्रनाम','Viṣṇu Sahasranāma','The thousand names of Vishnu. Sahasra means a thousand and nāma means name.'],
+ ['आदित्यहृदयम्','Āditya Hṛdayam','The heart of the Sun. Āditya names the Sun and hṛdayam means heart.'],
+ ['रुद्रजप','Rudra japa','Japa is repeated recitation, here addressed to Rudra.'],
+ ['चण्डीपाठ','Caṇḍī pāṭha','Pāṭha means a reading or recitation, here of the sacred text honoring Chandi.'],
+ ['शान्तिः','Śāntiḥ','Peace or stillness. The closing prayer repeats this wish three times.']
+];
+const recitationWords={
+ [dhyanaSlot]:[
+  ['चतुर्भुजं','caturbhujaṃ','Four-armed. Catur means four and bhuja means arm.'],
+  ['रक्ततनुं','raktatanuṃ','Red in form. Rakta describes the color of the tanu, the body.'],
+  ['त्रिनेत्रं','trinetraṃ','Three-eyed. Tri means three and netra means eye.'],
+  ['पाशाङ्कुशौ','pāśāṅkuśau','A noose (pāśa) and an elephant goad (aṅkuśa). The dual ending names the pair together.'],
+  ['मोदकपात्रदन्तौ','modakapātradantau','A bowl of sweets and a tusk. Modaka is a sweet, pātra a vessel, and danta a tusk.'],
+  ['करैर्दधानं','karair dadhānaṃ','Holding in his hands. Karair is the joined form of karaiḥ, “with the hands.” Dadhānaṃ means “holding.”'],
+  ['करैर्','karair','With his hands. Karaiḥ becomes karair before the following sound.'],
+  ['दधानं','dadhānaṃ','Holding or bearing the four objects just named.'],
+  ['सरसीरुहस्थम्','sarasīruhastham','Seated on a lotus. Sarasīruha means “lake-grown,” a lotus. Stha means situated on or in.'],
+  ['उन्मत्तमुच्छिष्टगणेशमीडे','unmattam ucchiṣṭagaṇeśam īḍe','Unmattam means ecstatic, ucchiṣṭagaṇeśam names Ucchishta Ganesha, and īḍe means “I praise.” Tap the individual transliterated words to explore each part.'],
+  ['उन्मत्तम्','unmattam','Beside oneself, understood in this meditation as divine ecstasy.'],
+  ['उच्छिष्टगणेशम्','ucchiṣṭagaṇeśam','Ucchishta Ganesha, the form of Ganapati being praised. Ucchiṣṭa literally means “what remains.”'],
+  ['ईडे','īḍe','I praise or extol. This verb completes the whole verse.']
+ ],
+ 43:[
+  ['उग्रं','ugraṃ','Fierce or formidable.'],['वीरं','vīraṃ','Heroic or valiant.'],
+  ['महाविष्णुं','mahāviṣṇuṃ','The great Vishnu, here in the form of Narasimha.'],
+  ['ज्वलन्तं','jvalantaṃ','Blazing or shining like fire.'],['सर्वतोमुखम्','sarvatomukham','Facing every direction. Sarvatas means on all sides and mukha means face.'],
+  ['नृसिंहं','nṛsiṃhaṃ','Narasimha, the man-lion. Nṛ means human and siṃha means lion.'],
+  ['भीषणं','bhīṣaṇaṃ','Fearsome, inspiring awe.'],['भद्रं','bhadraṃ','Auspicious, gracious or benevolent.'],
+  ['मृत्युमृत्युं','mṛtyumṛtyuṃ','Death of death itself. Mṛtyu means death.'],
+  ['नमाम्यहम्','namāmy aham','I bow. Namāmi means “I bow” and aham means “I.”'],
+  ['नमामि','namāmy','I bow. Namāmi joins the next vowel in recitation.'],['अहम्','aham','I, the speaker offering this salutation.']
+ ],
+ 6:[
+  ['त्र्यम्बकं','Tryambakaṃ','The three-eyed one, Shiva.'],['यजामहे','Yajāmahe','We worship or make an offering to.'],
+  ['सुगन्धिं','Sugandhiṃ','Fragrant, of pleasing scent.'],['पुष्टिवर्धनम्','Puṣṭivardhanam','One who increases nourishment or flourishing. Puṣṭi means nourishment and vardhana means increasing.'],
+  ['उर्वारुकमिव','Urvārukamiva','Like a ripe cucumber. Urvārukam names the fruit and iva means “like.”'],
+  ['बन्धनान्मृत्योर्मुक्षीय','Bandhanān Mṛtyor Mukṣīya','Bandhanāt means “from the bond,” mṛtyoḥ means “from death,” and mukṣīya means “may I be freed.” The fruit coming loose from its stem supplies the comparison.'],
+  ['बन्धनात्','Bandhanān','From the bond or attachment, like the stalk of a fruit.'],
+  ['मृत्योः','Mṛtyor','From death.'],['मुक्षीय','Mukṣīya','May I be released.'],
+  ['मामृतात्','Māmṛtāt','Mā means “not” and amṛtāt means “from immortality.” May I never be separated from immortality.']
+ ]
+};
+// One gloss per printed Sanskrit group, in the same order as the paired IAST lines.
+const hymnGloss=[
+ ['I bow|to the deity|giver of every aim|to him|golden in color|wearing a serpent as his sacred thread','elephant-faced|radiant like the sun and single-tusked|with a generous belly|seated on a lotus, the water-born flower|and'],
+ ['wearing armlets|adorned with a necklace and crown|four-armed|a noose, a boon and freedom from fear','a goad|and|a hand|lord of the hosts|three-eyed|with two women bearing ceremonial fans|accompanied'],
+ ['the very essence of six syllables, richly adorned|by great sages led by Bhārgava','served or honored|the deity who offers support to the unprotected|form|delightful to the mind|refuge|I seek'],
+ ['known through Vedānta|supreme lord of the worlds|revered by the gods and others|approached through good deeds alone','elephant-faced|indeed|wearing the moon as a crest|Vinayaka, a name of Ganesha|him|refuge|I seek'],
+ ['burning in the forest fire called worldly existence|devotee|his own|sprinkles or drenches|who','with water flowing from his temples, incomparable|I salute|Ganesha, lord of the hosts|and|whose eye is the sun, the enemy of darkness'],
+ ['of Shiva|seeing upon the head|the moon|with his lovely trunk|in childish innocence|his own','broken|tusk|imagining or considering|in his mind|having drawn the moon toward himself|may Ganapati protect us'],
+ ['on the edge of his father’s piled locks|always|Ganga, brought down by Bhagīratha|there|out of curiosity','wanting to play|he|by the mountain’s daughter, Parvati|restrained|may he protect|always|the elephant-faced one'],
+ ['the round-bellied one|with groups of divine children|playing with Kumāra|defeated him with his own','trunk|and lifting him up|he danced|delightfully|the elephant-faced one|from fear|he|may he protect'],
+ ['having approached|he who reached up toward the lotus at Hari’s navel|saw|there at once|with his trunk|and that','wishing to pull it out, followed by words exchanged with Brahmā in this reading|let go or uttered|having become|clever|Ganesha'],
+ ['continually|upon the fragrant stream at his temples|clinging|indeed|a row of buzzing bees|truly','him|driving away with the fan-like movements of his ears|one should remember the elephant-faced one|within the lotus of one’s own heart'],
+ ['the daughter of Jahnu, Ganga, on the head of the Lord of all|water|having taken|with the tip of his own trunk','Hara, Shiva|playfully|father|his own|the elephant-faced one offering worship|he|may he protect'],
+ ['elephant-faced|anointed with saffron|the domes of his forehead aglow with red vermilion','his trunk touched by fragrant paste|Ganesha|one should meditate within one’s own mind|giver of all that is wished for|him'],
+ ['he|with his own trunk tip, from the mother of Bhīṣma, Ganga|water|having taken|both breasts|of his own mother','he washed|from which the six-faced child had nursed|for his own turn|may he bring joy|may the young elephant-faced one be'],
+ ['let us sprinkle|the elephant|having assumed the state of a child|for some|worthy cause|upon the earth','the first teacher|of disciplines and related observances|uniquely revered throughout the world|I bow to|Vighna, here a name of Ganesha'],
+ ['embraced|by one of lovely radiance|by the doe-eyed woman|longing for union|his limbs overcome with delight','intent on destroying the multitude of obstacles, the unique one|I bow to|the beloved|elephant-faced|him'],
+ ['Heramba, a name of Ganesha|radiant as ten million rising suns|even by the five-faced Shiva|whose face is kissed','sages, gods and devoted people|all of them, may he|protect|on the roads|always|the elephant-faced one'],
+ ['words spoken by Dvaipāyana, the sage Vyāsa|he|with resolve|with the tip of his own tusk|everything|having written','the tusk|ancient, or the sacred account in this reading|auspicious, followed by the moon-crested one, fierce through austerities in this reading|in my mind|I remember'],
+ ['at the edge of the shore where he played|at the ocean, addressing the elephant-faced one in this reading|in the water of the tide|the lord with the large belly|frightened','having considered|asking “whose?”|the gods then|him|the Lord of all|with words they praise'],
+ ['of words or speech|cause|he|the first cause|word or place|in the three worlds he gave the words of praise','and by all|worthy of reverence|not|and|for him|one to be worshipped|of Sthāṇu, Shiva|supreme|form, this one|he|may he protect'],
+ ['this|hymn of praise|whoever|reads here|with devotion|with affection gathered into deep concentration|pure','is served|and by Indirā, Lakshmi|exceedingly|the mass of poverty|he|may he tear it apart for us']
+];
+function hymnWords(line,index){
+ const [sa,ia]=hymn[Math.floor(index/2)][0][index%2];
+ const split=text=>text.split(/\s+/).filter(token=>/\p{L}/u.test(token));
+ const roman=split(ia),meanings=hymnGloss[Math.floor(index/2)][index%2].split('|');
+ const rows=split(sa).map((word,i)=>[word,roman[i],meanings[i]]);
+ pairWords(line,line.nextElementSibling,rows);
+}
+function pairWords(first,second,rows,tamil=false,savitri=false){
+ addWordButtons(first,tamil?'ta':'sa-Deva',rows,0,savitri);
+ addWordButtons(second,tamil?'ta-Latn':'sa-Latn',rows,1,savitri);
+}
+function enableWords(root,id){
+ if(id===35){
+  root.querySelectorAll('.couplet .sanskrit').forEach(hymnWords);
+  const start=root.querySelector('#hymnStart');
+  pairWords(start,start.nextElementSibling,[
+   ['उच्छिष्टगणेशस्तवराजः','ucchiṣṭagaṇeśastavarājaḥ','The great hymn of praise to Ucchishta Ganesha.'],
+   ['देव्युवाच','devy uvāca','Devī, the Goddess, spoke.']
+  ]);
+  const end=root.querySelector('#hymnEnd');
+  pairWords(end,end.nextElementSibling,[
+   ['इति','iti','Thus ends the text.'],['श्रीरुद्रयामलतन्त्रे','śrīrudrayāmalatantre','In the revered Rudrayāmala Tantra.'],
+   ['हरगौरीसंवादे','haragaurīsaṃvāde','In the dialogue of Hara and Gauri.'],
+   ['उच्छिष्टगणेशस्तोत्रं','ucchiṣṭagaṇeśastotraṃ','The hymn to Ucchishta Ganesha.'],['समाप्तम्','samāptam','Completed.']
+  ]);
+ }else{
+  const key=gayatriIDs[id],planet=bySlot.get(id);
+  const rows=planet?planet.tamil.split(' ').map((ta,i)=>[ta,planet.roman.split(' ')[i],
+   ta==='நசி'?'Nasi suggests dissolving or diminishing in this devotional interpretation.':
+   ta==='மசி'?'Masi suggests subduing or reducing in this devotional interpretation.':
+   ta==='ஓம்'?'The sacred opening sound Om.':'A seed syllable in the '+planet.planet+' formula. It is recited as a sound without a fixed literal translation.']):
+   key?studyWords[key]:[...prayerWords,...(recitationWords[id]||[])];
+  root.querySelectorAll('.sanskrit,.tamilVerse').forEach(first=>{
+   const second=first.nextElementSibling;
+   if(second?.matches('.roman,.iast,i'))pairWords(first,second,rows,!!planet,key==='savitri');
+  });
+ }
+ const hint=root.querySelector('.verse,.roman');
+ const tip=bySlot.has(id)?'Tap a syllable for a pronunciation or practice note.':'Tap an underlined word in either script for its meaning.';
+ hint?.insertAdjacentHTML('afterend',`<small class="wordHint">${tip}</small>`);
 }
 const hymn=JSON.parse($('ganapatiVerses').textContent);
 function hymnReader(){
  return `<div class="reason hymn"><h3>One reading each day</h3><p>For the daily stotra, read the 20 numbered verses beginning <i>Namāmi devaṃ</i>, also titled <i>Ucchiṣṭagaṇeśastavarāja</i> or <i>Vināyakalīlāstuti</i>.</p>
- <details><summary>Text, translation and variants</summary><p>The Sanskrit follows <a href="https://stotranidhi.com/hi/ucchista-ganapati-stotram-in-sanskrit/">Stotra Nidhi</a>, including the opening speaker and the closing attribution. The colophon attributes it to the Rudrayāmala dialogue of Hara and Gauri.</p><p>Compare <a href="https://sanskritdocuments.org/doc_ganesha/uchchhiShTagaNeshastavarAjaH.html">Sanskrit Documents</a> for alternate readings, especially verses 9, 14, 17 and 18. The English lines and selected word glosses are study translations checked against the <a href="https://stotrams.com/stotra/ucchista-ganapati-stotram/english">Stotrams word analysis</a>. Difficult readings are interpretive. Follow your teacher’s version where it differs.</p></details>
+ <details><summary>Text, translation and variants</summary><p>The Sanskrit follows <a href="https://stotranidhi.com/hi/ucchista-ganapati-stotram-in-sanskrit/">Stotra Nidhi</a>, including the opening speaker and the closing attribution. The colophon attributes it to the Rudrayāmala dialogue of Hara and Gauri.</p><p>Compare <a href="https://sanskritdocuments.org/doc_ganesha/uchchhiShTagaNeshastavarAjaH.html">Sanskrit Documents</a> for alternate readings, especially verses 9, 14, 17 and 18. The English lines and original key words are study translations checked against the <a href="https://stotrams.com/stotra/ucchista-ganapati-stotram/english">Stotrams word analysis</a>. Tap a Sanskrit or IAST word for a contextual gloss. Joined words may include several meanings, and difficult readings are interpretive. Follow your teacher’s version where it differs.</p></details>
  <div class="natal"><b>Your chart · Personal reflection</b><p>Mercury rules your 8th and 11th and sits with the Sun in Aquarius. Before starting work, think of Ganesha listening to Vyāsa in verse 17. What must you hear accurately before you put it into words? Your astrologer’s notes specify the daily reading. It is separate from the conditional Gaṇeśa worship in BPHS 72.21.</p></div>
  <div class="sanskrit" lang="sa-Deva" id="hymnStart">उच्छिष्टगणेशस्तवराजः<br>देव्युवाच ।</div><div class="roman" lang="sa-Latn">devy uvāca</div><p>The Goddess said</p>
  <div class="readTools"><label><input type="checkbox" checked data-show="iastLine"> IAST</label><label><input type="checkbox" checked data-show="englishLine"> Meanings</label><select aria-label="Jump to verse" id="verseJump"><option value="">Verse…</option>${hymn.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div>
  ${hymn.map(([lines,words],k)=>`<section class="couplet" id="gan${k+1}"><div class="kicker">Verse ${k+1} of 20</div>${lines.map(([sa,ia,en])=>`<div class="sanskrit" lang="sa-Deva">${sa}</div><div class="roman iastLine" lang="sa-Latn">${ia}</div><p class="englishLine">${en}</p>`).join('')}<details><summary>Key words</summary>${words.map(w=>`<p>${w}</p>`).join('')}</details></section>`).join('')}
- <div class="sanskrit" lang="sa-Deva">इति श्रीरुद्रयामलतन्त्रे हरगौरीसंवादे उच्छिष्टगणेशस्तोत्रं समाप्तम् ।</div><div class="roman" lang="sa-Latn">iti śrīrudrayāmalatantre haragaurīsaṃvāde ucchiṣṭagaṇeśastotraṃ samāptam.</div><p>Here ends the Ucchishta Ganesha hymn in the dialogue of Hara and Gauri in the Śrī Rudrayāmala Tantra.</p>
+ <div class="sanskrit" id="hymnEnd" lang="sa-Deva">इति श्रीरुद्रयामलतन्त्रे हरगौरीसंवादे उच्छिष्टगणेशस्तोत्रं समाप्तम् ।</div><div class="roman" lang="sa-Latn">iti śrīrudrayāmalatantre haragaurīsaṃvāde ucchiṣṭagaṇeśastotraṃ samāptam.</div><p>Here ends the Ucchishta Ganesha hymn in the dialogue of Hara and Gauri in the Śrī Rudrayāmala Tantra.</p>
  <p>The last verse expresses a traditional prayer for relief from want. Read it as a devotional wish.</p>
  <button class="primary" id="logHymn">Mark reading complete</button> <button data-tab="4">Return to Daily Japa</button></div>`;
 }
@@ -1392,7 +1511,7 @@ function practice(){
   document.querySelectorAll('[data-show]').forEach(el=>el.onchange=()=>document.querySelectorAll('.'+el.dataset.show).forEach(x=>x.hidden=!el.checked));
   $('logHymn').onclick=()=>{if(!counts[35])change(1);progress()};
  }
- enableWords();
+ enableWords(document.querySelector('.readingBody'),selected);
  progress();
  const active=document.querySelector('.list [aria-pressed=true]');
  if(active)active.parentNode.scrollTop=active.getBoundingClientRect().top-active.parentNode.getBoundingClientRect().top-100;
@@ -1452,6 +1571,7 @@ function showJapa(i){
  <div class="natal"><div class="kicker">Scorpio rising · Personal interpretation</div><h3>How this applies to your chart</h3><p>${j.chart}</p>
  <p><b>${j.tamil?'Daily practice':'Source and count'}</b> · ${j.basis} ${j.ref?link(j.ref):''}</p>
  ${btn(j.slot,'View in Families')}</div></div>`;
+ enableWords($('reading'),j.slot);
  $('prevJapa').onclick=()=>selectJapa(i-1);
  $('nextJapa').onclick=()=>i===dailyJapa.length-1?$('closing').scrollIntoView({block:'center'}):selectJapa(i+1);
  for(const action of ['less','once','finish'])$(action).onclick=()=>saveJapa(action);
@@ -1502,7 +1622,7 @@ function closingPrayers(){
             ? node.data.replace('भूर्भुवः', 'भूर् भुवः').replace('तत्सवितुर्वरेण्यं', 'तत् सवितुर् वरेण्यं')
             : node.data;
           const fragment = document.createDocumentFragment();
-          text.split(/([\s।॥]+)/u).forEach(token => {
+          text.split(/([\s।॥,.|]+)/u).forEach(token => {
             const entry = entries.get(isSavitri ? savitriForms[token] ?? token : token);
             if (!entry) {
               fragment.append(token);
@@ -1528,6 +1648,8 @@ function closingPrayers(){
         const entry = wordButtons.get(button);
         if (!entry) return;
         const [sanskrit, iast, definition] = entry;
+        wordTitle.lang=button.lang.startsWith('ta')?'ta':'sa-Deva';
+        wordIast.lang=wordTitle.lang==='ta'?'ta-Latn':'sa-Latn';
         wordTitle.textContent = sanskrit;
         wordIast.textContent = iast;
         wordDefinition.textContent = definition;
