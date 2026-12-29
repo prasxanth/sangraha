@@ -190,11 +190,23 @@ for(const engine of [chromium,webkit]){
  assert.equal(await p.inputValue('#target'),'27');
  await p.click('#plus');await page(4);await homeTotal(75);
  await p.selectOption('#readChoice','8');
- assert.match(await p.innerText('#reading'),/उन्मत्तमुच्छिष्टगणेशमीडे/);
+ const checkDhyana=async container=>{
+  const lines=await p.locator(container+' .verseLine').evaluateAll(rows=>rows.map(row=>
+   ['.sanskrit','.roman','.lineMeaning','p:last-child'].map(sel=>row.querySelector(sel).textContent.trim())));
+  const [dev,roman]=await p.evaluate(()=>[roundFor(45).dev,roundFor(45).roman].map(text=>text.split('<br>')));
+  assert.equal(lines.length,4);
+  lines.forEach(([sa,ia,meaning,note],i)=>{
+   assert.equal(sa,dev[i]);assert.equal(ia,roman[i]);
+   assert.match(meaning,[/four arms/,/noose/,/lotus/,/I praise/][i]);
+   assert(note.length>50);
+  });
+ };
+ await checkDhyana('#reading');
  assert.equal(await p.innerText('#roundCount'),'3 / 3');
  await p.click('#less');await homeTotal(74);
  assert.equal(await p.evaluate(()=>historyStats(localDays()).complete),0);
  await p.click('#rounds [data-p="45"]');
+ await checkDhyana('.readingBody');
  assert.equal(await p.innerText('#count'),'2 / 3');
  await p.click('#plus');await page(4);await homeTotal(75);
  assert.equal(await p.innerText('#home45'),'3 / 3');

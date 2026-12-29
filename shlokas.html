@@ -898,7 +898,7 @@ const dailyJapa = [
  dev:'चतुर्भुजं रक्ततनुं त्रिनेत्रं<br>पाशाङ्कुशौ मोदकपात्रदन्तौ ।<br>करैर्दधानं सरसीरुहस्थम्<br>उन्मत्तमुच्छिष्टगणेशमीडे ॥',
  roman:'caturbhujaṃ raktatanuṃ trinetraṃ<br>pāśāṅkuśau modakapātradantau<br>karair dadhānaṃ sarasīruhastham<br>unmattam ucchiṣṭagaṇeśam īḍe',
  meaning:'I praise Ucchishta Ganesha, red in form, four-armed and three-eyed, seated on a lotus in divine ecstasy. His hands hold a noose, a goad, a bowl of sweets and a tusk.',
- words:[['1 · Caturbhujam', 'means four-armed. <i>Raktatanum</i> describes a red body and <i>trinetram</i> three eyes. Begin by picturing the form.'], ['2 · Pāśa and aṅkuśa', 'are the noose and goad. The remaining two objects are a vessel of modakas and a tusk. Notice the contrast between the tools of restraint and the sweet offering.'], ['3 · Karair dadhānam', 'connects the four objects to the hands that hold them. <i>Sarasīruha</i> is the lotus, literally “that which grows in a lake.”'], ['4 · Unmattam', 'suggests being beside oneself, here understood as divine ecstasy. <i>Īḍe</i> means “I praise.” This final word turns the description into your prayer.']],
+ words:[['Reading the verse as one sentence','The Sanskrit saves the verb īḍe, “I praise,” for the end. The opening descriptions all refer to the same Ganapathi. Read the four lines together as one act of praise.']],
  reflection:'Recite this verse three times before the stotra. First picture the form, then notice what each hand holds. On the third repetition, let the closing words become your own act of praise.',
  chart:'With Mercury and the Sun together in your 4th house, take a moment before speaking at home to decide what needs firmness and what needs gentleness. This is a personal reflection.',
  basis:'Three repetitions are your chosen daily practice. <a href="https://manblunder.com/articlesview/ucchista-ganapati-shodasha-upachara-puja-part-2">Ucchishta Ganapati puja · Dhyānam</a>. Spacing is normalized and the noose is spelled <i>pāśa</i> as in <a href="https://www.aghori.it/AGHORA.pdf#page=94">this parallel reading</a>.'}
@@ -1054,6 +1054,12 @@ studyWords.bhagavathy=[
 ];
 // Each pair follows the Sanskrit and IAST line breaks in the reading template.
 const lineNotes={
+ ganapatiDhyana:[
+ ['He has four arms, a red body and three eyes.','Caturbhujaṃ means “four-armed,” raktatanuṃ describes his red form, and trinetraṃ means “three-eyed.” Begin by picturing Ganapathi’s form before turning your attention to his hands.'],
+ ['A noose and a goad, a bowl of sweets and a tusk.','Pāśa is the noose and aṅkuśa the goad. Modakapātra is a bowl of modakas, and danta is a tusk. Notice how the verse places the sweet offering alongside the tools of restraint.'],
+ ['He holds these in his hands as he sits upon a lotus.','Karair means “with his hands.” Dadhānaṃ means “holding” and connects this line to the four objects just named. Sarasīruha literally means “that which grows in a lake,” a poetic name for the lotus.'],
+ ['I praise Ucchishta Ganesha, absorbed in divine ecstasy.','Unmattam suggests being beside oneself, understood here as divine ecstasy. The final words join Ucchiṣṭagaṇeśam, the name of the deity, with īḍe, “I praise.” The prayer moves from picturing Ganapathi to addressing him in praise.']],
+
  ucchishta:[
  ['Om. May we know that divine Person.','Tat means “that” and puruṣa means “person.” The prayer begins by asking to recognize the divine presence before describing its form.'],
  ['We meditate on the one with the curved trunk.','Vakra means curved and tuṇḍa refers here to the elephant’s trunk. Let this familiar detail steady your attention during meditation.'],
@@ -1108,11 +1114,11 @@ const lineNotes={
  ['May Kali inspire us.','Pracodayāt asks for inspiration or guidance. “Illuminate our understanding” conveys a devotional reading alongside the Vedic Gayatri.']]
 };
 function lineReading(id){
- const key=id===43?'narasimha':gayatriIDs[id];
+ const key=id===dhyanaSlot?'ganapatiDhyana':id===43?'narasimha':gayatriIDs[id];
  if(!key)return '';
  const verse=document.createElement('div');
  const j=roundFor(id);
- verse.innerHTML=id===43?`<div class="sanskrit">${j.dev}</div><div class="iast">${j.roman}</div>`:study(id);
+ verse.innerHTML=!gayatriIDs[id]?`<div class="sanskrit">${j.dev}</div><div class="iast">${j.roman}</div>`:study(id);
  const lines=selector=>verse.querySelector(selector).innerHTML.split(/<br\s*\/?>/i).map(s=>s.trim());
  const sa=lines('.sanskrit'),iast=lines('.iast');
  return `<section class="lineStudy"><h3>Line by line</h3>${lineNotes[key].map(([meaning,note],i)=>`
