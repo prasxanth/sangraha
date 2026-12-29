@@ -253,13 +253,6 @@ input.targetinput,select#pick{font-size:16px}
 @media(max-width:760px){.lifeStats{grid-template-columns:1fr 1fr;gap:8px}.lifeStats .box{padding:10px}.lifeStats .box:first-child{grid-column:1/-1}.actions button{font-size:14px}.lifetime .row{flex-wrap:wrap}}
 #keyState{display:inline-block;font-size:14px;padding:5px 10px;border-radius:9px;background:#f4ecdf;color:#714b35}
 #keyState[data-saved="yes"]{background:#e5f1e6;color:#28583c}
-.dhyana{text-align:center;margin:18px auto;max-width:720px}
-.dhyana .sanskrit{font-size:clamp(22px,3vw,31px);line-height:1.65;overflow-wrap:anywhere}
-.dhyana .roman{font-size:17px;line-height:1.6}
-.dhyana details{text-align:left}
-.dhyana p{margin:9px 0}
-.dhyana .links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.dhyana button{padding:10px;color:var(--red);font-weight:600;background:#f8efe2}
 </style></head><body>
 <header><div class="brand"><span id="logo"></span>Sādhanā</div><nav aria-label="Sections"><button data-page="4">Daily Japa</button><button data-page="0">Families</button><button data-page="1">Timing</button><button data-page="2">Reference</button><button data-page="5">Lifetime</button></nav></header>
 <main><div class="banner"><svg class="scene" viewBox="0 0 700 210" preserveAspectRatio="none" aria-hidden="true" id="land"></svg><div class="intro"><div class="kicker" id="date"></div><h1 id="title"></h1><p id="lead"></p></div></div><div id="view"></div></main>
@@ -530,7 +523,8 @@ input.targetinput,select#pick{font-size:16px}
     <details class="commentary"><summary>When to recite and how this version differs</summary>
     <p>The <a href="https://manblunder.com/articlesview/ucchista-ganapati-shodasha-upachara-puja-part-2">Ucchishta Ganapati puja guide</a> gives this Gayatri in the flower offering, just before the final salutations. You can pause here after the stotra and before the closing prayer.</p>
     <p>The other Ganesha Gayatri begins with <i>ekadantāya</i>, “to the one with a single tusk.” This version begins with <i>tatpuruṣāya</i>. Its connection to Ucchishta comes from the worship in which it is used. The verse itself does not name that form.</p></details>
-    <button data-p="35">Read the Ucchishta meditation and stotra →</button>
+    <button data-p="45">Ucchishta Ganapathi Dhyānam →</button>
+    <button data-p="35">Read the 20-verse stotra →</button>
   </div>
 </article>
 <article class="mantra" id="ganesha" aria-labelledby="ganesha-title" tabindex="-1">
@@ -859,6 +853,7 @@ const angalaNama = {slot:21,goal:3,name:'Angala Parameshwari',source:'Nāma mant
  reflection:'The invocation asks for no particular outcome. Its center is the act of turning toward a familiar form of the Mother. Before carrying a family concern into the day, bring it to mind, offer the salutation and choose one act of care you can actually carry out.',
  chart:'Venus governs your 7th and 12th houses and sits in Capricorn in the 3rd, opposite your 9th house of religious tradition. A personal application is to consider how you express care and how much you can promise in a relationship.',
  basis:'BPHS 58.16–19 discusses Durga japa during Mercury–Venus. Venus rules your 7th and lies 12th from Mercury. The passage does not name this Angala invocation or prescribe three repetitions.',ref:58};
+const dhyanaSlot=45;
 const dailyJapa = [
  {slot:43,goal:3,name:'Yoga Narasimhar · Ugram Vīram',source:'Nṛsiṃha Mantrarāja · Kuladaivam',
  dev:'उग्रं वीरं महाविष्णुं<br>ज्वलन्तं सर्वतोमुखम् ।<br>नृसिंहं भीषणं भद्रं<br>मृत्युमृत्युं नमाम्यहम् ॥',
@@ -898,7 +893,15 @@ const dailyJapa = [
  reflection:'Your devotion to Kodungallur Bhagavathy gives the prayer its personal address. The first phrase asks to know her, the second dwells on her, and the last asks to be guided. When you turn to the Mother for protection, consider also asking for the clarity to recognize what actually needs protecting.',
  chart:'The Moon rules your 9th house of devotion and joins your 5th lord Jupiter in Libra. Venus rules Libra and aspects Cancer, your 9th house. This is a personal way to connect your devotion to the Mother with the cultivation of discernment.',
  basis:'This Bhadrakali prayer is a personal devotional choice. BPHS 58.19 mentions Durga japa without specifying this Gayatri. Keep Bhagavathy alongside Savitri and Dakshinamurti in your round.',ref:58},
- siddharNotes(byPlanet.Mercury),siddharNotes(byPlanet.Ketu)
+ siddharNotes(byPlanet.Mercury),siddharNotes(byPlanet.Ketu),
+ {slot:dhyanaSlot,goal:3,name:'Ucchishta Ganapathi Dhyānam',source:'Ganapati · Dhyāna śloka',
+ dev:'चतुर्भुजं रक्ततनुं त्रिनेत्रं<br>पाशाङ्कुशौ मोदकपात्रदन्तौ ।<br>करैर्दधानं सरसीरुहस्थम्<br>उन्मत्तमुच्छिष्टगणेशमीडे ॥',
+ roman:'caturbhujaṃ raktatanuṃ trinetraṃ<br>pāśāṅkuśau modakapātradantau<br>karair dadhānaṃ sarasīruhastham<br>unmattam ucchiṣṭagaṇeśam īḍe',
+ meaning:'I praise Ucchishta Ganesha, red in form, four-armed and three-eyed, seated on a lotus in divine ecstasy. His hands hold a noose, a goad, a bowl of sweets and a tusk.',
+ words:[['1 · Caturbhujam', 'means four-armed. <i>Raktatanum</i> describes a red body and <i>trinetram</i> three eyes. Begin by picturing the form.'], ['2 · Pāśa and aṅkuśa', 'are the noose and goad. The remaining two objects are a vessel of modakas and a tusk. Notice the contrast between the tools of restraint and the sweet offering.'], ['3 · Karair dadhānam', 'connects the four objects to the hands that hold them. <i>Sarasīruha</i> is the lotus, literally “that which grows in a lake.”'], ['4 · Unmattam', 'suggests being beside oneself, here understood as divine ecstasy. <i>Īḍe</i> means “I praise.” This final word turns the description into your prayer.']],
+ reflection:'Recite this verse three times before the stotra. First picture the form, then notice what each hand holds. On the third repetition, let the closing words become your own act of praise.',
+ chart:'With Mercury and the Sun together in your 4th house, take a moment before speaking at home to decide what needs firmness and what needs gentleness. This is a personal reflection.',
+ basis:'Three repetitions are your chosen daily practice. <a href="https://manblunder.com/articlesview/ucchista-ganapati-shodasha-upachara-puja-part-2">Ucchishta Ganapati puja · Dhyānam</a>. Spacing is normalized and the noose is spelled <i>pāśa</i> as in <a href="https://www.aghori.it/AGHORA.pdf#page=94">this parallel reading</a>.'}
 ];
 let tab=4,selected=26,day=today(),saved=true,counts,targets={},mode='date',focusTime=Date.now(),live=true,manual=path(Date.now()).map(x=>x.p);
 const ucchishtaGayatriSlot=44;
@@ -907,7 +910,7 @@ function read(){try{const a=JSON.parse(localStorage.getItem('sadhana.v1.'+day)||
 read();
 const target=i=>Number.isSafeInteger(targets[i])&&targets[i]>0?targets[i]:practices[i]?.[2]??roundFor(i)?.goal??nameInvocations[i]?.goal??(i===35?1:0);
 const btn=(i,label)=>`<button data-p="${i}">${label||titleFor(i)} →</button>`;
-function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference',null,'Daily Japa','Lifetime sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources',null,'Eight mantras · 72 repetitions · One stotra','Practice history · Milestones · Backups'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
+function banner(){const n=path(Date.now());$('date').textContent=fmt(Date.now(),{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('title').textContent=['Mantra families','Daśā timing','Mantra reference',null,'Daily Japa','Lifetime sādhanā'][tab];$('lead').textContent=[n.map((v,i)=>v.p+' '+AB[i]).join(' · '),'Explore any date or MD / AD / PD / SD combination','Formal counts, devotional choices and sources',null,'Nine mantras · 75 repetitions · One stotra','Practice history · Milestones · Backups'][tab];$('foot').textContent=(saved?'Counts saved on this device':'Storage unavailable · session counts only')+' · Pacific time · offline timing';}
 // Existing storage positions 0–26 are shared with Daily Japa. New readings
 // have fixed positions so changing display order never moves a saved count.
 const families=[
@@ -916,12 +919,12 @@ const families=[
  {title:'Gayatri Mantras',icon:1,groups:[
  ['Daily',[30,32,5,23]],['Deity Gayatris',[27,28,29,31,33,34,ucchishtaGayatriSlot]]]},
  {title:'Deity Mantras & Stotras',icon:4,groups:[
- ['Ganapati',[35,4]],['Vishnu & Narasimha',[43,20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
+ ['Ganapati',[35,dhyanaSlot,4]],['Vishnu & Narasimha',[43,20,15]],['Shiva & Dakshinamurti',[22,6,14,18]],
  ['Devi',[21,2,19,1,16]],['Surya',[17]]]}
 ];
 const gayatriIDs={5:'savitri',23:'bhagavathy',27:'murugan',28:'durga',29:'yoga-narasimha',30:'angala-parameshwari',31:'shiva',32:'dakshinamurti',33:'lakshmi',34:'ganesha',[ucchishtaGayatriSlot]:'ucchishta'};
 const gayatriStudy={
- [ucchishtaGayatriSlot]:'For your Scorpio ascendant, Mercury rules the 8th house of uncertainty and the 11th of shared aims. It sits with the Sun in your 4th. When a group decision follows you home, use the image of the curved trunk as a reminder to consider a second approach before replying. This optional recitation is separate from the 72 and the full stotra.',
+ [ucchishtaGayatriSlot]:'For your Scorpio ascendant, Mercury rules the 8th house of uncertainty and the 11th of shared aims. It sits with the Sun in your 4th. When a group decision follows you home, use the image of the curved trunk as a reminder to consider a second approach before replying. This optional recitation is separate from the 75 and the full stotra.',
  27:'Mars rules your ascendant and your 6th house. Its conjunction with Saturn in Virgo suggests a question for Murugan worship. What would turn a first burst of courage into steady service?',
  28:'Venus, your 7th lord, is 12th from Mercury. BPHS 58.19 names Durga japa for Mercury–Venus. This Gayatri is one devotional form, with no specific daily count assigned by that passage.',
  29:'Your Kula Devatā sequence opens with Yoga Narasimhar. Mars and Saturn share Virgo in your 11th. Reflect on how to protect a group without letting urgency decide your response.',
@@ -946,8 +949,8 @@ function titleFor(id){
  if(gayatriIDs[id])return $('gayatriTexts').content.querySelector('#'+gayatriIDs[id]+' h2').textContent+' Gayatri';
  return roundFor(id)?.name||practices[id][0];
 }
-const phonePrayer={30:'Angala Gayatri',43:'Ugram Vīram',35:'Ucchishta Ganapathi'};
-const shortPrayer={43:'Ugram Vīram',30:'Angala Gayatri',32:'Dakshinamurti',5:'Savitri Gayatri',6:'Mrityunjaya',23:'Bhagavathy',25:'Ketu',26:'Budha',35:'Ganapathi'};
+const phonePrayer={[dhyanaSlot]:'Ganapathi Dhyānam',30:'Angala Gayatri',43:'Ugram Vīram',35:'Ucchishta Ganapathi'};
+const shortPrayer={[dhyanaSlot]:'Dhyānam',43:'Ugram Vīram',30:'Angala Gayatri',32:'Dakshinamurti',5:'Savitri Gayatri',6:'Mrityunjaya',23:'Bhagavathy',25:'Ketu',26:'Budha',35:'Ganapathi'};
 function counterLine(id){return `<div class="counterLine"><label class="tapCheck"><input type="checkbox" data-complete="${id}" aria-label="Complete ${titleFor(id)}"></label><button class="entryName" data-p="${id}" title="${titleFor(id)}" aria-label="${titleFor(id)}"><b class="fullName">${titleFor(id)} ↗</b><b class="phoneName">${phonePrayer[id]||titleFor(id)}</b><b class="compactName">${shortPrayer[id]}</b></button><button data-delta="-1" data-slot="${id}" aria-label="Subtract one from ${titleFor(id)}">−</button><span id="home${id}"></span><button data-delta="1" data-slot="${id}" aria-label="Add one to ${titleFor(id)}">+</button></div>`}
 function home(){
  const [md,ad]=path(Date.now());
@@ -956,13 +959,14 @@ function home(){
  ['Lifelong foundation','Pray to Dakshinamurti before work. Keep Savitri for discernment and Maha Mrityunjaya for release across every Mahadasha.',[32,5,6]],
  ['Lifelong devotion','Your connection to Kodungallur Bhagavathy gives this prayer to Bhadrakali a permanent place alongside Savitri.',[23]],
  ['Planetary practice',md.p==='Mercury'?'Budha is primary in Mercury Mahadasha. Keep Ketu as the secondary chart-specific practice.':md.p==='Ketu'?'Review Ketu as the primary emphasis with your teacher. Your saved round remains unchanged.':'Review the emphasis with your teacher at this transition. Your two prescribed counts stay in place.',md.p==='Ketu'?[25,26]:[26,25]],
+ ['Ganapathi meditation','Recite the Ucchishta Ganapathi dhyānam three times before the stotra.',[dhyanaSlot]],
  ];
  $('view').innerHTML=`<div class="familyCards">${families.map((f,k)=>`<button data-p="${inFamily(f)[0]}" class="box familyCard"><span class="row">${icon(f.icon,28)}<span class="sub">${inFamily(f).length} entries ↗</span></span><strong>${f.title}</strong><span class="row"><b id="fc${k}"></b><small>daily japa</small></span><progress id="fb${k}" aria-label="${f.title} progress"></progress><small id="other${k}"></small></button>`).join('')}</div>
  <div class="homeCols"><article class="box priorities" id="rounds"><div class="kicker">Your daily sequence</div><h2>Today’s rounds</h2>
  <div class="row summaryRow"><b id="homeTotal" aria-live="polite"></b><button class="primary" id="startJapa">Read along ↓</button></div>
  <progress id="dailyBar" max="${japaTotal}" aria-label="Daily japa progress"></progress>
  <div class="row">${allCheck}<button id="resetJapa">Reset</button></div>
- <details><summary>About the 72 repetitions</summary><p>Two family prayers of 3 and six rounds of 11. Your astrologer specified 11 each for Budha and Ketu. The other counts are personal choices. Extra repetitions count toward your lifetime totals.</p></details>
+ <details><summary>About the 75 repetitions</summary><p>Three rounds of 3 and six rounds of 11. Your astrologer specified 11 each for Budha and Ketu. The other counts are personal choices. Extra repetitions count toward your lifetime totals.</p></details>
  ${lists.map(([name,why,ids],k)=>`<section><h3>${k+1}. ${name}</h3><p>${why}</p>${ids.map(id=>`${counterLine(id)}`).join('')}</section>`).join('')}</article>
  <aside class="stack"><section class="box guidance"><div class="kicker">Current period</div><h3>${md.p} · ${ad.p}</h3><p>${md.p} Mahadasha until ${short(md.e)}. Review the ${ad.p} Antardasha on ${short(ad.e)}.</p>
  <p>Mercury rules your 8th and 11th houses and the sign occupied by Rahu. Ketu occupies the 2nd opposite Rahu. Both connections remain relevant beyond their planetary periods.</p>
@@ -997,7 +1001,7 @@ function updateHome(){
   $('fc'+k).textContent=done+' / '+goal;
   $('fb'+k).max=goal;$('fb'+k).value=done;
   const extra=ids.reduce((a,id)=>a+Math.max(0,counts[id]-(roundFor(id)?.goal??(id===35?1:0))),0);
-  $('other'+k).textContent=(k===2?'Ganapathi stotra '+Math.min(1,counts[35])+'/1 · ':'')+(extra?extra+' additional counts':(k===0?'Budha and Ketu':k===1?'4 daily Gayatris':'2 daily mantras'));
+  $('other'+k).textContent=(k===2?'Ganapathi stotra '+Math.min(1,counts[35])+'/1 · ':'')+(extra?extra+' additional counts':(k===0?'Budha and Ketu':k===1?'4 daily Gayatris':'3 daily mantras'));
  });
  $('dailyBar').value=sum;
  $('resetJapa').disabled=!sum;
@@ -1137,22 +1141,6 @@ function enableWords(){
  verse.insertAdjacentHTML('beforeend','<small>Tap a word for its meaning.</small>');
 }
 const hymn=JSON.parse($('ganapatiVerses').textContent);
-function ganapatiMeditation(daily=false){
- return `<div class="dhyana">
- <div class="kicker">Ucchishta Ganapathi · Dhyāna śloka</div>
- <div class="sanskrit" lang="sa-Deva">चतुर्भुजं रक्ततनुं त्रिनेत्रं<br>पाशाङ्कुशौ मोदकपात्रदन्तौ ।<br>करैर्दधानं सरसीरुहस्थम्<br>उन्मत्तमुच्छिष्टगणेशमीडे ॥</div>
- <div class="roman" lang="sa-Latn">caturbhujaṃ raktatanuṃ trinetraṃ<br>pāśāṅkuśau modakapātradantau<br>karair dadhānaṃ sarasīruhastham<br>unmattam ucchiṣṭagaṇeśam īḍe</div>
- <p>I praise Ucchishta Ganesha, red in form, four-armed and three-eyed, seated on a lotus in divine ecstasy. His hands hold a noose, a goad, a bowl of sweets and a tusk.</p>
- <details><summary>Line by line and when to recite</summary>
- <p><b>1 · Caturbhujam</b> means four-armed. <i>Raktatanum</i> describes a red body and <i>trinetram</i> three eyes. Begin by picturing the form.</p>
- <p><b>2 · Pāśa and aṅkuśa</b> are the noose and goad. The remaining two objects are a vessel of modakas and a tusk. Notice the contrast between the tools of restraint and the sweet offering.</p>
- <p><b>3 · Karair dadhānam</b> connects the four objects to the hands that hold them. <i>Sarasīruha</i> is the lotus, literally “that which grows in a lake.”</p>
- <p><b>4 · Unmattam</b> suggests being beside oneself, here understood as divine ecstasy. <i>Īḍe</i> means “I praise.” This final word turns the description into your prayer.</p>
- <p>Use this optional meditation before the full reading. With Mercury and the Sun together in your 4th house, take a moment before speaking at home to decide what needs firmness and what needs gentleness. This is a personal reflection.</p>
- <p><a href="https://manblunder.com/articlesview/ucchista-ganapati-shodasha-upachara-puja-part-2">Ucchishta Ganapati puja · Dhyānam</a>. Spacing is normalized and the noose is spelled <i>pāśa</i> as in <a href="https://www.aghori.it/AGHORA.pdf#page=94">this parallel reading</a>.</p></details>
- <div class="links">${daily?btn(35,'Read all 20 verses'):'<button id="beginHymn">Start the 20 verses ↓</button>'}${btn(ucchishtaGayatriSlot,'Ucchishta Gayatri')}</div>
- </div>`;
-}
 function hymnReader(){
  return `<div class="reason hymn"><h3>One reading each day</h3><p>For the daily stotra, read the 20 numbered verses beginning <i>Namāmi devaṃ</i>, also titled <i>Ucchiṣṭagaṇeśastavarāja</i> or <i>Vināyakalīlāstuti</i>.</p>
  <details><summary>Text, translation and variants</summary><p>The Sanskrit follows <a href="https://stotranidhi.com/hi/ucchista-ganapati-stotram-in-sanskrit/">Stotra Nidhi</a>, including the opening speaker and the closing attribution. The colophon attributes it to the Rudrayāmala dialogue of Hara and Gauri.</p><p>Compare <a href="https://sanskritdocuments.org/doc_ganesha/uchchhiShTagaNeshastavarAjaH.html">Sanskrit Documents</a> for alternate readings, especially verses 9, 14, 17 and 18. The English lines and selected word glosses are study translations checked against the <a href="https://stotrams.com/stotra/ucchista-ganapati-stotram/english">Stotrams word analysis</a>. Difficult readings are interpretive. Follow your teacher’s version where it differs.</p></details>
@@ -1177,13 +1165,13 @@ function familyArticle(){
  const title=titleFor(id);
  const source=g?(id===23?j.source:$('gayatriTexts').content.getElementById(g).querySelector('.category').textContent):
  id===35?'Ganapati · Daily stotra':j?.source||p?.[3]||'';
- const text=g?study(id):id===35?ganapatiMeditation():
+ const text=g?study(id):id===35?'<button class="primary" id="beginHymn">Start the 20 verses ↓</button>':
  `<div class="sanskrit" lang="sa">${j?.dev||p?.[4]||''}</div><div class="roman" lang="sa-Latn">${j?.roman||p?.[5]||''}</div>`;
- const dailyInfo=roundFor(id)?`<small>Daily japa · ${j.goal} repetitions count toward the 72.</small>`:'';
+ const dailyInfo=roundFor(id)?`<small>Daily japa · ${j.goal} repetitions count toward the ${japaTotal}.</small>`:'';
  const additional=id===35?hymnReader():g?studyNotes(id):id>=20?extraText(id):'';
  return {title,source,text,dailyInfo,additional};
 }
-const allCheck='<label class="tapCheck"><input type="checkbox" data-complete="all">Complete all 72 repetitions</label>';
+const allCheck='<label class="tapCheck"><input type="checkbox" data-complete="all">Complete all 75 repetitions</label>';
 function syncAll(){
  const box=$('view').querySelector('[data-complete="all"]');
  box.checked=dailyJapa.every(j=>counts[j.slot]>=j.goal);
@@ -1205,7 +1193,7 @@ $('view').addEventListener('change',e=>{
  const slot=key==='target'?selected:Number(key);
  const rounds=key==='all'?dailyJapa:[{slot,goal:key==='target'?target(slot):roundFor(slot)?.goal??1}];
  const done=e.target.checked;
- if(!done&&!confirm(key==='all'?'Clear all eight daily counts, including extra repetitions?':'Clear today’s count for '+titleFor(slot)+', including extras?'))return refreshCounters();
+ if(!done&&!confirm(key==='all'?'Clear all nine daily counts, including extra repetitions?':'Clear today’s count for '+titleFor(slot)+', including extras?'))return refreshCounters();
  for(const j of rounds)counts[j.slot]=done?Math.max(counts[j.slot],j.goal):0;
  persistCounts();
 });
@@ -1427,14 +1415,14 @@ function updateJapa(){
  $('less').disabled=!n;
  $('once').textContent=n>=goal?'Extra +1':'Count +1';
  $('finish').hidden=n>=goal;
- $('nextJapa').textContent=activeJapa===7?'Closing ↓':'Next →';
+ $('nextJapa').textContent=activeJapa===dailyJapa.length-1?'Closing ↓':'Next →';
 }
 function saveJapa(action){
  if(day!==today()){refresh();return}
  if(saved)read();
  const {slot,goal}=dailyJapa[activeJapa];
  if(action==='reset'){
-  if(!confirm('Reset today’s eight rounds, including extra repetitions? This also clears their counts in Families. The stotra, other practices and targets stay unchanged.'))return updateJapa();
+  if(!confirm('Reset today’s nine rounds, including extra repetitions? This also clears their counts in Families. The stotra, other practices and targets stay unchanged.'))return updateJapa();
   dailyJapa.forEach(entry=>counts[entry.slot]=0);
  }else if(action==='finish')counts[slot]=Math.max(counts[slot],goal);
  else if(action==='less')counts[slot]=Math.max(0,counts[slot]-1);
@@ -1445,21 +1433,21 @@ function showJapa(i){
  activeJapa=i;
  const j=dailyJapa[i];
  $('readChoice').value=i;
- $('reading').innerHTML=`<div class="row stepper"><button id="prevJapa" ${i===0?'disabled':''}>← Back</button><small>Mantra ${i+1} of 8</small><button id="nextJapa"></button></div>
+ $('reading').innerHTML=`<div class="row stepper"><button id="prevJapa" ${i===0?'disabled':''}>← Back</button><small>Mantra ${i+1} of ${dailyJapa.length}</small><button id="nextJapa"></button></div>
  <div class="kicker">${j.source}</div><h2 tabindex="-1" id="mantraName">${j.name}</h2>
  ${gayatriIDs[j.slot]?study(j.slot):j.tamil?`<div class="tamilVerse" lang="ta">${j.tamil}</div><div class="roman" lang="ta-Latn">${j.roman}</div>
 `:`<div class="sanskrit" lang="sa">${j.dev}</div><div class="roman" lang="sa-Latn">${j.roman}</div>`}
  <div class="controls"><button class="minus" id="less" aria-label="Subtract one repetition">−</button><button id="once" class="primary"></button><b id="roundCount" aria-live="polite"></b></div>
  <button id="finish">Mark all ${j.goal} complete</button>
  ${lineReading(j.slot)}
- <div class="reason"><h3>${i>=6?'About the syllables':'Meaning'}</h3><p class="translation">${j.meaning}</p>
+ <div class="reason"><h3>${j.tamil?'About the syllables':'Meaning'}</h3><p class="translation">${j.meaning}</p>
  <dl>${j.words.map(([word,meaning])=>`<dt>${word}</dt><dd>${meaning}</dd>`).join('')}</dl>
  <h3>Commentary</h3><p>${j.reflection}</p>
  <div class="natal"><div class="kicker">Scorpio rising · Personal interpretation</div><h3>How this applies to your chart</h3><p>${j.chart}</p>
  <p><b>${j.tamil?'Daily practice':'Source and count'}</b> · ${j.basis} ${j.ref?link(j.ref):''}</p>
  ${btn(j.slot,'View in Families')}</div></div>`;
  $('prevJapa').onclick=()=>selectJapa(i-1);
- $('nextJapa').onclick=()=>i===7?$('closing').scrollIntoView({block:'center'}):selectJapa(i+1);
+ $('nextJapa').onclick=()=>i===dailyJapa.length-1?$('closing').scrollIntoView({block:'center'}):selectJapa(i+1);
  for(const action of ['less','once','finish'])$(action).onclick=()=>saveJapa(action);
  updateJapa();
 }
@@ -1469,11 +1457,10 @@ function selectJapa(i){
  $('readerHead').scrollIntoView({block:'start'});
 }
 function closingPrayers(){
- return `<section class="box closing" id="closing"><div class="kicker">Beyond the 72 repetitions</div>
+ return `<section class="box closing" id="closing"><div class="kicker">Beyond the 75 repetitions</div>
  <h2>Stotra &amp; closing prayer</h2>
- <p class="sub">Begin with the short meditation if you wish. Read the stotra once and close with the prayer for peace.</p>
- ${ganapatiMeditation(true)}
- <p class="sub">Count one full stotra reading below. The meditation and Gayatri are optional.</p>
+ <p class="sub">Count one full reading of the 20 verses here, then close with the prayer for peace.</p>
+ <p class="sub">${btn(ucchishtaGayatriSlot,'Optional Ucchishta Gayatri')}</p>
  ${counterLine(35)}
  <div class="chant" id="peace"><div class="sanskrit" lang="sa">ॐ शान्तिः शान्तिः शान्तिः ॥</div><div class="roman">Om Śāntiḥ Śāntiḥ Śāntiḥ</div>
  <p>Om. Peace, peace, peace.</p><p class="sub">Let the first wish for peace settle within you, the second extend to those around you, and the third embrace what lies beyond your control. Rest quietly before returning to your day.</p>
@@ -1603,7 +1590,8 @@ function historyStats(days){
   run=index===previous+1?run+1:1;
   best=Math.max(best,run);previous=index;
   // Keep completed days from the older rounds in the full-day total.
-  if(dailyJapa.every(j=>Math.max(row[j.slot],row[previousRounds[j.slot]]??0)>=j.goal))complete++;
+  const goals=date<'2026-12-29'?dailyJapa.filter(j=>j.slot!==dhyanaSlot):dailyJapa;
+  if(goals.every(j=>Math.max(row[j.slot]??0,row[previousRounds[j.slot]]??0)>=j.goal))complete++;
  }
  return {dates,totals,complete,best,current:dayIndex(day)-previous<=1?run:0};
 }
@@ -1642,7 +1630,7 @@ function lifetime(){
  }).join('')}</div></section>
  <section class="box"><div class="row"><h3>History</h3><select id="scale" aria-label="History period"><option value="10">Daily</option><option value="7">Monthly</option><option value="4">Yearly</option></select></div>
  <p class="sub">Pacific time · Open a period for its breakdown.</p>
- <details><summary>How days are counted</summary><p>Any recorded practice keeps your streak going. A streak through yesterday stays active until today ends. A full japa day meets all eight daily goals, including the older Narasimhar, Angala Parameshwari, Dakshinamurti or Rahu rounds in their respective places. The Ganapathi stotra is separate.</p></details>
+ <details><summary>How days are counted</summary><p>Any recorded practice keeps your streak going. A streak through yesterday stays active until today ends. A full day requires all nine rounds from December 29, 2026. Earlier days use the eight-round routine, including the older Narasimhar, Angala Parameshwari, Dakshinamurti or Rahu rounds in their respective places. The Ganapathi stotra is separate.</p></details>
  <div id="periods"></div></section></div></div>`;
  $('scale').onchange=()=>periodHistory(days,dates);
  periodHistory(days,dates);

@@ -9,10 +9,10 @@ for(const engine of [chromium,webkit]){
  const p=await browser.newPage({hasTouch:true,viewport:{width:1280,height:1000}});
  const errors=[];p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
  p.setDefaultTimeout(6000);
- await p.clock.install({time:new Date('2026-12-28T20:00:00Z')});
+ await p.clock.install({time:new Date('2026-12-29T20:00:00Z')});
  await p.goto(url);
  const page=i=>p.click('header [data-page="'+i+'"]');
- const homeTotal=async n=>assert.equal(await p.innerText('#homeTotal'),n+' / 72 japa');
+ const homeTotal=async n=>assert.equal(await p.innerText('#homeTotal'),n+' / 75 japa');
  await homeTotal(0);
  if(process.env.SHLOKAS_SCREEN)await p.screenshot({path:'/tmp/sadhana-'+engine.name()+'.png'});
  await p.click('.counterLine [data-p="43"]');
@@ -21,7 +21,7 @@ for(const engine of [chromium,webkit]){
  await page(4);await p.click('#startJapa');
  assert.equal(await p.innerText('#title'),'Daily Japa');
  assert.deepEqual(await p.locator('header nav button').allTextContents(),['Daily Japa','Families','Timing','Reference','Lifetime']);
- assert.equal(await p.locator('#rounds .counterLine').count(),8);
+ assert.equal(await p.locator('#rounds .counterLine').count(),9);
  assert.equal(await p.locator('#closing #home35').count(),1);
  assert.match(await p.innerText('#closing'),/शान्तिः/);
  await p.click('#nextJapa');
@@ -43,13 +43,13 @@ for(const engine of [chromium,webkit]){
   const prior=Array(27).fill(0);
   prior[20]=prior[21]=3;
   for(const i of [22,5,6,23,24,25])prior[i]=11;
-  localStorage.setItem('sadhana.v1.2026-12-27',JSON.stringify(prior));
-  localStorage.setItem('sadhana.v1.2026-12-26','[1008]');
+  localStorage.setItem('sadhana.v1.2026-12-28',JSON.stringify(prior));
+  localStorage.setItem('sadhana.v1.2026-12-27','[1008]');
   localStorage.setItem('sadhana.v1.2025-11-03','[0,7]');
  });
  await page(5);
  const stats=()=>p.locator('.lifeStats b').allTextContents();
- assert.deepEqual(await stats(),['1,159','4','3','3','2']);
+ assert.deepEqual(await stats(),['1,162','4','3','3','2']);
  assert.match(await p.innerText('#totals'),/✓ 1,008/);
  assert.equal(await p.locator('#periods details').count(),4);
  for(const scale of ['7','4']){
@@ -63,7 +63,7 @@ for(const engine of [chromium,webkit]){
  const download=p.waitForEvent('download');
  await p.click('#download');
  const backup=await require('node:fs/promises').readFile(await (await download).path());
- assert.equal(JSON.parse(backup).days['2026-12-28'][43],3);
+ assert.equal(JSON.parse(backup).days['2026-12-29'][43],3);
  await p.evaluate(()=>localStorage.clear());
  await p.reload();await page(5);
  const upload=buffer=>p.setInputFiles('#backupFile',{name:'backup.json',mimeType:'application/json',buffer});
@@ -71,7 +71,7 @@ for(const engine of [chromium,webkit]){
  await p.waitForSelector('#historyMessage:not(:empty)');
  assert.deepEqual(await stats(),['0','0','0','0','0']);
  await upload(backup);await p.click('#apply');await p.waitForSelector('.syncDialog',{state:'detached'});
- assert.deepEqual(await stats(),['1,159','4','3','3','2']);
+ assert.deepEqual(await stats(),['1,162','4','3','3','2']);
  let visibility='public',server=null,sha=0,puts=0;
  await p.route('https://api.github.com/**',async route=>{
   const req=route.request();
@@ -100,20 +100,20 @@ for(const engine of [chromium,webkit]){
  }),3);
  assert(!await p.evaluate(()=>JSON.stringify(localStorage).includes('test-only')));
  await page(4);await p.click('[data-slot="43"][data-delta="1"]');await page(5);
- server.days['2026-12-28'][5]=12;sha++;
+ server.days['2026-12-29'][5]=12;sha++;
  await p.click('#cloud');await review();await p.waitForSelector('#apply');sha++;
  await p.click('#apply');
  await p.waitForFunction(()=>document.querySelector('#syncStatus').textContent.includes('GitHub changed'));
  assert.equal(puts,1);
  await review();await finishSync();assert.equal(puts,2);
  assert.deepEqual(await p.evaluate(()=>[counts[43],counts[5]]),[4,12]);
- assert.equal(server.days['2026-12-28'][43],4);
+ assert.equal(server.days['2026-12-29'][43],4);
  await page(4);await p.click('[data-slot="43"][data-delta="1"]');await page(5);
- server.days['2026-12-28'][43]=7;sha++;
+ server.days['2026-12-29'][43]=7;sha++;
  await p.click('#cloud');await review();await p.waitForSelector('#choice0');
  assert(await p.isVisible('#apply'));assert(await p.isDisabled('#apply'));
  await p.selectOption('#choice0','edit');await p.fill('#manual0','8');await finishSync();
- assert.equal(server.days['2026-12-28'][43],8);
+ assert.equal(server.days['2026-12-29'][43],8);
  await p.click('#cloud');await review();await finishSync();assert.equal(puts,3);
  const storedKey=()=>p.evaluate(()=>localStorage.getItem(tokenStore));
  assert.equal(await storedKey(),null);
@@ -165,12 +165,12 @@ for(const engine of [chromium,webkit]){
  assert.equal(await p.locator(plus).evaluate(b=>getComputedStyle(b).touchAction),'manipulation');
  await p.tap(plus);await p.tap(plus);
  await p.tap('[data-slot="32"][data-delta="-1"]');
- await p.check('[data-complete="all"]');await homeTotal(72);
+ await p.check('[data-complete="all"]');await homeTotal(75);
  assert.equal(await p.innerText('#home32'),'12 / 11');
  assert.equal(await p.innerText('#home35'),'0 / 1');
  await page(4);await p.selectOption('#readChoice','2');
  assert.equal(await p.locator('#reading .verseLine').count(),3);
- await p.tap('#once');await p.reload();await homeTotal(72);
+ await p.tap('#once');await p.reload();await homeTotal(75);
  assert.deepEqual(await p.evaluate(()=>[counts[22],counts[32]]),[0,13]);
  p.once('dialog',d=>d.accept());await p.uncheck('[data-complete="all"]');
  await homeTotal(0);
@@ -182,21 +182,30 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(6);
  for(const id of [43,5,26,35])await p.click('[data-slot="'+id+'"][data-delta="1"]');
  await homeTotal(9);
- assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 36','1 / 14']);
+ assert.deepEqual(await p.locator('.familyCard b').allTextContents(),['4 / 22','4 / 36','1 / 17']);
  assert.equal(await p.locator('#dailyBar').evaluate(el=>el.value),9);
  for(const box of await p.locator('#rounds .counterLine input').all())await box.check();
- await page(4);await homeTotal(72);
+ await page(4);await homeTotal(75);
  await p.click('.counterLine [data-p="5"]');
  assert.equal(await p.inputValue('#target'),'27');
- await p.click('#plus');await page(4);await homeTotal(72);
- assert.match(await p.innerText('#closing .dhyana'),/उन्मत्तमुच्छिष्टगणेशमीडे/);
+ await p.click('#plus');await page(4);await homeTotal(75);
+ await p.selectOption('#readChoice','8');
+ assert.match(await p.innerText('#reading'),/उन्मत्तमुच्छिष्टगणेशमीडे/);
+ assert.equal(await p.innerText('#roundCount'),'3 / 3');
+ await p.click('#less');await homeTotal(74);
+ assert.equal(await p.evaluate(()=>historyStats(localDays()).complete),0);
+ await p.click('#rounds [data-p="45"]');
+ assert.equal(await p.innerText('#count'),'2 / 3');
+ await p.click('#plus');await page(4);await homeTotal(75);
+ assert.equal(await p.innerText('#home45'),'3 / 3');
  await p.click('#closing [data-p="44"]');
  assert.match(await p.innerText('.readingBody .verse'),/तत्पुरुषाय/);
  assert.equal(await p.locator('.verseLine').count(),3);
  await p.click('#plus');
  assert.deepEqual(await p.evaluate(()=>[counts[44],counts[35],counts[34]]),[1,1,0]);
- await page(4);await homeTotal(72);
- await p.click('#closing .dhyana [data-p="35"]');
+ await page(4);await homeTotal(75);
+ await p.click('#closing [data-p="35"]');
+ assert.doesNotMatch(await p.innerText('.readingBody'),/उन्मत्तमुच्छिष्टगणेशमीडे/);
  await p.click('#beginHymn');
  assert.equal(await p.locator('.couplet').count(),20);
  assert.equal(await p.locator('.englishLine').count(),40);
@@ -207,8 +216,8 @@ for(const engine of [chromium,webkit]){
  await p.reload();await homeTotal(0);
  assert.deepEqual(await p.evaluate(()=>[counts[24],counts[35],target(5)]),[7,1,27]);
  const names=await p.evaluate(()=>families.flatMap(inFamily));
- assert.equal(new Set(names).size,36);
- assert.equal(names.length,36);
+ assert.equal(new Set(names).size,37);
+ assert.equal(names.length,37);
  const expected=[
   ['Sun','அம் ஹீம்','Am Heem'],
   ['Moon','ஹீம் உறீம்','Heem Ureem'],
@@ -254,7 +263,7 @@ for(const engine of [chromium,webkit]){
   await p.selectOption('#readChoice','1');
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Angala reader '+width);
   const rows=p.locator('.counterLine');
-  assert.equal(await rows.count(),9);
+  assert.equal(await rows.count(),10);
   assert.deepEqual(await rows.evaluateAll(lines=>lines.filter(line=>{
    const centers=[...line.children].map(el=>el.offsetTop+el.offsetHeight/2);
    const name=[...line.querySelectorAll('.entryName b')].find(el=>el.offsetWidth);
